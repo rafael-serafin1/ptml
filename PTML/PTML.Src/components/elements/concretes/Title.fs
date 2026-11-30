@@ -4,14 +4,14 @@ open System
 open PTML.Utils
 open PTML.Global
 
-module Hyper =
-    type HyperShadow = 
+module Title =
+    type TitleShadow = 
     | Left
     | Right
     | Top
     | Bottom
 
-    type HyperOutput = {
+    type TitleOutput = {
         output:         string array
         totalWidth:     int
         totalHeight:    int
@@ -74,13 +74,13 @@ module Hyper =
             if character = ' ' then glyph
             else glyph |> Array.map (fun row -> row.PadRight defaultW))
 
-    let matchHyperType(str: string): Global.Orientation =
+    let matchTitleType(str: string): Global.Orientation =
         match str.ToUpper() with
         | "HORIZONTAL" -> Orientation.Horizontal
         | "VERTICAL"   -> Orientation.Vertical
-        | _            -> failwith $"Unknown type of hyper text: {str}"
+        | _            -> failwith $"Unknown type of title text: {str}"
 
-    let matchShadowType (str: string option): HyperShadow option =
+    let matchShadowType (str: string option): TitleShadow option =
         match str with
         | None -> None
         | Some s ->
@@ -115,8 +115,8 @@ module Hyper =
 
         String.concat "\n" lines
 
-    let translateTextToHyper (text: string)(ori: Orientation)(shadow: HyperShadow option)(shadowStyle: Border): string =
+    let translateTextToTitle (text: string)(ori: Orientation)(shadow: TitleShadow option)(shadowStyle: Border): string =
         match shadow with
         | None -> translateCommonText text ori
-        | Some _ -> failwith "Hyper shadow rendering is not implemented"
+        | Some _ -> failwith "Title shadow rendering is not implemented"
             

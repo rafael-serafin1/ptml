@@ -116,6 +116,16 @@ export class PTMLCompletionProvider
                 snippet: 'char codename="$0" /',
                 documentation: '<char codename="$0" />'
             },
+            {
+                name: "tiny",
+                snippet: 'tiny>$0</tiny',
+                documentation: '<tiny>|</tiny>'
+            },
+            {
+                name: "title",
+                snippet: 'title></title',
+                documentation: '<title>$0</title>'
+            }
         ];
         const filtered = tags.filter(t => t.name.startsWith(partial));
 
