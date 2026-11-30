@@ -230,6 +230,18 @@ Seu uso é simples:
 ```
 Github  
 ```
+---
+## Atributos Multivalorados
+São atributos que podem ter um ou mais valores simultaneamente, sendo esses divididos por ';'.
+
+Exemplo:
+`font="italic;bold"`
+
+Os atributos que suportam mais de um valor ao mesmo tempo são:
+```
+font
+sequence
+```
 
 ---
 ### Elemento `<text>`
@@ -1411,32 +1423,53 @@ custom
 ## Elemento `<code>`
 
 `<code></code>`
-Elemento usado para inferir ou referenciar scripts executáveis.
+Elemento usado para inferir ou referenciar scripts executáveis. Os scripts são escritos em Lua, utilizando o interpretador MoonSharp.
+
+Ele permite executar pedaços de código (conteúdo encapsulado entre a tag `<code>` ou conteúdo de um arquivo referenciado via atributo `src`) que podem manipular e editar o DOM do PTML.    
 
 Exemplo:
 - Input
 ```ptml
+<text id="texto"></text>
 <code>
-    print("hello world")
+    local message = "Hello, World!"
+
+    txtElement = PTML.FindById("texto")       
+    -- retorna 'nil' se não existir um elemento com o id especificado
+    -- retorna uma referência ao elemento no DOM
+
+    txtElement.value = message
+
+    print("Script executado com sucesso!")
 </code>
 ```
 
-- Output
-```cmd
-hello world
-```
+- Outputs
+    ```cmd
+    Hello, World!
+    ```
+
+    Em um outro terminal:
+    ```cmd
+    Script executado com sucesso!
+    ```
 
 ### **Atributos**:
 
 ***src***:
 Define o caminho para um arquivo de script externo. Se não houver, executar o script escrito dentro do elemento.
 
+A extensão do arquivo deve ser `.lua`, se não vai gerar um runtime error apontando a ausência da extensão para o desenvolvedor.
+
 ***execute-method***:
 Define como o script externo deve ser carregado e executado. Valores possíveis:
 ```
-async               (de forma assíncrona, valor padrão)
-defer               (em paralelo, mas apenas se o PTML ja foi totalmente processado)
+seq                 (instrui o PTML a executar o script de forma sequêncial (se tiver outros scripts marcados com 'seq' para executar, eles entraram em uma fila FIFO de execução), valor padrão)
+async               (instrui o PTML a executar o script de forma assíncrona)
 ```
+
+***defer***:
+Define se a execução do script deve ser adiada até que o processamento completo do documento PTML seja concluído. Quando `true`, o script será agendado para execução após a construção do DOM. Quando `false`, poderá ser executado durante o processamento do documento.
 
 ---
 ### IGNORE POR ENQUANTO!
