@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { align, basicColors, boolean, borders, charcodiname, colors, completed, consoleInstance, contentHandlers, cursorColor, encoding, escapesSequence, fonts, frameworks, NaNValuesInNumericAttrs, nums, ofstyles, ori, overflow, progressType, shape, spinners } from "./PTMLAttributesValueCompletionProvider";
+import { align, basicColors, boolean, borders, charcodiname, colors, completed, consoleInstance, contentHandlers, cursorColor, encoding, escapesSequence, fonts, frameworks, NaNValuesInNumericAttrs, nums, ofstyles, ori, overflow, positionValues, progressType, shadows, shadowStyles, shape, spinners } from "./PTMLAttributesValueCompletionProvider";
 
 interface AttributeDefinition {
     name: string;
@@ -414,6 +414,64 @@ const widgetAttributes: Record<string, AttributeDefinition[]> = {
         {
             name: "codename",
             values: charcodiname
+        },
+        globalAttributes,   
+        globalAttributes2,
+        globalAttributes3
+    ],
+    tiny: [
+        {
+            name: "position",
+            values: positionValues
+        },
+        {
+            name: "foreground",
+            values: colors
+        },
+        {
+            name: "background",
+            values: colors
+        },
+        {
+            name: "font",
+            values: fonts
+        },
+        {
+            name: "url",
+            values: [""]
+        },
+        globalAttributes,   
+        globalAttributes2,
+        globalAttributes3
+    ],
+    title: [
+        {
+            name: "orientation",
+            values: ori
+        },
+        {
+            name: "shadow",
+            values: shadows
+        },
+        {
+            name: "shadow-style",
+            values: shadowStyles
+        },
+        {
+            name: "foreground",
+            values: colors
+        },
+        {
+            name: "background",
+            values: colors
+        },
+        {
+            name: "font",
+            values: fonts
+        },
+        {
+            name: "url",
+            values: [""]
         },
         globalAttributes,   
         globalAttributes2,

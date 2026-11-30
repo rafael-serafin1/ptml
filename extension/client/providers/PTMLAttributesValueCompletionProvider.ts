@@ -210,6 +210,29 @@ export const contentHandlers = [
     "secondary"
 ]
 
+export const shadows = [
+    "none",
+    "left",
+    "right",
+    "top",
+    "bottom"
+]
+
+export const shadowStyles = [
+    "single",
+    "double",
+    "bold",
+    "strange",
+    "classic",
+    "rounded",
+    "ascii"
+]
+
+export const positionValues = [
+    "super",
+    "sub"
+]
+
 export class PTMLAttributeValueCompletionProvider
     implements vscode.CompletionItemProvider {
 
@@ -273,6 +296,10 @@ export class PTMLAttributeValueCompletionProvider
         codename: charcodiname,
         "icon-name": [],
         "window-title": [],
+
+        shadow: shadows,
+        "shadow-style": shadowStyles,
+        position: positionValues
     };
 
     provideCompletionItems(document: vscode.TextDocument, position: vscode.Position): vscode.CompletionItem[] {

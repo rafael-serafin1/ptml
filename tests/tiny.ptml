@@ -4,6 +4,7 @@
         <row>
             <text>Copyright</text>
             <tiny>c</tiny>
+            <title>HELLO WORLD</title>
         </row>
     </box>
 </terminal>

@@ -37,7 +37,7 @@ Sendo assim, atualmente os concretos são:
 <tree>
 <char>
 <tiny>
-<hyper>
+<title>
 ---> Em desenvolvimento
 <input>
 <signal>
@@ -219,7 +219,7 @@ Atributo responsável por aderir uma url de um site ao texto. Compartilhado entr
 <text>
 <frag>
 <tiny>
-<hyper>
+<title>
 ```
 
 Seu uso é simples:
@@ -1287,15 +1287,15 @@ Atributo que todos os elementos possuem e que faz a adição dos atributos resum
 
 ---
 ### IGNORE POR ENQUANTO!
-## Elemento `<hyper>`
+## Elemento `<title>`
 
-`<hyper></hyper>`
+`<title></title>`
 Elemento com o objetivo de gerar letras grandes, visualmente marcantes, usando caracteres do terminal. Foi usado a ferramenta FIGlet (InASCII) para fazer os títulos.
 
 Exemplo:
 - Input
 ```ptml
-<hyper>ELS</hyper>
+<title>ELS</title>
 ```
 
 - Output
@@ -1341,7 +1341,7 @@ ascii               (+ - |)
 Exemplo .1:
 - Input
 ```ptml
-<hyper shadow="left" shadow-style="single">PTML</hyper>
+<title shadow="left" shadow-style="single">PTML</title>
 ```
 
 - Output

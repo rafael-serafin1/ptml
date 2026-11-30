@@ -1,4 +1,5 @@
 namespace PTML
+
 open System
 open System.Threading
 
@@ -9,7 +10,7 @@ open PTML.Progress
 open PTML.Escape
 open PTML.Overflow
 open PTML.Code
-open PTML.Hyper
+open PTML.Title
 open PTML.Char
 open PTML.Global
 open PTML.Snippet
@@ -23,110 +24,105 @@ module Tree =
         | CharWidget of codename: CharCodename
         | HrWidget of orientation: Orientation * width: Dimension * height: Dimension
         | TextWidget of
-            text      : string *
+            text: string *
             foreground: string option *
             background: string option *
-            font      : string option *
-            url       : string option
+            font: string option *
+            url: string option
         | FragWidget of
-            text      : string *
+            text: string *
             foreground: string option *
             background: string option *
-            font      : string option *
-            url       : string option
+            font: string option *
+            url: string option
         | TinyWidget of
-            text      : string *
-            position  : string *
+            text: string *
+            position: string *
             foreground: string option *
             background: string option *
-            font      : string option *
-            url       : string option
-        | HyperWidget of
-            text       : string *
+            font: string option *
+            url: string option
+        | TitleWidget of
+            text: string *
             orientation: string *
-            shadow     : string option *
+            shadow: string option *
             shadowStyle: string option *
-            foreground : string option *
-            background : string option *
-            font       : string option *
-            url        : string option
+            foreground: string option *
+            background: string option *
+            font: string option *
+            url: string option
         | RowWidget of
-            width   : Dimension *
+            width: Dimension *
             overflow: OverflowValues *
-            border  : Border *
-            gap     : int *
-            align   : Align option *
+            border: Border *
+            gap: int *
+            align: Align option *
             children: Widget list
         | ColumnWidget of
-            width   : Dimension *
+            width: Dimension *
             overflow: OverflowValues *
-            border  : Border *
-            gap     : int *
-            yAlign  : Align option *
+            border: Border *
+            gap: int *
+            yAlign: Align option *
             children: Widget list
-        | DepthWidget of 
-            index   : int *
-            overflow: OverflowValues *
-            zAlign  : Align option *
-            gap     : int *
-            children: Widget list
+        | DepthWidget of index: int * overflow: OverflowValues * zAlign: Align option * gap: int * children: Widget list
         | BoxWidget of
-            width      : Dimension *
-            height     : Dimension *
-            overflow   : OverflowValues *
-            border     : Border *
+            width: Dimension *
+            height: Dimension *
+            overflow: OverflowValues *
+            border: Border *
             borderColor: string option *
-            align      : Align option *
-            padding    : int * int *
+            align: Align option *
+            padding: int *
+            int *
             children: Widget list
         | BlockWidget of
-            width      : Dimension *
-            height     : Dimension *
-            overflow   : OverflowValues *
-            border     : Border *
+            width: Dimension *
+            height: Dimension *
+            overflow: OverflowValues *
+            border: Border *
             borderColor: string option *
-            name       : string option *
-            align      : Align option *
-            padding    : int * int *
+            name: string option *
+            align: Align option *
+            padding: int *
+            int *
             children: Widget list
-        | CellWidget of 
-            children: Widget list
+        | CellWidget of children: Widget list
         | TerminalWidget of
-            width     : Dimension *
-            height    : Dimension *
+            width: Dimension *
+            height: Dimension *
             foreground: string option *
             background: string option *
-            alignX    : Align option *
-            alignY    : Align option *
-            windowT   : string *
-            tabT      : string *
-            children  : Widget list
+            alignX: Align option *
+            alignY: Align option *
+            windowT: string *
+            tabT: string *
+            children: Widget list
         | SpinnerWidget of
-            text      : Types *
-            interval  : string *
-            duration  : string *
-            completed : string *
+            text: Types *
+            interval: string *
+            duration: string *
+            completed: string *
             foreground: string option *
             background: string option
         | ProgressWidget of
-          tp    : ProgressType *
-          value : int *
-          max   : int *
-          width : Dimension *
-          height: Dimension *
-          show  : string option
-        | EscapeWidget of 
-            sequence: Escape.EscapeSequence * multiplier: int
-        | CursorWidget of 
-            shape   : Cursor.Shape * blink              : string option * color: string option * visible: string option
+            tp: ProgressType *
+            value: int *
+            max: int *
+            width: Dimension *
+            height: Dimension *
+            show: string option
+        | EscapeWidget of sequence: Escape.EscapeSequence * multiplier: int
+        | CursorWidget of shape: Cursor.Shape * blink: string option * color: string option * visible: string option
         | FrameWidget of
-            tp      : Frames.FrameWorks *
-            color   : string option *
-            width   : Dimension *
-            heigth  : Dimension *
+            tp: Frames.FrameWorks *
+            color: string option *
+            width: Dimension *
+            heigth: Dimension *
             overflow: OverflowValues *
-            align   : Align option *
-            padding : int * int *
+            align: Align option *
+            padding: int *
+            int *
             children: Widget list
 
     ///
@@ -179,13 +175,14 @@ module Tree =
                 | Fragment _ -> failwith "Nested <frag> is not allowed.")
             |> String.concat ""
 
-        let buildFragmentNode attrs children = {
-            Url        = tryGetAttrLocal "url" attrs
-            Foreground = tryGetAttrLocal "foreground" attrs
-            Background = tryGetAttrLocal "background" attrs
-            Font       = tryGetAttrLocal "font" attrs
-            Content    = fragFromChildren children
-        }
+        let buildFragmentNode attrs children =
+            {
+                Url = tryGetAttrLocal "url" attrs
+                Foreground = tryGetAttrLocal "foreground" attrs
+                Background = tryGetAttrLocal "background" attrs
+                Font = tryGetAttrLocal "font" attrs
+                Content = fragFromChildren children
+            }
 
         let rec loop tokens acc =
             match tokens with
@@ -261,7 +258,7 @@ module Tree =
         | EndTag tag :: _ -> failwith $"Unexpected closing tag: {tag}"
         | _ -> failwith "Unable to parse tokens to AST"
 
-//#region DOM_BUILDING
+    //#region DOM_BUILDING
     let buildDom (ast: AstNode list) : PTML.DOM.Builder.PTMLDocument =
         let inputAttributes attributes =
             attributes
@@ -308,24 +305,17 @@ module Tree =
                     Map.ofList (globalAttributes globals @ (inputAttributes attributes |> Map.toList))
 
                 [
-                    PTML.DOM.Builder.InputElement(
-                        tag,
-                        attributes,
-                        children |> List.collect toInputNodes
-                    )
+                    PTML.DOM.Builder.InputElement(tag, attributes, children |> List.collect toInputNodes)
                 ]
 
-        ast
-        |> List.collect toInputNodes
-        |> PTML.DOM.Builder.construct
+        ast |> List.collect toInputNodes |> PTML.DOM.Builder.construct
 
     let private astFromDom (document: PTML.DOM.Builder.PTMLDocument) =
         let getNode (id: PTML.DOM.Builder.NodeId) : PTML.DOM.Builder.PTMLNode =
             Map.tryFind id document.Nodes
             |> Option.defaultWith (fun () -> failwith $"DOM node {id} does not exist.")
 
-        let childrenOf (node: PTML.DOM.Builder.PTMLNode) =
-            node.Children |> List.map getNode
+        let childrenOf (node: PTML.DOM.Builder.PTMLNode) = node.Children |> List.map getNode
 
         let attributesOfNode (attributes: Map<string, string>) : GlobalAttributes * list<string * string> =
             let content =
@@ -337,11 +327,12 @@ module Tree =
                         |> Option.defaultWith (fun () -> failwith $"Invalid DOM content attribute: {value}")
                     )
 
-            let globals = {
-                Id = Map.tryFind "id" attributes
-                Snippet = Map.tryFind "snippet" attributes
-                Content = content
-            }
+            let globals =
+                {
+                    Id = Map.tryFind "id" attributes
+                    Snippet = Map.tryFind "snippet" attributes
+                    Content = content
+                }
 
             let localAttributes =
                 attributes
@@ -354,6 +345,7 @@ module Tree =
 
         let fragmentOfNode (node: PTML.DOM.Builder.PTMLNode) : FragmentNode =
             let allowedAttributes = set [ "foreground"; "background"; "font"; "url" ]
+
             let unsupportedAttributes =
                 node.Attributes
                 |> Map.keys
@@ -419,9 +411,9 @@ module Tree =
         match root.Kind with
         | PTML.DOM.Builder.NodeKind.DocumentNode -> toAst root
         | _ -> failwith "The DOM root must be a document node."
-//#endregion
+    //#endregion
 
-//#region SEMANTIC_TREE
+    //#region SEMANTIC_TREE
     let private buildTextNodeWidgets contents =
         contents
         |> List.collect (function
@@ -487,30 +479,30 @@ module Tree =
             TinyWidget(text, pos, finalFg, finalBg, finalFont, finalUrl)
         | _ -> failwith $"Invalid child inside <tiny>: {widget.GetType().Name}"
 
-    let private applyHyperStyle widget orientation shadow shadow_style parentFg parentBg parentFont parentUrl =
+    let private applyTitleStyle widget orientation shadow shadow_style parentFg parentBg parentFont parentUrl =
         match widget with
-        | HyperWidget(text, o, s, ss, fg, bg, f, url) ->
+        | TitleWidget(text, o, s, ss, fg, bg, f, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if f.IsSome then f else parentFont
             let finalUrl = if url.IsSome then url else parentUrl
 
-            HyperWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
         | TextWidget(text, fg, bg, font, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if font.IsSome then font else parentFont
             let finalUrl = if url.IsSome then url else parentUrl
 
-            HyperWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
         | FragWidget(text, fg, bg, font, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if font.IsSome then font else parentFont
             let finalUrl = if url.IsSome then url else parentUrl
 
-            HyperWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
-        | _ -> failwith $"Invalid child inside <hyper>: {widget.GetType().Name}"
+            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+        | _ -> failwith $"Invalid child inside <title>: {widget.GetType().Name}"
 
     let rec buildSemanticTree ast = ast |> List.collect buildWidget
 
@@ -607,7 +599,7 @@ module Tree =
 
             | "tiny" ->
                 let position = tryGetAttr "position" attrs |> Option.defaultValue "super"
-                
+
                 let parentFg = tryGetAttr "foreground" attrs
                 let parentBg = tryGetAttr "background" attrs
                 let parentFont = tryGetAttr "font" attrs
@@ -616,16 +608,15 @@ module Tree =
 
                 childrenWidgets
                 |> List.map (fun widget -> applyTinyStyle widget position parentFg parentBg parentFont url)
-                
-            | "hyper" ->
+
+            | "title" ->
                 let orientation = tryGetAttr "orientation" attrs |> Option.defaultValue "horizontal"
                 let shadow = tryGetAttr "shadow" attrs
-                
-                let shadow_style = 
+
+                let shadow_style =
                     match shadow with
-                    | None   -> None
-                    | Some _ ->
-                        Some (tryGetAttr "shadow-style" attrs |> Option.defaultValue "left")
+                    | None -> None
+                    | Some _ -> Some(tryGetAttr "shadow-style" attrs |> Option.defaultValue "left")
 
                 let parentFg = tryGetAttr "foreground" attrs
                 let parentBg = tryGetAttr "background" attrs
@@ -634,7 +625,8 @@ module Tree =
                 let childrenWidgets = children |> List.collect buildWidget
 
                 childrenWidgets
-                |> List.map (fun widget -> applyHyperStyle widget orientation shadow shadow_style parentFg parentBg parentFont url)
+                |> List.map (fun widget ->
+                    applyTitleStyle widget orientation shadow shadow_style parentFg parentBg parentFont url)
 
             | "row" ->
                 let width =

@@ -26,7 +26,7 @@
     <Compile Include="components/elements/concretes/Tiny.fs" />
     <Compile Include="attrs/FontCode.fs" /> 
     <Compile Include="attrs/Global.fs" />
-    <Compile Include="components/elements/concretes/Hyper.fs" /> 
+    <Compile Include="components\elements\concretes\Title.fs" /> 
     <Compile Include="cmd/CSI.fs" />
     <Compile Include="cmd/OSC.fs" />
     <Compile Include="attrs/PiAttrs.fs" />
