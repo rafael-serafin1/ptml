@@ -36,8 +36,9 @@ Sendo assim, atualmente os concretos são:
 <frame>
 <tree>
 <char>
----> Em desenvolvimento
+<tiny>
 <hyper>
+---> Em desenvolvimento
 <input>
 <signal>
 <entity>
