@@ -1,34 +1,28 @@
-name: Continuos Request
+name: Continuous Integration
+
 on:
   pull_request:
     branches:
       - main
 
 jobs:
-  install:
+  build:
     runs-on: windows-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            PTML/
-            ptml_app.slnx
-          sparse-checkout-cone-mode: false
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
 
-  build_phase:
-    runs-on: windows-latest
-    needs: install
+      - name: Restore
+        run: dotnet restore ptml_app.slnx
 
-    steps:
       - name: Build
-        run: dotnet build
-      
+        run: dotnet build ptml_app.slnx --no-restore
+
       - name: Test
-        run: dotnet test
+        run: dotnet test ptml_app.slnx --no-build
