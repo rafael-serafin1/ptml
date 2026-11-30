@@ -120,7 +120,76 @@ Troque NUMERO por qualquer um destes:
 35 = magenta
 36 = ciano 
 
+## Superscritos
 
+Letras minusculas:
+```
+ᵃ ᵇ ᶜ ᵈ ᵉ ᶠ ᵍ ʰ ⁱ ʲ
+ᵏ ˡ ᵐ ⁿ ᵒ ᵖ 𐞥 ʳ ˢ ᵗ
+ᵘ ᵛ ʷ ˣ ʸ ᶻ
+```
+
+Letras gregas:
+```
+ᵅ ᵝ ᵞ ᵟ ᵋ ᶿ ᵠ ᵡ
+```
+
+Nota: 𐞥 representa um `q` sobrescrito, mas está fora do BMP e não pode ser
+representado pelos arrays de pares `(char * char)` usados pela implementação.
+
+Letras maiúsculas:
+```
+ᴬ ᴮ ᴰ ᴱ ᴳ ᴴ ᴵ ᴶ ᴷ ᴸ
+ᴹ ᴺ ᴼ ᴾ ᴿ ᵀ ᵁ ⱽ ᵂ
+```
+
+Números:
+```
+⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹
+```
+
+Símbolos Algébricos:
+```
+⁺ ⁻ ⁼ ⁽ ⁾ ⁿ ⁱ
+⁄ ⁒
+```
+
+Outros:
+```
+° ′ ″ ‴ 𐞥
+```
+
+## Subscritos
+
+Letras minúsculas:
+```
+ₐ ₑ ₕ ᵢ ₖ ₗ ₘ ₙ ₒ ₚ ᵣ ₛ ₜ
+ᵤ ᵥ ₓ
+```
+
+Letras gregas:
+```
+ᵦ ᵧ ᵨ ᵩ ᵪ
+```
+
+Letras maiúsculas: não existe.
+
+Números:
+```
+₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉
+```
+
+Símbolos Algébricos:
+```
+₊ ₋ ₌ ₍ ₎
+```
+
+Outros:
+```
+
+```
+
+---
 OSC (Operating System Commands)
 
 \x1b]Nº; parametro \x07

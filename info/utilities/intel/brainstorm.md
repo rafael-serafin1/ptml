@@ -376,6 +376,31 @@ strike-through
 overline
 double-underline
 ```
+---
+## Elemento `<tiny>`
+
+`<tiny></tiny>`
+Elemento que traduz caracteres de tamanho normal para caracteres minúsculos.
+
+Exemplo:
+- Input
+```ptml
+<tiny>Hello World</tiny>
+```
+
+- Output
+```cmd
+ᴴᵉˡˡᵒ ᵂᵒʳˡᵈ
+```
+
+### **Atributos**:
+
+***position***:
+Define a posição do texto. Valores possíveis:
+```
+super               (define como texto superscrito, valor padrão)
+sub                 (define como texto subscrito)
+```
 
 --- 
 ## Elemento `<escape>`
