@@ -2,9 +2,7 @@
 <terminal x-align="start">
     <box>
         <row>
-            <text>Copyright</text>
-            <tiny>c</tiny>
-            <title>HELLO WORLD</title>
+            <title shadow="right" shadow-style="double">HELLO WORLD</title>
         </row>
     </box>
 </terminal>
