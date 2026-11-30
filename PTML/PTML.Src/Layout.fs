@@ -7,11 +7,13 @@ open PTML.Escape
 open PTML.Overflow
 open PTML.Char
 open PTML.Global
+open PTML.Tiny
 
 module Layout = 
     type Metrics = {
         x: int
         y: int
+        
         w: int
         h: int
     }
@@ -23,6 +25,7 @@ module Layout =
         | PositionedSpinnerWidget of text:Types * interval:string * duration:string * completed:string * foreground:string option * background:string option * metrics:Metrics
         | PositionedTextWidget of text:string * foreground:string option * background:string option * font:string option * url:string option * metrics:Metrics
         | PositionedFragWidget of text: string * foreground: string option * background: string option * font: string option * url:string option * metrics: Metrics
+        | PositionedTinyWidget of text: string * position: Position * foreground: string option * background: string option * font: string option * url:string option * metrics: Metrics
         | PositionedRowWidget of width:Dimension * overflow:OverflowValues * border:Border * gap:int * align:Align option * metrics:Metrics * children:PositionedWidget list
         | PositionedColumnWidget of width:Dimension * overflow:OverflowValues * border:Border * gap:int * yAlign:Align option * metrics:Metrics * children:PositionedWidget list
         | PositionedDepthWidget of index:int * overflow:OverflowValues * zAlign:Align option * gap:int * metrics:Metrics * children:PositionedWidget list
@@ -106,6 +109,8 @@ module Layout =
                 PositionedSpinnerWidget(tp, interval, duration, completed, fg, bg, shiftMetrics metrics)
             | PositionedTextWidget(text, fg, bg, font, url,  metrics) -> PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
             | PositionedFragWidget(text, fg, bg, font, url, metrics) -> PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
+            | PositionedTinyWidget(text, pos, fg, bg, font, url, metrics) ->
+                PositionedTinyWidget(text, pos, fg, bg, font, url, shiftMetrics metrics)
             | PositionedRowWidget(width, overflow, border, gap, align, metrics, children) ->
                 PositionedRowWidget(width, overflow, border, gap, align, shiftMetrics metrics, children)
             | PositionedColumnWidget(width, overflow, border, gap, yAlign, metrics, children) ->
@@ -193,6 +198,7 @@ module Layout =
         | PositionedSpinnerWidget(_,_,_,_,_,_,m)
         | PositionedTextWidget(_, _, _, _, _, m)
         | PositionedFragWidget(_, _, _, _, _, m)
+        | PositionedTinyWidget(_, _, _, _, _, _, m)
         | PositionedRowWidget(_, _, _, _, _, m, _)
         | PositionedColumnWidget(_, _, _, _, _, m, _)
         | PositionedCellWidget(m, _)
@@ -299,6 +305,10 @@ module Layout =
         | FragWidget(text, fg, bg, font, url) ->
             let w, h = calculateTextMetrics text
             PositionedFragWidget(text, fg, bg, font, url, { x = 0; y = 0; w = w * charWidth; h = max lineHeight h })
+        | TinyWidget(text, pos, fg, bg, font, url) ->
+            let w, h = calculateTextMetrics text
+            let position = matchTinyPosition pos
+            PositionedTinyWidget(text, position, fg, bg, font, url, { x = 0; y = 0; w = w; h = h })
         | EscapeWidget(seq, multi) ->
             let w, h = resolveEscapeMetrics(seq, multi)
             let esc = Escape.concatEscapes(seq, multi)
@@ -538,7 +548,7 @@ module Layout =
             PositionedCharWidget(codename, { x = 0; y = 0; w = w; h = h })
 
         // failsafe for unimplemented widget types
-        | _ -> failwith $"Layout for widget type '{widget.GetType().Name}' is not implemented."
+        | _ -> failwith $"Layout for widget type '{widget.GetType().Name}' is not implemented yet."
         
     and private layoutCellGrid children width parentWidth height parentHeight border borderColor =
         let rows = collectCellRowsFromChildren children

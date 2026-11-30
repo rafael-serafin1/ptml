@@ -34,6 +34,13 @@ module Tree =
             background: string option *
             font      : string option *
             url       : string option
+        | TinyWidget of
+            text      : string *
+            position  : string *
+            foreground: string option *
+            background: string option *
+            font      : string option *
+            url       : string option
         | RowWidget of
             width   : Dimension *
             overflow: OverflowValues *
@@ -453,6 +460,22 @@ module Tree =
             FragWidget(text, finalFg, finalBg, finalFont, url)
         | _ -> failwith "Invalid child inside <frag>."
 
+    let private applyTinyStyle widget pos parentFg parentBg parentFont parentUrl =
+        match widget with
+        | TinyWidget(text, pos, fg, bg, font, url) ->
+            let finalFg = if fg.IsSome then fg else parentFg
+            let finalBg = if bg.IsSome then bg else parentBg
+            let finalFont = if font.IsSome then font else parentFont
+            let finalUrl = if url.IsSome then url else parentUrl
+            TinyWidget(text, pos, finalFg, finalBg, finalFont, finalUrl)
+        | TextWidget(text, fg, bg, font, url) ->
+            let finalFg = if fg.IsSome then fg else parentFg
+            let finalBg = if bg.IsSome then bg else parentBg
+            let finalFont = if font.IsSome then font else parentFont
+            let finalUrl = if url.IsSome then url else parentUrl
+            TinyWidget(text, pos, finalFg, finalBg, finalFont, finalUrl)
+        | _ -> failwith $"Invalid child inside <tiny>: {widget.GetType().Name}"
+
     let rec buildSemanticTree ast = ast |> List.collect buildWidget
 
     /// Builds a Widget tree from a list of AST nodes
@@ -545,6 +568,18 @@ module Tree =
 
                 childrenWidgets
                 |> List.map (fun widget -> applyFragStyle widget parentFg parentBg parentFont url)
+
+            | "tiny" ->
+                let position = tryGetAttr "position" attrs |> Option.defaultValue "super"
+                let parentFg = tryGetAttr "foreground" attrs
+                let parentBg = tryGetAttr "background" attrs
+                let parentFont = tryGetAttr "font" attrs
+                let url = tryGetAttr "url" attrs
+                let childrenWidgets = children |> List.collect buildWidget
+
+                childrenWidgets
+                |> List.map (fun widget -> applyTinyStyle widget position parentFg parentBg parentFont url)
+                
             | "row" ->
                 let width =
                     tryGetAttr "width" attrs

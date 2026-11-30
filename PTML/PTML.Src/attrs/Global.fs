@@ -4,7 +4,7 @@ open PTML.Utils
 module Global =
 //#region POSSIBLE_VALUES
     let validTags = 
-        Set.ofList ["frag"; "text"; "row"; "column"; "layer"; "box"; "block"; "terminal"; "cell"; "snippet"; "spinner"; "hr"; "progress"; "escape"; "frame"; "cursor"; "tree"; "list"; "code"; "char"]
+        Set.ofList ["frag"; "text"; "row"; "column"; "layer"; "box"; "block"; "terminal"; "cell"; "snippet"; "spinner"; "hr"; "progress"; "escape"; "frame"; "cursor"; "tree"; "list"; "code"; "char"; "tiny"]
     let colorValues = 
         Set.ofList ["none"; "black"; "red"; "green"; "gold"; "blue"; "purple"; "cyan"; "fire"; "limegreen"; "yellow"; "lightblue"; "lilac"; "crystal"; "gray"; "lightgray"; "white"]
     let fontValues = Set.ofList ["none"; "bold"; "dim"; "italic"; "underline"; "slow-blink"; "rapid-blink"; "reverse"; "conceal"; "strike-through"; "double-underline"; "overline"]
@@ -16,6 +16,7 @@ module Global =
     let progresstype = Set.ofList ["blocks"; "square"; "dots"; "tiny-square"; "rhombus"]
     let boolean = Set.ofList ["true"; "false"]
     let frameworks = Set.ofList ["bold"; "pixels"; "cubic"; "point"; "border"; "picture"; "photograph"; "pythagoras"; "arrow"; "ascii"]
+    let tinyPosValue = Set.ofList ["sub"; "super"]
 //#endregion
 
 //#region VALIDATION_MAP
@@ -131,6 +132,13 @@ module Global =
             "execute-method", Set.ofList ["async"; "defer"]
         ]
         "char", Map.ofList ["codename", PTML.Char.validCodenames]
+        "tiny", Map.ofList [
+            "position", Set.empty
+            "foreground", Set.empty
+            "background", Set.empty
+            "font", fontValues
+            "url", Set.empty
+        ]
     ]
 //#endregion
 
