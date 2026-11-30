@@ -40,6 +40,6 @@ build_fs:
 	dotnet build
 
 pub:
-	dotnet publish -c $(PUBLISH_CONFIG) $(RELEASE_TARGET) $(PUBLISH_FLAGS) $(BUILD_PATH)
+	dotnet publish PTML/PTML.Src/PTML.Src.fsproj -c $(PUBLISH_CONFIG) $(RELEASE_TARGET) $(PUBLISH_FLAGS) $(BUILD_PATH)
 
 dobuild: build_fs pub

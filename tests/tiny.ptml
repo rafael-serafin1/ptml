@@ -1,4 +1,9 @@
 <?ptml encoding="UTF-8" terminal-resize="static"?>
 <terminal x-align="start">
-    <tiny position="super">Hello World</tiny>
+    <box>
+        <row>
+            <text>Copyright</text>
+            <tiny>c</tiny>
+        </row>
+    </box>
 </terminal>

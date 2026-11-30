@@ -12,27 +12,27 @@ module Drawers =
 
     let borderChars(border: Border) =
         match border with
-        | Single -> ("┌", "┐", "└", "┘", "─", "│")
-        | Double -> ("╔", "╗", "╚", "╝", "═", "║")
-        | Classic -> ("┍", "┑", "┕", "┙", "─", "│")
-        | Bold -> ("┏", "┓", "┗", "┛", "━", "┃")
-        | Strange -> ("╒", "╕", "╘", "╛", "═", "│")
-        | Rounded -> ("╭", "╮", "╰", "╯", "─", "│")
-        | Border.Ascii -> ("+", "+", "+", "+", "-", "|")
-        | Borderless -> ("", "", "", "", "", "")
-        | NoBorder -> ("", "", "", "", "", "")
+        | Single        -> ("┌", "┐", "└", "┘", "─", "│")
+        | Double        -> ("╔", "╗", "╚", "╝", "═", "║")
+        | Classic       -> ("┍", "┑", "┕", "┙", "─", "│")
+        | Bold          -> ("┏", "┓", "┗", "┛", "━", "┃")
+        | Strange       -> ("╒", "╕", "╘", "╛", "═", "│")
+        | Rounded       -> ("╭", "╮", "╰", "╯", "─", "│")
+        | Border.Ascii  -> ("+", "+", "+", "+", "-", "|")
+        | Borderless    -> ("", "", "", "", "", "")
+        | NoBorder      -> ("", "", "", "", "", "")
 
     let borderCharsContinuity(border: Border) =
         match border with
-        | Single -> ("├", "┤", "┬", "┴", "┼")
-        | Double -> ("╟", "╢", "╤", "╧", "╪")
-        | Classic -> ("┝", "┥", "┯", "┷", "┿")
-        | Bold -> ("┝", "┥", "┯", "┷", "┿")
-        | Strange -> ("╞", "╡", "╤", "╧", "╪")
-        | Rounded -> ("├", "┤", "┬", "┴", "┼")
-        | Border.Ascii -> ("+", "+", "+", "+", "+")
-        | Borderless -> ("", "", "", "", "")
-        | NoBorder -> ("", "", "", "", "")
+        | Single        -> ("├", "┤", "┬", "┴", "┼")
+        | Double        -> ("╟", "╢", "╤", "╧", "╪")
+        | Classic       -> ("┝", "┥", "┯", "┷", "┿")
+        | Bold          -> ("┝", "┥", "┯", "┷", "┿")
+        | Strange       -> ("╞", "╡", "╤", "╧", "╪")
+        | Rounded       -> ("├", "┤", "┬", "┴", "┼")
+        | Border.Ascii  -> ("+", "+", "+", "+", "+")
+        | Borderless    -> ("", "", "", "", "")
+        | NoBorder      -> ("", "", "", "", "")
 
 //#region HR_DRAWER
     let hrChars(ori: Orientation) =
@@ -47,6 +47,7 @@ module Drawers =
 //#endregion
 
 //#region BOX / BLOCK / FRAME
+    //#region BOX
     let drawBorder x y width height border borderColor =
         match border with
         | NoBorder
@@ -69,6 +70,7 @@ module Drawers =
             @ drawVertical left (top + 1) (bottom - 1) vertical fore
             @ drawVertical right (top + 1) (bottom - 1) vertical fore
 
+    //#region BLOCK
     let drawBorderWithTitle x y width height border borderColor title =
         match border with
         | NoBorder
@@ -107,7 +109,8 @@ module Drawers =
             @ drawHorizontal interiorStart interiorEnd bottom horizontal fore
             @ drawVertical left (top + 1) (bottom - 1) vertical fore
             @ drawVertical right (top + 1) (bottom - 1) vertical fore
-    
+
+    //#region FRAMES
     let drawFrame x y width height fw fwColor =
         match fw with
         | _ ->

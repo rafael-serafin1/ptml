@@ -9,3 +9,7 @@ Extensões para o projeto:
 - Ionide F#
 - Mindmap vscode extension
     - https://marketplace.visualstudio.com/items?itemName=hiroooo000.kakidash-on-vscode
+
+HíperTextos:
+- INASCII 
+    - https://inascii.com/fonts/ansi-regular/

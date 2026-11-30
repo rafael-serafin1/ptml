@@ -149,6 +149,8 @@ module Depth =
             (Some (PositionedTextWidget(text, foreground, background, font, url, metrics)), [])
         | PositionedFragWidget(text, foreground, background, font, url, metrics) ->
             (Some (PositionedFragWidget(text, foreground, background, font, url, metrics)), [])
+        | PositionedHyperWidget(text, ori, sh, ss, fg, bg, f, url, metrics) ->
+            (Some (PositionedHyperWidget(text, ori, sh, ss, fg, bg, f, url, metrics)), [])
         | PositionedTinyWidget(t, p, fg, bg, f, url, m) ->
             (Some (PositionedTinyWidget(t, p, fg, bg, f, url, m)), [])
         | PositionedCharWidget(codename, metrics) ->

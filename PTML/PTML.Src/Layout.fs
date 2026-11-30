@@ -1,13 +1,15 @@
 namespace PTML
+open System
+
 open PTML.Tree
 open PTML.Token
-open System
 open PTML.Spinner
 open PTML.Escape
 open PTML.Overflow
 open PTML.Char
 open PTML.Global
 open PTML.Tiny
+open PTML.Hyper
 
 module Layout = 
     type Metrics = {
@@ -19,24 +21,133 @@ module Layout =
     }
 
     type PositionedWidget =
-        | PositionedCharWidget of codename: CharCodename * metrics: Metrics
-        | PositionedCursorWidget of shape: Cursor.Shape * blink: string option * color: string option * visible: string option * metrics: Metrics
-        | PositionedHrWidget of ori:Orientation * width: Dimension * height: Dimension * metrics: Metrics
-        | PositionedSpinnerWidget of text:Types * interval:string * duration:string * completed:string * foreground:string option * background:string option * metrics:Metrics
-        | PositionedTextWidget of text:string * foreground:string option * background:string option * font:string option * url:string option * metrics:Metrics
-        | PositionedFragWidget of text: string * foreground: string option * background: string option * font: string option * url:string option * metrics: Metrics
-        | PositionedTinyWidget of text: string * position: Position * foreground: string option * background: string option * font: string option * url:string option * metrics: Metrics
-        | PositionedRowWidget of width:Dimension * overflow:OverflowValues * border:Border * gap:int * align:Align option * metrics:Metrics * children:PositionedWidget list
-        | PositionedColumnWidget of width:Dimension * overflow:OverflowValues * border:Border * gap:int * yAlign:Align option * metrics:Metrics * children:PositionedWidget list
-        | PositionedDepthWidget of index:int * overflow:OverflowValues * zAlign:Align option * gap:int * metrics:Metrics * children:PositionedWidget list
-        | PositionedCellWidget of metrics:Metrics * children:PositionedWidget list
-        | PositionedBoxWidget of width:Dimension * height:Dimension * overflow:OverflowValues * border:Border * borderColor:string option * align:Align option * padding:int * int * metrics:Metrics * children:PositionedWidget list
-        | PositionedBlockWidget of width:Dimension * height:Dimension * overflow:OverflowValues * border:Border * borderColor:string option * name:string option * align:Align option * padding:int * int * metrics:Metrics * children:PositionedWidget list
-        | PositionedGridWidget of border:Border * borderColor:string option * metrics: Metrics * children: GridLayout list
-        | PositionedTerminalWidget of width:Dimension * height:Dimension * foreground: string option * background: string option * xAlign:Align option * yAlign:Align option * windowT: string * tabT: string * metrics:Metrics * children:PositionedWidget list
-        | PositionedProgressWidget of tp: Progress.ProgressType * value: int * max: int * width: Dimension * height: Dimension * show: string option * metrics: Metrics
-        | PositionedEscapeWidget of escseq: string *sequence: EscapeSequence * multiplier: int * metrics: Metrics
-        | PositionedFrameWidget of frame: Frames.FrameWorks * fc: string option * width:Dimension * height:Dimension * overflow:OverflowValues * align: Align option * padding: int * int * metrics:Metrics * children:PositionedWidget list
+        | PositionedCharWidget of 
+              codename: CharCodename
+            * metrics : Metrics
+        | PositionedCursorWidget of 
+              shape  : Cursor.Shape
+            * blink  : string option
+            * color  : string option
+            * visible: string option
+            * metrics: Metrics
+        | PositionedHrWidget of 
+              ori    : Orientation
+            * width  : Dimension
+            * height : Dimension
+            * metrics: Metrics
+        | PositionedSpinnerWidget of 
+              text      : Types
+            * interval  : string
+            * duration  : string
+            * completed : string
+            * foreground: string option
+            * background: string option
+            * metrics   : Metrics
+        | PositionedTextWidget of 
+              text      : string
+            * foreground: string option
+            * background: string option
+            * font      : string option
+            * url       : string option
+            * metrics   : Metrics
+        | PositionedFragWidget of 
+              text      : string
+            * foreground: string option
+            * background: string option
+            * font      : string option
+            * url       : string option
+            * metrics   : Metrics
+        | PositionedHyperWidget of 
+              text       : string
+            * orientation: Orientation
+            * shadow     : HyperShadow option
+            * shadowStyle: Border option
+            * foreground : string option
+            * background : string option
+            * font       : string option
+            * url        : string option
+            * metrics    : Metrics
+        | PositionedTinyWidget of 
+              text      : string
+            * position  : Position
+            * foreground: string option
+            * background: string option
+            * font      : string option
+            * url       : string option
+            * metrics   : Metrics
+        | PositionedRowWidget of 
+              width   : Dimension
+            * overflow: OverflowValues
+            * border  : Border
+            * gap     : int
+            * align   : Align option
+            * metrics : Metrics
+            * children: PositionedWidget list
+        | PositionedColumnWidget of 
+              width   : Dimension
+            * overflow: OverflowValues
+            * border  : Border
+            * gap     : int
+            * yAlign  : Align option
+            * metrics : Metrics
+            * children: PositionedWidget list
+        | PositionedDepthWidget of 
+              index   : int
+            * overflow: OverflowValues
+            * zAlign  : Align option
+            * gap     : int
+            * metrics : Metrics
+            * children: PositionedWidget list
+        | PositionedCellWidget of 
+              metrics : Metrics
+            * children: PositionedWidget list
+        | PositionedBoxWidget of 
+              width      : Dimension
+            * height     : Dimension
+            * overflow   : OverflowValues
+            * border     : Border
+            * borderColor: string option
+            * align      : Align option
+            * padding    : int * int
+            * metrics    : Metrics
+            * children   : PositionedWidget list
+        | PositionedBlockWidget of 
+              width      : Dimension
+            * height     : Dimension
+            * overflow   : OverflowValues
+            * border     : Border
+            * borderColor: string option
+            * name       : string option
+            * align      : Align option
+            * padding    : int * int
+            * metrics    : Metrics
+            * children   : PositionedWidget list
+        | PositionedGridWidget of 
+            border          : Border
+            * borderColor   : string option
+            * metrics       : Metrics
+            * children      : GridLayout list
+        | PositionedTerminalWidget of
+            width                           : Dimension
+            * height                          : Dimension
+            * foreground                      : string option
+            * background                      : string option
+            * xAlign                          : Align option
+            * yAlign                          : Align option
+            * windowT                         : string
+            * tabT                            : string
+            * metrics                         : Metrics
+            * children                        : PositionedWidget list
+        | PositionedProgressWidget of 
+            tp                              : Progress.ProgressType
+            * value                           : int
+            * max                             : int
+            * width                           : Dimension
+            * height                          : Dimension
+            * show                            : string option
+            * metrics                         : Metrics
+        | PositionedEscapeWidget of escseq: string *sequence      : EscapeSequence * multiplier: int * metrics     : Metrics
+        | PositionedFrameWidget of frame  : Frames.FrameWorks * fc: string option * width      : Dimension * height: Dimension * overflow: OverflowValues * align: Align option * padding: int * int * metrics: Metrics * children: PositionedWidget list
 
     /// GRID TYPES
     and GridCell = {
@@ -69,6 +180,20 @@ module Layout =
             | BlockWidget(_, _, _, _, _, _, _, _, _, children)
             | TerminalWidget(_, _, _, _, _, _, _, _, children) -> containsCell children
             | _ -> false)
+
+    let private matchBorderOption (str: string option): Border option =
+        match str with
+        | None -> Some Single
+        | Some s ->
+            match s.ToLower() with
+            | "single"  -> Some Single
+            | "double"  -> Some Double
+            | "classic" -> Some Classic
+            | "bold"    -> Some Bold
+            | "strange" -> Some Strange
+            | "rounded" -> Some Rounded
+            | "ascii"   -> Some Border.Ascii
+            | _  -> failwith $"Unexpected type of border: {s}"
 
     let private charWidth = 1
     let private lineHeight = 1
@@ -109,6 +234,8 @@ module Layout =
                 PositionedSpinnerWidget(tp, interval, duration, completed, fg, bg, shiftMetrics metrics)
             | PositionedTextWidget(text, fg, bg, font, url,  metrics) -> PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
             | PositionedFragWidget(text, fg, bg, font, url, metrics) -> PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
+            | PositionedHyperWidget(text, ori, sh, ss, fg, bg, f, url, m) ->
+                PositionedHyperWidget(text, ori, sh, ss, fg, bg, f, url, shiftMetrics m)
             | PositionedTinyWidget(text, pos, fg, bg, font, url, metrics) ->
                 PositionedTinyWidget(text, pos, fg, bg, font, url, shiftMetrics metrics)
             | PositionedRowWidget(width, overflow, border, gap, align, metrics, children) ->
@@ -198,6 +325,7 @@ module Layout =
         | PositionedSpinnerWidget(_,_,_,_,_,_,m)
         | PositionedTextWidget(_, _, _, _, _, m)
         | PositionedFragWidget(_, _, _, _, _, m)
+        | PositionedHyperWidget(_, _, _, _, _, _, _, _, m)
         | PositionedTinyWidget(_, _, _, _, _, _, m)
         | PositionedRowWidget(_, _, _, _, _, m, _)
         | PositionedColumnWidget(_, _, _, _, _, m, _)
@@ -305,6 +433,19 @@ module Layout =
         | FragWidget(text, fg, bg, font, url) ->
             let w, h = calculateTextMetrics text
             PositionedFragWidget(text, fg, bg, font, url, { x = 0; y = 0; w = w * charWidth; h = max lineHeight h })
+
+        | HyperWidget(text, ori, sh, ss, fg, bg, f, url) ->
+            let finalOri = matchHyperType ori
+            let shadow = matchShadowType sh
+            let shadow_style = 
+                matchBorderOption ss
+                |> Option.defaultValue Single
+
+            let translatedText = translateTextToHyper text finalOri shadow shadow_style
+            let w, h = calculateTextMetrics translatedText
+
+            PositionedHyperWidget(translatedText, finalOri, shadow, Some shadow_style, fg, bg, f, url, { x = 0; y = 0; w = w; h = h })
+
         | TinyWidget(text, pos, fg, bg, font, url) ->
             let w, h = calculateTextMetrics text
             let position = matchTinyPosition pos

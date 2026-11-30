@@ -153,44 +153,48 @@ module Program =
             else
                 PTMLMessage("The --window flag is currently supported only on Windows. Continuing in the current terminal.", MessageStatus.Warning)
 
-        let mutable S: Token.Status option = None
-        match config.command with
-        | Some Run -> 
-            match config.filePath with
-            | Some file -> 
-                if shouldOpenWindow then
-                    openInSystemWindow [| "run"; file |] |> ignore
-                    Environment.Exit(0)
-                else
-                    S <- Some (run(file))
+        try
+            let mutable S: Token.Status option = None
+            match config.command with
+            | Some Run -> 
+                match config.filePath with
+                | Some file -> 
+                    if shouldOpenWindow then
+                        openInSystemWindow [| "run"; file |] |> ignore
+                        Environment.Exit(0)
+                    else
+                        S <- Some (run(file))
+                | None -> ()
+            | Some Watch -> 
+                match config.filePath with
+                | Some file -> 
+                    if shouldOpenWindow then
+                        openInSystemWindow [| "watch"; file |] |> ignore
+                        S <- Some Status.Success
+                    else
+                        S <- Some (watch(file))
+                | None -> ()
+            | Some Debug ->
+                match config.filePath with 
+                | Some file -> 
+                    if shouldOpenWindow then
+                        openInSystemWindow [| "debug"; file |] |> ignore
+                        Environment.Exit(0)
+                    else
+                        S <- Some (debug(file))
+                | None -> ()
             | None -> ()
-        | Some Watch -> 
-            match config.filePath with
-            | Some file -> 
-                if shouldOpenWindow then
-                    openInSystemWindow [| "watch"; file |] |> ignore
-                    S <- Some Status.Success
-                else
-                    S <- Some (watch(file))
-            | None -> ()
-        | Some Debug ->
-            match config.filePath with 
-            | Some file -> 
-                if shouldOpenWindow then
-                    openInSystemWindow [| "debug"; file |] |> ignore
-                    Environment.Exit(0)
-                else
-                    S <- Some (debug(file))
-            | None -> ()
-        | None -> ()
 
-        for flag: Flag in config.flags do
-            match flag with
-            | Help h -> printfn "%s" help
-            | Version v -> printfn "%s" version
-            | Window w -> ()                                // a flag de window é processada mais tarde, quando o programa for rodar
-            
-
-        match S with
-        | Some s -> Token.defineStatus(s)
-        | None -> 404
+            for flag: Flag in config.flags do
+                match flag with
+                | Help h    -> printfn "%s" help
+                | Version v -> printfn "%s" version
+                | Window w  -> ()                                // a flag de window é processada mais tarde, quando o programa for rodar
+                
+            match S with
+            | Some s -> Token.defineStatus(s)
+            | None -> 404
+        with
+        | ex -> 
+            printfn "%s" ex.Message
+            404

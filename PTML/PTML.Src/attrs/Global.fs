@@ -4,7 +4,7 @@ open PTML.Utils
 module Global =
 //#region POSSIBLE_VALUES
     let validTags = 
-        Set.ofList ["frag"; "text"; "row"; "column"; "layer"; "box"; "block"; "terminal"; "cell"; "snippet"; "spinner"; "hr"; "progress"; "escape"; "frame"; "cursor"; "tree"; "list"; "code"; "char"; "tiny"]
+        Set.ofList ["frag"; "text"; "row"; "column"; "layer"; "box"; "block"; "terminal"; "cell"; "snippet"; "spinner"; "hr"; "progress"; "escape"; "frame"; "cursor"; "tree"; "list"; "code"; "char"; "tiny"; "hyper"]
     let colorValues = 
         Set.ofList ["none"; "black"; "red"; "green"; "gold"; "blue"; "purple"; "cyan"; "fire"; "limegreen"; "yellow"; "lightblue"; "lilac"; "crystal"; "gray"; "lightgray"; "white"]
     let fontValues = Set.ofList ["none"; "bold"; "dim"; "italic"; "underline"; "slow-blink"; "rapid-blink"; "reverse"; "conceal"; "strike-through"; "double-underline"; "overline"]
@@ -139,6 +139,15 @@ module Global =
             "font", fontValues
             "url", Set.empty
         ]
+        "hyper", Map.ofList [
+            "orientation", orientation
+            "shadow", Set.empty
+            "shadow-style", borderValues
+            "foreground", Set.empty
+            "background", Set.empty
+            "font", fontValues
+            "url", Set.empty
+        ]
     ]
 //#endregion
 
@@ -193,7 +202,7 @@ module Global =
         | Overline = 10
         | DoubleUnderLine = 11
 
-    type Orientation =
+    type Orientation = 
         | Vertical
         | Horizontal
 //#endregion

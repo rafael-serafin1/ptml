@@ -42,7 +42,7 @@ module Escape =
     let calculateTextMetrics (text: string) =
         let mutable maxWidth = 0
         let mutable currentWidth = 0
-        let mutable lines = 0
+        let mutable lines = 1
         let updateLine () =
             if currentWidth > maxWidth then maxWidth <- currentWidth
             currentWidth <- 0

@@ -54,6 +54,11 @@ module Render =
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
         | PositionedFragWidget(text, fg, bg, font, url, metrics) ->
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
+        | PositionedHyperWidget(text, ori, sh, ss, fg, bg, font, url, metrics) ->
+            text.Split('\n')
+            |> Array.mapi (fun line text ->
+                DrawChar(text, offsetX + metrics.x, offsetY + metrics.y + line, fg, bg, font, url))
+            |> Array.toList
         | PositionedTinyWidget(text, pos, fg, bg, font, url, metrics) ->
             let predicate = translateTinyContent pos text
             [ DrawChar(predicate, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]

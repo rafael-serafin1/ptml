@@ -41,6 +41,15 @@ module Tree =
             background: string option *
             font      : string option *
             url       : string option
+        | HyperWidget of
+            text       : string *
+            orientation: string *
+            shadow     : string option *
+            shadowStyle: string option *
+            foreground : string option *
+            background : string option *
+            font       : string option *
+            url        : string option
         | RowWidget of
             width   : Dimension *
             overflow: OverflowValues *
@@ -467,14 +476,41 @@ module Tree =
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if font.IsSome then font else parentFont
             let finalUrl = if url.IsSome then url else parentUrl
+
             TinyWidget(text, pos, finalFg, finalBg, finalFont, finalUrl)
         | TextWidget(text, fg, bg, font, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if font.IsSome then font else parentFont
             let finalUrl = if url.IsSome then url else parentUrl
+
             TinyWidget(text, pos, finalFg, finalBg, finalFont, finalUrl)
         | _ -> failwith $"Invalid child inside <tiny>: {widget.GetType().Name}"
+
+    let private applyHyperStyle widget orientation shadow shadow_style parentFg parentBg parentFont parentUrl =
+        match widget with
+        | HyperWidget(text, o, s, ss, fg, bg, f, url) ->
+            let finalFg = if fg.IsSome then fg else parentFg
+            let finalBg = if bg.IsSome then bg else parentBg
+            let finalFont = if f.IsSome then f else parentFont
+            let finalUrl = if url.IsSome then url else parentUrl
+
+            HyperWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+        | TextWidget(text, fg, bg, font, url) ->
+            let finalFg = if fg.IsSome then fg else parentFg
+            let finalBg = if bg.IsSome then bg else parentBg
+            let finalFont = if font.IsSome then font else parentFont
+            let finalUrl = if url.IsSome then url else parentUrl
+
+            HyperWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+        | FragWidget(text, fg, bg, font, url) ->
+            let finalFg = if fg.IsSome then fg else parentFg
+            let finalBg = if bg.IsSome then bg else parentBg
+            let finalFont = if font.IsSome then font else parentFont
+            let finalUrl = if url.IsSome then url else parentUrl
+
+            HyperWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+        | _ -> failwith $"Invalid child inside <hyper>: {widget.GetType().Name}"
 
     let rec buildSemanticTree ast = ast |> List.collect buildWidget
 
@@ -571,6 +607,7 @@ module Tree =
 
             | "tiny" ->
                 let position = tryGetAttr "position" attrs |> Option.defaultValue "super"
+                
                 let parentFg = tryGetAttr "foreground" attrs
                 let parentBg = tryGetAttr "background" attrs
                 let parentFont = tryGetAttr "font" attrs
@@ -580,6 +617,25 @@ module Tree =
                 childrenWidgets
                 |> List.map (fun widget -> applyTinyStyle widget position parentFg parentBg parentFont url)
                 
+            | "hyper" ->
+                let orientation = tryGetAttr "orientation" attrs |> Option.defaultValue "horizontal"
+                let shadow = tryGetAttr "shadow" attrs
+                
+                let shadow_style = 
+                    match shadow with
+                    | None   -> None
+                    | Some _ ->
+                        Some (tryGetAttr "shadow-style" attrs |> Option.defaultValue "left")
+
+                let parentFg = tryGetAttr "foreground" attrs
+                let parentBg = tryGetAttr "background" attrs
+                let parentFont = tryGetAttr "font" attrs
+                let url = tryGetAttr "url" attrs
+                let childrenWidgets = children |> List.collect buildWidget
+
+                childrenWidgets
+                |> List.map (fun widget -> applyHyperStyle widget orientation shadow shadow_style parentFg parentBg parentFont url)
+
             | "row" ->
                 let width =
                     tryGetAttr "width" attrs
