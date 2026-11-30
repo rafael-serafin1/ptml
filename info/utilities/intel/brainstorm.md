@@ -217,6 +217,8 @@ Atributo responsável por aderir uma url de um site ao texto. Compartilhado entr
 ```
 <text>
 <frag>
+<tiny>
+<hyper>
 ```
 
 Seu uso é simples:
@@ -232,15 +234,17 @@ Github
 ```
 ---
 ## Atributos Multivalorados
-São atributos que podem ter um ou mais valores simultaneamente, sendo esses divididos por ';'.
+São atributos que podem ter um ou mais valores simultaneamente, sendo esses divididos por ';'. 
+
+> Para se definir se um atributo pode ser multivalorado ou não, basta olhar para cada valor do atributo, se o valor for independente, ou seja, se for um valor que não depende de pattern-matching, então é um atributo multivalorado.
 
 Exemplo:
 `font="italic;bold"`
 
 Os atributos que suportam mais de um valor ao mesmo tempo são:
 ```
-font
-sequence
+font                        (atributo que define a estilização de fonte do texto)
+sequence                    (<escape>)
 ```
 
 ---
@@ -1140,6 +1144,11 @@ Exemplo 2:
 └┴┘
 ```
 
+### **Atributos**:
+
+***fair-distribution***:
+Atributo booleano que determina como será feita a divisão do tamanho das células. Quando `true`, todas as células tem o mesmo tamanho. Por outro lado, quando `false`, as células tem tamanho adequado para confortar o conteúdo dentro.
+
 ---
 ## Elemento `<spinner>`
 
@@ -1280,7 +1289,7 @@ Atributo que todos os elementos possuem e que faz a adição dos atributos resum
 ## Elemento `<hyper>`
 
 `<hyper></hyper>`
-Elemento com o objetivo de gerar letras grandes, visualmente marcantes, usando caracteres do terminal.
+Elemento com o objetivo de gerar letras grandes, visualmente marcantes, usando caracteres do terminal. Foi usado a ferramenta FIGlet (InASCII) para fazer os títulos.
 
 Exemplo:
 - Input
@@ -1290,20 +1299,58 @@ Exemplo:
 
 - Output
 ```cmd
-##### #      ####
-#     #     #    
-####  #      ### 
-#     #         #
-##### ##### #### 
+███████ ██      ███████
+██      ██      ███
+██████  ██      ███████
+██      ██          ███
+███████ ███████ ███████
 ```
 
 ### **Atributos**:
 
-***format***:
+***orientation***:
 Declara o tipo de hipertexto (basicamente a orientação das letras, se é horizontal ou vertical). Valores possíveis:
 ```
-outdoor             (horizontal & valor padrão)
-banner              (vertical)
+horizontal             (valor padrão)
+vertical              
+```
+
+***shadow***:
+Define se há ou não sombreado e também define a direção de projeção da sombra. Valores possíveis:
+```
+none
+left
+right
+top
+bottom
+```
+
+***shadow-style***:
+Atribui uma estilização própria para a sombra (basicamente muda o caractere que cria a sombra). Valores possíveis:
+```
+single              (┌ ┐ └ ┘ ─ │, valor padrão)
+double              (╔ ╗ ╚ ╝ ═ ║)
+bold                (┏ ┓ ┗ ┛ ━ ┃)
+strange             (╒ ╕ ╘ ╛ ═ │) 
+classic             (┍ ┑ ┕ ┙ ─ │)
+rounded             (╭ ╮ ╰ ╯ ─ │)
+ascii               (+ - |)
+```
+
+Exemplo .1:
+- Input
+```ptml
+<hyper shadow="left" shadow-style="single">PTML</hyper>
+```
+
+- Output
+```cmd
+██████┐ ████████┐███┐   ███┐██┐     
+██┌──██┐└──██┌──┘████┐ ████│██│     
+██████┌┘   ██│   ██┌████┌██│██│     
+██┌───┘    ██│   ██│└██┌┘██│██│     
+██│        ██│   ██│ └─┘ ██│███████┐
+└─┘        └─┘   └─┘     └─┘└──────┘
 ```
 
 ---
