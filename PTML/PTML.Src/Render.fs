@@ -8,6 +8,7 @@ open PTML.Drawers
 open PTML.FontCode
 open PTML.Terminal
 open PTML.OverflowFunctions
+open PTML.Tiny
 
 module Render =
     let rec private renderWidget applyTerminalEffects offsetX offsetY widget =
@@ -53,6 +54,9 @@ module Render =
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
         | PositionedFragWidget(text, fg, bg, font, url, metrics) ->
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
+        | PositionedTinyWidget(text, pos, fg, bg, font, url, metrics) ->
+            let predicate = translateTinyContent pos text
+            [ DrawChar(predicate, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
         
         | PositionedSpinnerWidget(tp, inter, dur, comp, fg, bg, metrics) ->
             [ DrawSpinner(tp, offsetX + metrics.x, offsetY + metrics.y, inter, dur, comp, fg, bg) ]
