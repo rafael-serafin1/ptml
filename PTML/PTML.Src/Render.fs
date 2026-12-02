@@ -21,14 +21,18 @@ module Render =
             let finalString = codename |> matchCodename |> string
 
             [ DrawChar(finalString, baseX, baseY, None, None, None, None) ]
+
         | PositionedCursorWidget(sh, blk, clr, v, metrics) ->
             let baseX = offsetX + metrics.x
             let baseY = offsetY + metrics.y
             [ CursorStyle(sh, baseX, baseY, blk, clr, v) ]
+
         | PositionedEscapeWidget(esc, _, _, metrics) ->
             let baseX = offsetX + metrics.x
             let baseY = offsetY + metrics.y
+
             drawEscapedText baseX baseY esc None None None None
+
         | PositionedProgressWidget(tp, value, max, width, height, show, metrics) ->
             let mutable baseX = offsetX + metrics.x
             let baseY = offsetY + metrics.y
@@ -49,7 +53,7 @@ module Render =
 
         | PositionedTextWidget(text, fg, bg, font, url, metrics) ->
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
-            
+
         | PositionedFragWidget(text, fg, bg, font, url, metrics) ->
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
 

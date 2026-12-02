@@ -8,6 +8,7 @@ open PTML.Parser
 open PTML.Spinner
 open PTML.Progress
 open PTML.Escape
+open PTML.MVAttrs
 open PTML.Overflow
 open PTML.Code
 open PTML.Title
@@ -111,8 +112,16 @@ module Tree =
             width: Dimension *
             height: Dimension *
             show: string option
-        | EscapeWidget of sequence: Escape.EscapeSequence * multiplier: int
-        | CursorWidget of shape: Cursor.Shape * blink: string option * color: string option * visible: string option
+        | EscapeWidget of
+            sequence: EscapeSequence list
+            * multiplier: int
+
+        | CursorWidget of
+            shape: Cursor.Shape
+            * blink: string option
+            * color: string option
+            * visible: string option
+
         | FrameWidget of
             tp: Frames.FrameWorks *
             color: string option *
@@ -427,9 +436,11 @@ module Tree =
         | CharWidget codename ->
             let text = string (matchCodename codename)
             TextWidget(text, parentFg, parentBg, parentFont, parentUrl)
+
         | EscapeWidget(seq, multi) ->
             let char = concatEscapes (seq, multi)
             TextWidget(char, None, None, None, None)
+
         | TextWidget(text, fg, bg, font, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
@@ -452,6 +463,7 @@ module Tree =
         | EscapeWidget(seq, multi) ->
             let char = concatEscapes (seq, multi)
             FragWidget(char, None, None, None, None)
+
         | FragWidget(text, fg, bg, font, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
@@ -839,8 +851,8 @@ module Tree =
             | "escape" ->
                 let sequence =
                     tryGetAttr "sequence" attrs
-                    |> Option.map parseEscapeSequence
-                    |> Option.defaultValue EscapeSequence.Break
+                    |> Option.map MVAttrs.parseEscapes
+                    |> Option.defaultValue [ EscapeSequence.Break ]
 
                 let multiplier = parseIntAttr "multiplier" 1 attrs
                 [ EscapeWidget(sequence, multiplier) ]

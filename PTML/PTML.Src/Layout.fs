@@ -141,7 +141,7 @@ module Layout =
             height: Dimension *
             show: string option *
             metrics: Metrics
-        | PositionedEscapeWidget of escseq: string * sequence: EscapeSequence * multiplier: int * metrics: Metrics
+        | PositionedEscapeWidget of escseq: string * sequence: EscapeSequence list * multiplier: int * metrics: Metrics
         | PositionedFrameWidget of
             frame: Frames.FrameWorks *
             fc: string option *
@@ -453,15 +453,7 @@ module Layout =
     let flowAdvance (widget: PositionedWidget) =
         match widget with
         | PositionedEscapeWidget(_, seq, multi, _) ->
-            match seq with
-            | EscapeSequence.NewLine
-            | EscapeSequence.Break
-            | EscapeSequence.VerticalTab
-            | EscapeSequence.FormFeed -> (0, max 1 multi)
-            | EscapeSequence.HorizontalTab -> (4 * multi, 0)
-            | EscapeSequence.CarriageReturn
-            | EscapeSequence.BackSpace
-            | EscapeSequence.AudibleBell -> (0, 0)
+            resolveEscapeMetrics (seq, multi)
         | _ -> (totalWidth widget, totalHeight widget)
 
     let flowWidth (widget: PositionedWidget) = fst (flowAdvance widget)
@@ -566,10 +558,12 @@ module Layout =
             let w, h = calculateTextMetrics text
             let position = matchTinyPosition pos
             PositionedTinyWidget(text, position, fg, bg, font, url, { x = 0; y = 0; w = w; h = h })
+
         | EscapeWidget(seq, multi) ->
             let w, h = resolveEscapeMetrics (seq, multi)
             let esc = Escape.concatEscapes (seq, multi)
             PositionedEscapeWidget(esc, seq, multi, { x = 0; y = 0; w = w; h = h })
+
         | RowWidget(width, overflow, border, gap, align, children) ->
             let positionedChildren =
                 children |> List.map (fun child -> layoutWidget child None None)

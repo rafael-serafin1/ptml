@@ -142,15 +142,15 @@ export const pages = {
       {
         title: "Atributos multivalorados",
         text:
-          "Quando um atributo aceita vários valores independentes ao mesmo tempo, eles são separados por ponto e vírgula (`;`). Atualmente, `font` é o atributo multivalorado implementado: combine estilos como `italic` e `bold` em uma única declaração.",
+          "Quando um atributo aceita vários valores independentes ao mesmo tempo, eles são separados por ponto e vírgula (`;`). `font` combina estilos ANSI, enquanto `sequence` em `<escape>` insere as sequências de controle na ordem declarada.",
         examples: [
           {
             title: "Fonte em negrito e itálico",
             code: `<text font="bold;italic">Título destacado</text>`,
           },
           {
-            title: "Múltiplos estilos com cor",
-            code: `<text foreground="limegreen" font="underline;double-underline">Texto enfatizado</text>`,
+            title: "Múltiplas sequências",
+            code: `<escape sequence="break;horizontal-tab" />`,
           },
         ],
       },
@@ -743,11 +743,15 @@ export const pages = {
       {
         title: "Repetir uma sequência",
         text:
-          "`multiplier` define quantas vezes a sequência será inserida. O padrão é `1`; o parser exige um inteiro positivo.",
+          "`multiplier` define quantas vezes a sequência será inserida. O padrão é `1`; o parser exige um inteiro positivo. Com vários valores em `sequence`, o conjunto é repetido na ordem declarada.",
         examples: [
           {
             title: "Duas quebras de linha",
             code: `<text>Antes<escape sequence="break" multiplier="2" />Depois</text>`,
+          },
+          {
+            title: "Repetir duas sequências",
+            code: `<escape sequence="break;horizontal-tab" multiplier="2" />`,
           },
         ],
       },

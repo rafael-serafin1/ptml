@@ -245,7 +245,7 @@ Exemplo:
 Os atributos que suportam mais de um valor ao mesmo tempo são:
 ```
 font                        (atributo que define a estilização de fonte do texto, implementado)   
-sequence                    (<escape>, ainda não implementado, mas previsto para implementação)
+sequence                    (<escape>, atributo multivalorado implementado)
 ```
 
 ---

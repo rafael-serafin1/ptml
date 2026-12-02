@@ -1,6 +1,7 @@
 namespace PTML
 
 open PTML.FontCode
+open PTML.Escape
 
 // Parsing of multi-value attributes
 module MVAttrs =
@@ -35,3 +36,13 @@ module MVAttrs =
             else
                 fontCode attr
 //#endregion
+
+    let parseEscapes (sequences: string): EscapeSequence list =
+        parseMultiValued sequences
+        |> Array.map (function
+            | Some sequence ->
+                match tryMatchEscapeSequence sequence with
+                | Some parsed -> parsed
+                | None -> failwith $"Unexpected value in 'sequence': {sequence}."
+            | None -> failwith "Escape sequence cannot be empty.")
+        |> Array.toList
