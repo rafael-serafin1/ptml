@@ -133,7 +133,7 @@ module Global =
                     [
                         "foreground", Set.empty
                         "background", Set.empty
-                        "font", fontValues
+                        "font", Set.empty
                         "url", Set.empty
                     ]
                 "text",
@@ -141,7 +141,7 @@ module Global =
                     [
                         "foreground", Set.empty
                         "background", Set.empty
-                        "font", fontValues
+                        "font", Set.empty
                         "url", Set.empty
                     ]
                 "row",
@@ -278,7 +278,7 @@ module Global =
                         "position", Set.empty
                         "foreground", Set.empty
                         "background", Set.empty
-                        "font", fontValues
+                        "font", Set.empty
                         "url", Set.empty
                     ]
                 "title",
@@ -289,8 +289,7 @@ module Global =
                         "shadow-style", borderValues
                         "foreground", Set.empty
                         "background", Set.empty
-                        "font", fontValues
-                        "url", Set.empty
+                        "font", Set.empty
                     ]
             ]
     //#endregion
@@ -413,10 +412,9 @@ module Global =
             attrs
             |> List.filter (fun (name, _) -> name <> "id" && name <> "snippet" && name <> "content")
 
-        ({
+        {
             Id = id
             Snippet = snippet
             Content = tryMatchContentAttrValue (content)
-         },
-         filtered)
+        }, filtered
 //#endregion

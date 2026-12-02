@@ -22,6 +22,10 @@ export const navigation = [
       { title: "<char>", path: "/docs/tags/char" },
       { title: "<spinner>", path: "/docs/tags/spinner" },
       { title: "<list>", path: "/docs/tags/list" },
+      { title: "<tiny>", path: "/docs/tags/tiny" },
+      { title: "<title>", path: "/docs/tags/title" },
+      { title: "<frame>", path: "/docs/tags/frame" },
+      { title: "<tree>", path: "/docs/tags/tree" },
       { title: "<terminal>", path: "/docs/tags/terminal" },
     ],
   },
@@ -132,6 +136,21 @@ export const pages = {
           {
             title: "Trecho dentro de texto",
             code: `<text>Estado: <frag foreground="green">ativo</frag></text>`,
+          },
+        ],
+      },
+      {
+        title: "Atributos multivalorados",
+        text:
+          "Quando um atributo aceita vários valores independentes ao mesmo tempo, eles são separados por ponto e vírgula (`;`). `font` combina estilos ANSI, enquanto `sequence` em `<escape>` insere as sequências de controle na ordem declarada.",
+        examples: [
+          {
+            title: "Fonte em negrito e itálico",
+            code: `<text font="bold;italic">Título destacado</text>`,
+          },
+          {
+            title: "Múltiplas sequências",
+            code: `<escape sequence="break;horizontal-tab" />`,
           },
         ],
       },
@@ -286,6 +305,93 @@ export const pages = {
           {
             title: "URL no trecho",
             code: `<text>Visite <frag url="https://github.com/rafael-serafin1/ptml">o projeto</frag>.</text>`,
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/tags/tiny": {
+    title: "<tiny>",
+    eyebrow: "Elemento concreto",
+    description:
+      "Converte o conteúdo em caracteres Unicode sobrescritos ou subscritos.",
+    sections: [
+      {
+        title: "Posição do texto",
+        text:
+          "Por padrão, `<tiny>` usa `position=\"super\"`. Use `position=\"sub\"` para produzir caracteres subscritos. Caracteres sem símbolo correspondente são preservados como estão.",
+        examples: [
+          {
+            title: "Texto sobrescrito",
+            code: `<tiny>Hello World</tiny>`,
+          },
+          {
+            title: "Texto subscrito",
+            code: `<tiny position="sub">H2O + CO2</tiny>`,
+          },
+        ],
+      },
+      {
+        title: "Atributos implementados",
+        text:
+          "Os atributos reconhecidos são `position` (`super` ou `sub`), `foreground`, `background`, `font` e `url`. Os atributos de estilo seguem o mesmo conjunto usado por elementos de texto.",
+        examples: [
+          {
+            title: "Texto minúsculo estilizado",
+            code: `<tiny position="super" foreground="limegreen" font="bold">PTML</tiny>`,
+          },
+          {
+            title: "Link em texto pequeno",
+            code: `<tiny url="https://github.com/rafael-serafin1/ptml">github</tiny>`,
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/tags/title": {
+    title: "<title>",
+    eyebrow: "Elemento concreto",
+    description:
+      "Renderiza texto em letras grandes compostas por caracteres do terminal.",
+    sections: [
+      {
+        title: "Título grande",
+        text:
+          "Use o conteúdo da tag como texto de entrada. `<title>` possui suporte aos alfabetos definidos pela implementação e converte o texto conforme o tamanho e a orientação configurados.",
+        examples: [
+          {
+            title: "Título horizontal",
+            code: `<title>PTML</title>`,
+          },
+          {
+            title: "Título vertical",
+            code: `<title orientation="vertical">ELS</title>`,
+          },
+        ],
+      },
+      {
+        title: "Sombra",
+        text:
+          "Use `shadow` para escolher a direção da sombra: `none`, `left`, `right`, `top` ou `bottom`. Com `shadow-style`, selecione o estilo dos caracteres da borda da sombra.",
+        examples: [
+          {
+            title: "Sombra à direita",
+            code: `<title shadow="right" shadow-style="double">PTML</title>`,
+          },
+          {
+            title: "Sem sombra",
+            code: `<title shadow="none">PTML</title>`,
+          },
+        ],
+      },
+      {
+        title: "Atributos implementados",
+        text:
+          "O parser reconhece `orientation` (`horizontal` ou `vertical`), `shadow`, `shadow-style` (`single`, `double`, `classic`, `bold`, `strange`, `rounded` ou `ascii`), `foreground`, `background` e `font`.",
+        examples: [
+          {
+            title: "Título estilizado",
+            code: `<title orientation="horizontal" foreground="limegreen" font="bold" shadow="bottom" shadow-style="bold">PTML</title>`,
           },
         ],
       },
@@ -505,6 +611,68 @@ export const pages = {
       },
     ],
   },
+  "/docs/tags/frame": {
+    title: "<frame>",
+    eyebrow: "Elemento concreto",
+    description:
+      "Enquadra o conteúdo com um dos estilos de borda disponíveis.",
+    sections: [
+      {
+        title: "Enquadramento básico",
+        text:
+          "Por padrão, `<frame>` usa o estilo `photograph`. O contêiner pode envolver texto, linhas, colunas e outros elementos suportados.",
+        examples: [
+          {
+            title: "Exemplo simples",
+            code: `<frame>
+  <text>Hello World</text>
+</frame>`,
+          },
+          {
+            title: "Estilo de borda",
+            code: `<frame framework="border" frame-color="limegreen">
+  <text>Servidor online</text>
+</frame>`,
+          },
+        ],
+      },
+      {
+        title: "Tamanho e alinhamento",
+        text:
+          "Use `width` e `height` para definir dimensões, `align` para alinhar o conteúdo dentro da largura disponível e `padding` para adicionar espaço horizontal e vertical. `overflow` controla o comportamento definido pelo layout.",
+        examples: [
+          {
+            title: "Conteúdo centralizado",
+            code: `<frame framework="photograph" width="12" align="center" padding="1">
+  <text>Centralizado</text>
+</frame>`,
+          },
+          {
+            title: "Fluxo interno",
+            code: `<frame framework="bold" overflow="break">
+  <row gap="1">
+    <text>Red</text>
+    <text>John</text>
+  </row>
+</frame>`,
+          },
+        ],
+      },
+      {
+        title: "Atributos implementados",
+        text:
+          "`framework` aceita `bold`, `pixels`, `cubic`, `point`, `border`, `picture`, `photograph`, `pythagoras`, `arrow` e `ascii`. `align` aceita `start`, `center` e `end`; `overflow` aceita `break`, `wrap`, `cut` e `clip`. `frame-color` usa os nomes de cor reconhecidos pelo projeto.",
+        examples: [
+          {
+            title: "Estilo ASCII",
+            code: `<frame framework="ascii" frame-color="gray" align="end">
+  <text>Fim</text>
+</frame>`,
+          },
+        ],
+      },
+    ],
+  },
   "/docs/tags/hr": {
     title: "<hr>",
     eyebrow: "Elemento concreto",
@@ -575,11 +743,15 @@ export const pages = {
       {
         title: "Repetir uma sequência",
         text:
-          "`multiplier` define quantas vezes a sequência será inserida. O padrão é `1`; o parser exige um inteiro positivo.",
+          "`multiplier` define quantas vezes a sequência será inserida. O padrão é `1`; o parser exige um inteiro positivo. Com vários valores em `sequence`, o conjunto é repetido na ordem declarada.",
         examples: [
           {
             title: "Duas quebras de linha",
             code: `<text>Antes<escape sequence="break" multiplier="2" />Depois</text>`,
+          },
+          {
+            title: "Repetir duas sequências",
+            code: `<escape sequence="break;horizontal-tab" multiplier="2" />`,
           },
         ],
       },
@@ -744,6 +916,50 @@ export const pages = {
 </list>`,
           },
         ],
+      },
+    ],
+  },
+  "/docs/tags/tree": {
+    title: "<tree>",
+    eyebrow: "Elemento concreto",
+    description:
+      "Desenha a estrutura de diretórios de um caminho no terminal.",
+    sections: [
+      {
+        title: "Árvore de diretórios",
+        text:
+          "`path` é obrigatório e pode ser relativo ou absoluto. Caminhos relativos são resolvidos a partir do diretório de trabalho atual do processo.",
+        examples: [
+          {
+            title: "Projeto atual",
+            code: `<tree path="." />`,
+          },
+          {
+            title: "Diretório específico",
+            code: `<tree path="./docs-site" />`,
+          },
+        ],
+      },
+      {
+        title: "Limite de itens",
+        text:
+          "Use `root-limit` para limitar quantos filhos são exibidos em cada diretório. O valor padrão é `5`. Diretórios são exibidos antes dos arquivos, os nomes são ordenados alfabeticamente e links para diretórios não têm seu destino percorrido.",
+        examples: [
+          {
+            title: "Mostrar até três itens por diretório",
+            code: `<tree path="." root-limit="3" />`,
+          },
+          {
+            title: "Sem limite de contagem",
+            code: `<tree path="./src" root-limit="100" />`,
+          },
+        ],
+      },
+      {
+        title: "Comportamento da saída",
+        text:
+          "A árvore mostra conectores Unicode e o nome da raiz na primeira linha. Arquivos e diretórios ocultos ou de sistema são ignorados. Quando o diretório possui mais itens que `root-limit`, uma linha indica quantos itens foram omitidos.",
+        examples: [],
       },
     ],
   },

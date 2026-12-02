@@ -28,6 +28,7 @@ testing/
 # specifics
 bin/
 obj/
+build/
 
 .fake
 .markdown

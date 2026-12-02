@@ -11,7 +11,7 @@ module Parser =
     let isGlobalAttribute(name: string): bool = 
         Set.contains name Global.globalAttributes
 
-    let validateAttribute tag name value =
+    let validateAttribute tag name (value: string) =
         if tag = "snippet" then
             Valid
         else
@@ -19,7 +19,13 @@ module Parser =
             | Some attrMap ->
                 match Map.tryFind name attrMap with
                 | Some valueSet ->
-                    if valueSet <> Set.empty then
+                    if tag = "escape" && name = "sequence" then
+                        let sequences = value.Split(';') |> Array.map (fun item -> item.Trim())
+                        if sequences |> Array.forall (fun item -> Set.contains item valueSet) then
+                            Valid
+                        else
+                            InvalidValue $"Invalid value for {name}: {value}"
+                    elif valueSet <> Set.empty then
                         if not (Set.contains value valueSet) then
                             InvalidValue $"Invalid value for {name}: {value}"
                         else

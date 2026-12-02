@@ -61,7 +61,6 @@ module Layout =
             foreground: string option *
             background: string option *
             font: string option *
-            url: string option *
             metrics: Metrics
         | PositionedTinyWidget of
             text: string *
@@ -142,7 +141,7 @@ module Layout =
             height: Dimension *
             show: string option *
             metrics: Metrics
-        | PositionedEscapeWidget of escseq: string * sequence: EscapeSequence * multiplier: int * metrics: Metrics
+        | PositionedEscapeWidget of escseq: string * sequence: EscapeSequence list * multiplier: int * metrics: Metrics
         | PositionedFrameWidget of
             frame: Frames.FrameWorks *
             fc: string option *
@@ -247,8 +246,8 @@ module Layout =
             PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
         | PositionedFragWidget(text, fg, bg, font, url, metrics) ->
             PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
-        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, url, m) ->
-            PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, url, shiftMetrics m)
+        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, m) ->
+            PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, shiftMetrics m)
         | PositionedTinyWidget(text, pos, fg, bg, font, url, metrics) ->
             PositionedTinyWidget(text, pos, fg, bg, font, url, shiftMetrics metrics)
         | PositionedRowWidget(width, overflow, border, gap, align, metrics, children) ->
@@ -389,7 +388,7 @@ module Layout =
         | PositionedSpinnerWidget(_, _, _, _, _, _, m)
         | PositionedTextWidget(_, _, _, _, _, m)
         | PositionedFragWidget(_, _, _, _, _, m)
-        | PositionedTitleWidget(_, _, _, _, _, _, _, _, m)
+        | PositionedTitleWidget(_, _, _, _, _, _, _, m)
         | PositionedTinyWidget(_, _, _, _, _, _, m)
         | PositionedRowWidget(_, _, _, _, _, m, _)
         | PositionedColumnWidget(_, _, _, _, _, m, _)
@@ -454,15 +453,7 @@ module Layout =
     let flowAdvance (widget: PositionedWidget) =
         match widget with
         | PositionedEscapeWidget(_, seq, multi, _) ->
-            match seq with
-            | EscapeSequence.NewLine
-            | EscapeSequence.Break
-            | EscapeSequence.VerticalTab
-            | EscapeSequence.FormFeed -> (0, max 1 multi)
-            | EscapeSequence.HorizontalTab -> (4 * multi, 0)
-            | EscapeSequence.CarriageReturn
-            | EscapeSequence.BackSpace
-            | EscapeSequence.AudibleBell -> (0, 0)
+            resolveEscapeMetrics (seq, multi)
         | _ -> (totalWidth widget, totalHeight widget)
 
     let flowWidth (widget: PositionedWidget) = fst (flowAdvance widget)
@@ -544,7 +535,7 @@ module Layout =
                 }
             )
 
-        | TitleWidget(text, ori, sh, ss, fg, bg, f, url) ->
+        | TitleWidget(text, ori, sh, ss, fg, bg, f) ->
             let finalOri = matchTitleType ori
             let shadow = matchShadowType sh
             let shadow_style = matchBorderOption ss |> Option.defaultValue Single
@@ -560,7 +551,6 @@ module Layout =
                 fg,
                 bg,
                 f,
-                url,
                 { x = 0; y = 0; w = w; h = h }
             )
 
@@ -568,10 +558,12 @@ module Layout =
             let w, h = calculateTextMetrics text
             let position = matchTinyPosition pos
             PositionedTinyWidget(text, position, fg, bg, font, url, { x = 0; y = 0; w = w; h = h })
+
         | EscapeWidget(seq, multi) ->
             let w, h = resolveEscapeMetrics (seq, multi)
             let esc = Escape.concatEscapes (seq, multi)
             PositionedEscapeWidget(esc, seq, multi, { x = 0; y = 0; w = w; h = h })
+
         | RowWidget(width, overflow, border, gap, align, children) ->
             let positionedChildren =
                 children |> List.map (fun child -> layoutWidget child None None)

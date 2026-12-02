@@ -10,6 +10,6 @@ Extensões para o projeto:
 - Mindmap vscode extension
     - https://marketplace.visualstudio.com/items?itemName=hiroooo000.kakidash-on-vscode
 
-HíperTextos:
+Títulos:
 - INASCII 
     - https://inascii.com/fonts/ansi-regular/

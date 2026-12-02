@@ -247,8 +247,8 @@ module Depth =
             (Some(PositionedTextWidget(text, foreground, background, font, url, metrics)), [])
         | PositionedFragWidget(text, foreground, background, font, url, metrics) ->
             (Some(PositionedFragWidget(text, foreground, background, font, url, metrics)), [])
-        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, url, metrics) ->
-            (Some(PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, url, metrics)), [])
+        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, metrics) ->
+            (Some(PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, metrics)), [])
         | PositionedTinyWidget(t, p, fg, bg, f, url, m) -> (Some(PositionedTinyWidget(t, p, fg, bg, f, url, m)), [])
         | PositionedCharWidget(codename, metrics) -> (Some(PositionedCharWidget(codename, metrics)), [])
         | PositionedHrWidget(ori, width, height, metrics) -> (Some(PositionedHrWidget(ori, width, height, metrics)), [])

@@ -52,18 +52,6 @@ module Parsers =
         | value -> failwith $"Invalid align value: {value}"
 
     let parseOverflow = Overflow.parseOverflow
-
-    let parseEscapeSequence =
-        function
-        | "new-line"
-        | "break"           -> EscapeSequence.Break
-        | "horizontal-tab"  -> HorizontalTab
-        | "vertical-tab"    -> VerticalTab
-        | "audible-bell"    -> AudibleBell
-        | "backspace"       -> BackSpace
-        | "form-feed"       -> FormFeed
-        | "carriage-return" -> CarriageReturn
-        | value -> failwith $"Tipagem inexistente para <escape>: '{value}'"
 //#endregion
 
 //#region PADDING
