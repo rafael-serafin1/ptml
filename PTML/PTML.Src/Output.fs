@@ -1,13 +1,15 @@
 namespace PTML
 open System
 open System.Text
-open PTML.Buffer
 open System.Threading
+
+open PTML.Buffer
 open PTML.Spinner
 open PTML.State
 open PTML.FontCode
 open PTML.OSC
 open PTML.CSI
+open PTML.MVAttrs
 
 module Output =
     let private escape = "\x1b"
@@ -65,9 +67,10 @@ module Output =
 
     let private styleCodes (cell: Cell) =
         [ 
-        yield! Option.toList (foregroundCode cell.foreground)
-        yield! Option.toList (backgroundCode cell.background)
-        yield! Option.toList (fontCode cell.font) ]
+            yield! Option.toList (foregroundCode cell.foreground)
+            yield! Option.toList (backgroundCode cell.background)
+            yield! Option.toList (tryFontCode cell.font)
+        ]
 
     let private ansiStyle cell =
         match styleCodes cell with
@@ -78,7 +81,7 @@ module Output =
         cell.char <> ' '
         || Option.isSome (foregroundCode cell.foreground)
         || Option.isSome (backgroundCode cell.background)
-        || Option.isSome (fontCode cell.font)
+        || Option.isSome (tryFontCode cell.font)
         || Option.isSome (urlCode cell.url)
 
     let bufferToAnsi (buffer: Cell[,]) =
@@ -93,11 +96,14 @@ module Output =
                 if shouldRenderCell cell || Option.isSome cell.cursor then
                     match cell.spinner, cell.cursor with
                     | Some c, cc -> ()
+
                     | None, Some cc ->
                         let bytes = Encoding.UTF8.GetBytes(ansiCursorStyle cc)
                         System.Console.OpenStandardOutput().Write(bytes, 0, bytes.Length)
+
                     | None, None ->
                         sb.Append(cursorTo x y) |> ignore
+
                         match ansiStyle cell with
                         | Some style when style <> currentStyle ->
                             if currentStyle <> "" then
@@ -108,10 +114,12 @@ module Output =
                             sb.Append(resetCode) |> ignore
                             currentStyle <- ""
                         | _ -> ()
+                        
                         appendCellChar sb cell
 
         if currentStyle <> "" then
             sb.Append(resetCode) |> ignore
+
         sb.ToString()
 
     // escreve um por um normalmente
@@ -138,22 +146,30 @@ module Output =
                         | Some cursor ->
                             sb.Append(cursorTo x y) |> ignore
                             sb.Append(ansiCursorStyle cursor) |> ignore
+
                         | None ->
                             if shouldRenderCell cell then
                                 sb.Append(cursorTo x y) |> ignore
+
                                 match ansiStyle cell with
                                 | Some style when style <> currentStyle ->
                                     if currentStyle <> "" then
-                                        sb.Append(resetCode) |> ignore
+                                        sb.Append resetCode |> ignore
+
                                     sb.Append(style) |> ignore
                                     currentStyle <- style
+
                                 | None when currentStyle <> "" ->
                                     sb.Append(resetCode) |> ignore
                                     currentStyle <- ""
+
                                 | _ -> ()
+
                                 appendCellChar sb cell
+
                 if currentStyle <> "" then
                     sb.Append(resetCode) |> ignore
+
                 sb.ToString()
             )
         Console.Out.Write(String.Concat(lines))
@@ -165,10 +181,13 @@ module Output =
                 | Some spinner ->
                     let frameWidth = max 1 (Spinner.firstFrame spinner.tp).Length
                     let mutable runStart = x
+
                     while runStart > 0 && buffer.[y, runStart - 1].spinner = Some spinner do
                         runStart <- runStart - 1
+
                     if (x - runStart) % frameWidth = 0 then
                         spinnerPositions.Add((x, y, spinner))
+                        
                 | None -> ()
 
         for x, y, spinner in spinnerPositions do

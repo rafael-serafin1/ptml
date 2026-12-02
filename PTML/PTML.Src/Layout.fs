@@ -61,7 +61,6 @@ module Layout =
             foreground: string option *
             background: string option *
             font: string option *
-            url: string option *
             metrics: Metrics
         | PositionedTinyWidget of
             text: string *
@@ -247,8 +246,8 @@ module Layout =
             PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
         | PositionedFragWidget(text, fg, bg, font, url, metrics) ->
             PositionedTextWidget(text, fg, bg, font, url, shiftMetrics metrics)
-        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, url, m) ->
-            PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, url, shiftMetrics m)
+        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, m) ->
+            PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, shiftMetrics m)
         | PositionedTinyWidget(text, pos, fg, bg, font, url, metrics) ->
             PositionedTinyWidget(text, pos, fg, bg, font, url, shiftMetrics metrics)
         | PositionedRowWidget(width, overflow, border, gap, align, metrics, children) ->
@@ -389,7 +388,7 @@ module Layout =
         | PositionedSpinnerWidget(_, _, _, _, _, _, m)
         | PositionedTextWidget(_, _, _, _, _, m)
         | PositionedFragWidget(_, _, _, _, _, m)
-        | PositionedTitleWidget(_, _, _, _, _, _, _, _, m)
+        | PositionedTitleWidget(_, _, _, _, _, _, _, m)
         | PositionedTinyWidget(_, _, _, _, _, _, m)
         | PositionedRowWidget(_, _, _, _, _, m, _)
         | PositionedColumnWidget(_, _, _, _, _, m, _)
@@ -544,7 +543,7 @@ module Layout =
                 }
             )
 
-        | TitleWidget(text, ori, sh, ss, fg, bg, f, url) ->
+        | TitleWidget(text, ori, sh, ss, fg, bg, f) ->
             let finalOri = matchTitleType ori
             let shadow = matchShadowType sh
             let shadow_style = matchBorderOption ss |> Option.defaultValue Single
@@ -560,7 +559,6 @@ module Layout =
                 fg,
                 bg,
                 f,
-                url,
                 { x = 0; y = 0; w = w; h = h }
             )
 

@@ -219,7 +219,6 @@ Atributo responsável por aderir uma url de um site ao texto. Compartilhado entr
 <text>
 <frag>
 <tiny>
-<title>
 ```
 
 Seu uso é simples:
@@ -233,6 +232,7 @@ Seu uso é simples:
 ```
 Github  
 ```
+
 ---
 ## Atributos Multivalorados
 São atributos que podem ter um ou mais valores simultaneamente, sendo esses divididos por ';'. 
@@ -244,8 +244,8 @@ Exemplo:
 
 Os atributos que suportam mais de um valor ao mesmo tempo são:
 ```
-font                        (atributo que define a estilização de fonte do texto)
-sequence                    (<escape>)
+font                        (atributo que define a estilização de fonte do texto, implementado)   
+sequence                    (<escape>, ainda não implementado, mas previsto para implementação)
 ```
 
 ---
@@ -1569,6 +1569,7 @@ Define a maneira como o sinal vai ser enviado. Valores possíveis:
 button              (valor padrão)
 switch              (interruptor liga/desliga)
 detector            (quando o mouse passar por cima)
+scanner             (espera a entrada do usuário assim que o PTML for totalmente renderizado)
 ```
 
 ***alt***:
@@ -1978,32 +1979,96 @@ Duração extendida do texto em tela, Valor padrão '1000ms'.
 
 ---
 ### IGNORE POR ENQUANTO!!
-## Elemento `<tabs>`
+## Elementos `<nav>` & `<tab>`
 
-`<tabs></tabs>`
-Elemento que define um atalho de navegação para páginas de terminal.
+`<nav></nav>`
+Elemento que define uma forma de renderização.
+
+`<tab></tab>`
+Elemento que define uma página para renderização.
 
 Exemplo:
 - Input
 ```ptml
-<tabs selected="1" selected-color="#0f0">
-    <tab>Home</tab>
-    <tab>About</tab>
-    <tab>Contact</tab>
-</tabs>
+<nav type="tabs">
+    <tab name="Home">
+        ...
+    </tab>
+    <tab name="Docs">
+        ...
+    </tab>
+    <tab>
+        ...
+    </tab>
+</nav>
 ```
 
 - Output
-```cmd
-- Home - | About | Contact
+```
+Home* | Docs | unnamedTab-1
+
+... (conteúdo renderizado do <tab name="Home">)
 ```
 
-> Pressione 'TAB'
-- Output
-```cmd
-Home | - About - | Contact
+### **Atributos**:
+
+#### `<nav>`
+
+***type***: 
+Define o tipo de navegação. Valor possíveis:
+```
+tabs            (renderiza diferentes páginas conforme o índice da keybind) 
+pager           (renderiza uma única página de forma que seu conteúdo não ultrapasse o tamanho total do buffer)
 ```
 
+***foward-keybind/backward-keybind***:
+Define a tecla responsável pela renderização. Valores possíveis:
+```
+arrow-up                            (padrão foward-keybind)
+arrow-down                          (padrão backward-keybind)
+arrow-right
+arrow-left
+left-shift
+right-shift
+alt
+alt-gr
+left-crtl
+right-crtl
+tab
+```
+
+#### `<tab>`
+
+***name***:
+Define o nome da página. Valor padrão para ausência é `unnamedTab-{contagem_de_tabs_com_name_ausente}`
+> É mais importante no contexto de navegação com `tabs`.
+
+#### Exemplo
+```ptml
+<?ptml encoding="UTF-8" terminal-resize="static"?>
+<code>
+function helloWorld() 
+    local instance = PTML.terminal.newInstace()
+    instance.focus = true
+    instance.write("Hello, World!")
+end
+</code>
+<terminal>
+    <column>
+        <row>
+            <nav type="pager">
+                <tab>
+                    <tree src="backend/" />
+                </tab>
+            </nav>
+        </row>
+        <row>
+            <text>Ação: </text>
+            <signal type="scanner" handler="helloWorld()" alt="Loading..." />
+        </row>
+    </column>
+</terminal>
+```
 ---
 ### IGNORE POR ENQUANTO!
 ## Elemento `<modal>`

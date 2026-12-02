@@ -49,8 +49,7 @@ module Tree =
             shadowStyle: string option *
             foreground: string option *
             background: string option *
-            font: string option *
-            url: string option
+            font: string option
         | RowWidget of
             width: Dimension *
             overflow: OverflowValues *
@@ -479,29 +478,26 @@ module Tree =
             TinyWidget(text, pos, finalFg, finalBg, finalFont, finalUrl)
         | _ -> failwith $"Invalid child inside <tiny>: {widget.GetType().Name}"
 
-    let private applyTitleStyle widget orientation shadow shadow_style parentFg parentBg parentFont parentUrl =
+    let private applyTitleStyle widget orientation shadow shadow_style parentFg parentBg parentFont =
         match widget with
-        | TitleWidget(text, o, s, ss, fg, bg, f, url) ->
+        | TitleWidget(text, o, s, ss, fg, bg, f) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if f.IsSome then f else parentFont
-            let finalUrl = if url.IsSome then url else parentUrl
 
-            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont)
         | TextWidget(text, fg, bg, font, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if font.IsSome then font else parentFont
-            let finalUrl = if url.IsSome then url else parentUrl
 
-            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont)
         | FragWidget(text, fg, bg, font, url) ->
             let finalFg = if fg.IsSome then fg else parentFg
             let finalBg = if bg.IsSome then bg else parentBg
             let finalFont = if font.IsSome then font else parentFont
-            let finalUrl = if url.IsSome then url else parentUrl
 
-            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont, finalUrl)
+            TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont)
         | _ -> failwith $"Invalid child inside <title>: {widget.GetType().Name}"
 
     let rec buildSemanticTree ast = ast |> List.collect buildWidget
@@ -615,8 +611,8 @@ module Tree =
 
                 let shadow_style =
                     match shadow with
-                    | None -> None
-                    | Some _ -> Some(tryGetAttr "shadow-style" attrs |> Option.defaultValue "left")
+                    | None      -> None
+                    | Some _    -> Some(tryGetAttr "shadow-style" attrs |> Option.defaultValue "single")
 
                 let parentFg = tryGetAttr "foreground" attrs
                 let parentBg = tryGetAttr "background" attrs
@@ -626,7 +622,7 @@ module Tree =
 
                 childrenWidgets
                 |> List.map (fun widget ->
-                    applyTitleStyle widget orientation shadow shadow_style parentFg parentBg parentFont url)
+                    applyTitleStyle widget orientation shadow shadow_style parentFg parentBg parentFont)
 
             | "row" ->
                 let width =

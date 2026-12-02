@@ -49,13 +49,15 @@ module Render =
 
         | PositionedTextWidget(text, fg, bg, font, url, metrics) ->
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
+            
         | PositionedFragWidget(text, fg, bg, font, url, metrics) ->
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]
-        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, font, url, metrics) ->
+
+        | PositionedTitleWidget(text, ori, sh, ss, fg, bg, font, metrics) ->
             text.Split('\n')
-            |> Array.mapi (fun line text ->
-                DrawChar(text, offsetX + metrics.x, offsetY + metrics.y + line, fg, bg, font, url))
-            |> Array.toList
+                |> Array.mapi (fun line text -> DrawChar(text, offsetX + metrics.x, offsetY + metrics.y + line, fg, bg, font, None))
+                |> Array.toList
+
         | PositionedTinyWidget(text, pos, fg, bg, font, url, metrics) ->
             let predicate = translateTinyContent pos text
 

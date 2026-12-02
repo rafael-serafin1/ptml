@@ -13,4 +13,6 @@
 13. [ ] Terminar a tag <notification>
 14. [ ] Resolver o bug do Console.OutputEncoding não receber como parâmetro o encoding UTF-32
 15. [ ] Migrar a implementação do componente Progress para o PTML.Complexs devido a integração com execuções de script e manipulação de DOM
-16. [ ] Implementar o sistema de sombreado para títulos
+16. [X] Implementar o sistema de sombreado para títulos
+17. [X] A quantidade de valores implementados entre foreground e background é diferente, resolver colocando os itens que faltam em 'background', como 'fire', 'limegreen', etc 
+18. [ ] Implementar atribuição multivalorada para o atributo 'sequence' de <escape>
