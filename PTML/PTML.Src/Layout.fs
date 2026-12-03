@@ -11,6 +11,7 @@ open PTML.Char
 open PTML.Global
 open PTML.Tiny
 open PTML.Title
+open PTML.Notification
 
 module Layout =
     type Metrics =
@@ -141,7 +142,12 @@ module Layout =
             height: Dimension *
             show: string option *
             metrics: Metrics
-        | PositionedEscapeWidget of escseq: string * sequence: EscapeSequence list * multiplier: int * metrics: Metrics
+        | PositionedEscapeWidget of 
+            escseq: string 
+            * sequence: EscapeSequence list 
+            * multiplier: int 
+            * metrics: Metrics
+
         | PositionedFrameWidget of
             frame: Frames.FrameWorks *
             fc: string option *
@@ -153,6 +159,15 @@ module Layout =
             int *
             metrics: Metrics *
             children: PositionedWidget list
+        
+        | PositionedNotificationWidget of
+            text      : string
+            * from    : string
+            * title   : string
+            * focus   : bool
+            * urgency : NotificationUrgency
+            * sound   : NotificationSound
+            * metrics : Metrics
 
     /// GRID TYPES
     and GridCell =
@@ -324,8 +339,13 @@ module Layout =
             )
         | PositionedProgressWidget(tp, v, m, w, h, str, metrics) ->
             PositionedProgressWidget(tp, v, m, w, h, str, shiftMetrics metrics)
+
         | PositionedEscapeWidget(esc, seq, multi, metrics) ->
             PositionedEscapeWidget(esc, seq, multi, shiftMetrics metrics)
+
+        | PositionedNotificationWidget(text, f, t, foc, urg, sound, m) ->
+            PositionedNotificationWidget(text, f, t, foc, urg, sound, shiftMetrics m)
+
         | PositionedFrameWidget(fw, fc, w, h, overflow, align, paddingV, paddingH, metrics, children) ->
             PositionedFrameWidget(fw, fc, w, h, overflow, align, paddingV, paddingH, shiftMetrics metrics, children)
 
@@ -400,7 +420,8 @@ module Layout =
         | PositionedProgressWidget(_, _, _, _, _, _, m)
         | PositionedEscapeWidget(_, _, _, m)
         | PositionedDepthWidget(_, _, _, _, m, _)
-        | PositionedFrameWidget(_, _, _, _, _, _, _, _, m, _) -> m
+        | PositionedFrameWidget(_, _, _, _, _, _, _, _, m, _)
+        | PositionedNotificationWidget(_, _, _, _, _, _, m) -> m
 
     // all encapsulating components needs to be matched in these two functions
     // ? Dont forget.
@@ -961,6 +982,34 @@ module Layout =
                     h = resolvedHeight
                 },
                 positionedChildren
+            )
+
+        | NotificationWidget(text, from, urgency, title, focus, sound) ->
+            let parseFocus focus =
+                match focus with
+                | "true"  -> true
+                | "false" -> false
+                | _       -> failwith $"Invalid value for 'focus': {focus}"
+            let finalFocus = parseFocus focus
+
+            let finalUrgency = matchUrgency urgency
+            let finalSound = matchSound sound
+
+            
+
+            PositionedNotificationWidget(
+                text,
+                from,
+                title,
+                finalFocus,
+                finalUrgency,
+                finalSound,
+                {
+                    x = 0
+                    y = 0
+                    w = 0
+                    h = 0
+                }
             )
 
         | FrameWidget(tp, fc, width, height, overflow, align, paddingV: int, paddingH: int, children) ->

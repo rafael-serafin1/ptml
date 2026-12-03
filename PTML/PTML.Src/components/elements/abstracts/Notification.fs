@@ -13,9 +13,9 @@ module Notification =
         Convert.ToBase64String(bytes)
 
     type NotificationUrgency =
-    | Low = 0
+    | Low    = 0
     | Medium = 1
-    | High = 2
+    | High   = 2
 
     type NotificationPayload =
     | Title of string
@@ -53,6 +53,30 @@ module Notification =
 
         sound   : NotificationSound
     }
+
+//#region MATCHING
+    let matchUrgency =
+        function
+        | "low"     -> NotificationUrgency.Low
+        | "medium"  -> NotificationUrgency.Medium
+        | "high"    -> NotificationUrgency.High
+        | _         -> NotificationUrgency.Low
+
+    let matchSound =
+        function
+        | "system"      -> System
+        | "silent"      -> Silent
+        | "error"       -> Error
+        | "warn"        -> Warn
+        | "warning"     -> Warning
+        | "info"        -> Info
+        | "question"    -> Question
+        | _             -> System 
+    
+    let matchFocus =
+        function 
+        | true  -> Focus
+        | false -> NoFocus
 
 //#region METADATA
     let private notificationBasics
@@ -152,11 +176,13 @@ module Notification =
             |> Option.toList
 
         let commonMetadata =
-            notificationBasics mold.id mold.parent
-            @ [
+            let notificationBasics = notificationBasics mold.id mold.parent
+            
+            notificationBasics @ 
+            [
                 notificationUrgency mold.urgency
                 notificationSound mold.sound
-            ]
+            ] 
             @ actions
 
         let total = List.length mold.payload
@@ -172,12 +198,13 @@ module Notification =
                     validateSafeText content
 
                 let finalContent =
-                    if shouldEncode then encodeBase64 content
+                    if shouldEncode then 
+                        encodeBase64 content
                     else content
 
                 let metadata =
-                    commonMetadata
-                    @ [
+                    commonMetadata @ 
+                    [
                         $"p={payloadType}"
                         $"d={if index = total - 1 then 1 else 0}"
                     ]
@@ -190,10 +217,9 @@ module Notification =
 //#region GENERATOR
     let generateNotification(notification: BUILD_NOTIFICATION) =
         let cursorPos = Console.GetCursorPosition()
-        
-        let notification_strings = 
-            buildNotification notification
-            |> List.iter Console.Write
+           
+        buildNotification notification
+        |> List.iter Console.Write
         
         match cursorPos with
         | l, t -> 

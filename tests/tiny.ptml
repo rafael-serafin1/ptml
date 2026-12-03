@@ -3,7 +3,7 @@
     <box>
         <column gap="1">
             <row>
-                <title shadow="right" shadow-style="double" font="overline">HELLO WORLD</title>
+                <title shadow="right" shadow-style="double">HELLO WORLD</title>
             </row>
             <row content="clipboard">
                 <tiny foreground="crystal" background="black" url="https://github.com/rafael-serafin1">Github</tiny>

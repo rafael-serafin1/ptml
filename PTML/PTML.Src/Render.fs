@@ -10,6 +10,7 @@ open PTML.FontCode
 open PTML.Terminal
 open PTML.OverflowFunctions
 open PTML.Tiny
+open PTML.Notification
 
 module Render =
     let rec private renderWidget applyTerminalEffects offsetX offsetY widget =
@@ -313,6 +314,25 @@ module Render =
             borderOps @ childOps
 
         | PositionedDepthWidget(_, _, _, _, _, _) -> []
+
+        | PositionedNotificationWidget(text, from, title, focus, urgency, sound, _) ->
+            let finalFocus = matchFocus focus
+
+            let payloadTitle = NotificationPayload.Title title
+            let payloadBody = NotificationPayload.Body text
+
+            let builder: BUILD_NOTIFICATION = {
+                actions = [ finalFocus ]
+                encoded = true
+                id      = $"PTML-NOTIFICATION"
+                parent  = from
+                payload = [ payloadTitle; payloadBody ]
+                urgency = urgency
+                sound   = sound
+            }
+
+            generateNotification builder
+            [] 
 
     let renderTree (widgets: PositionedWidget list) : RenderOperation list =
         widgets |> List.collect (renderWidget true 0 0)

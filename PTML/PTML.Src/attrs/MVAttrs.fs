@@ -13,6 +13,16 @@ module MVAttrs =
                 if trimmed = "" then None
                 else Some trimmed
             )
+
+    let parseMultiValuedOption (multis: string option): string array =
+        match multis with
+        | Some m ->
+            m.Split ';'
+            |> Array.map (fun value -> 
+                let trimmed = value.Trim()
+                trimmed
+            )
+        | None -> [|"none"|]
             
 //#region FONT CODE
     let private multiFontCode (fonts: string option array): string option =

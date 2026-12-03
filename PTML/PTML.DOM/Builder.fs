@@ -4,13 +4,13 @@ module Builder =
     type NodeId = int
 
     type InputNode =
-        | InputElement  of tag_name: string * attributes: Map<string, string> * children: InputNode list
-        | InputText     of text    : string
+    | InputElement  of tag_name: string * attributes: Map<string, string> * children: InputNode list
+    | InputText     of text    : string
 
     type NodeKind =
-        | DocumentNode
-        | ElementNode   of tag_name: string
-        | TextNode      of text    : string
+    | DocumentNode
+    | ElementNode   of tag_name: string
+    | TextNode      of text    : string
 
     type PTMLNode = {
         Id        : NodeId

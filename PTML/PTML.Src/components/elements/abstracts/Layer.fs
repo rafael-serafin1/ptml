@@ -245,17 +245,29 @@ module Depth =
 
         | PositionedTextWidget(text, foreground, background, font, url, metrics) ->
             (Some(PositionedTextWidget(text, foreground, background, font, url, metrics)), [])
+
         | PositionedFragWidget(text, foreground, background, font, url, metrics) ->
             (Some(PositionedFragWidget(text, foreground, background, font, url, metrics)), [])
+
         | PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, metrics) ->
             (Some(PositionedTitleWidget(text, ori, sh, ss, fg, bg, f, metrics)), [])
-        | PositionedTinyWidget(t, p, fg, bg, f, url, m) -> (Some(PositionedTinyWidget(t, p, fg, bg, f, url, m)), [])
+
+        | PositionedTinyWidget(t, p, fg, bg, f, url, m) -> 
+            (Some(PositionedTinyWidget(t, p, fg, bg, f, url, m)), [])
+
         | PositionedCharWidget(codename, metrics) -> (Some(PositionedCharWidget(codename, metrics)), [])
-        | PositionedHrWidget(ori, width, height, metrics) -> (Some(PositionedHrWidget(ori, width, height, metrics)), [])
+        | PositionedHrWidget(ori, width, height, metrics) -> 
+            (Some(PositionedHrWidget(ori, width, height, metrics)), [])
+
         | PositionedProgressWidget(tp, value, maxi, w, h, str, metrics) ->
             (Some(PositionedProgressWidget(tp, value, maxi, w, h, str, metrics)), [])
+
         | PositionedEscapeWidget(str, seq, multi, metrics) ->
             (Some(PositionedEscapeWidget(str, seq, multi, metrics)), [])
+
+        | PositionedNotificationWidget(text, from, title, focus, urgency, sound, metris) ->
+            Some (PositionedNotificationWidget(text, from, title, focus, urgency, sound, metris)), []
+
         | PositionedFrameWidget(fw, fc, w, h, overflow, align, pv, ph, metrics, children) ->
             let childResults =
                 children

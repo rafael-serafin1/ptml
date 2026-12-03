@@ -17,6 +17,7 @@ open PTML.Global
 open PTML.Snippet
 open PTML.Id
 open PTML.Parsers
+open PTML.StyleSheet
 
 
 module Tree =
@@ -123,17 +124,34 @@ module Tree =
             * visible: string option
 
         | FrameWidget of
-            tp: Frames.FrameWorks *
-            color: string option *
-            width: Dimension *
-            heigth: Dimension *
-            overflow: OverflowValues *
-            align: Align option *
-            padding: int *
+            tp: Frames.FrameWorks 
+            * color: string option 
+            * width: Dimension 
+            * heigth: Dimension 
+            * overflow: OverflowValues 
+            * align: Align option 
+            * padding: int *
             int *
             children: Widget list
 
-    ///
+        | NotificationWidget of
+              text      : string
+            * from      : string
+            * urgency   : string 
+            * title     : string 
+            * focus     : string 
+            * sound     : string 
+
+//#region PREMATURE TEXT STYLING
+    let styleText(textEl: Widget)(scope: string): string =
+        match textEl with
+        | TextWidget(text, fg, bg, font, url)
+        | FragWidget(text, fg, bg, font, url) ->
+            stylishText text fg bg font url scope
+
+        | _ -> failwith $"Unexpected widget on function -> 'styleText (textEl: Widget): string' value of {textEl.GetType().Name}"
+
+//#region RAW TEXT
     let getRawText (ast: AstNode) : string =
         match ast with
         | TextNode content ->
@@ -145,9 +163,7 @@ module Tree =
             |> String.concat "\n"
         | Element(name, globalAttributes, attributes, children) -> ""
 
-    ///
-    /// AST BUILDING
-    ///
+//#region TEXT NORMALIZER
     let private normalizeText (text: string) =
         if text = "" then
             None
@@ -421,7 +437,7 @@ module Tree =
         | _ -> failwith "The DOM root must be a document node."
     //#endregion
 
-    //#region SEMANTIC_TREE
+//#region SEMANTIC_TREE
     let private buildTextNodeWidgets contents =
         contents
         |> List.collect (function
@@ -431,6 +447,7 @@ module Tree =
                     TextWidget(fragment.Content, fragment.Foreground, fragment.Background, fragment.Font, fragment.Url)
                 ])
 
+//#region APPLIERS
     let private applyTextStyle widget parentFg parentBg parentFont parentUrl =
         match widget with
         | CharWidget codename ->
@@ -457,7 +474,6 @@ module Tree =
             mergeAdjacentTextWidgets (TextWidget(text + nextText, fg, bg, font, url) :: rest)
         | widget :: rest -> widget :: mergeAdjacentTextWidgets rest
         | [] -> []
-
     let private applyFragStyle widget parentFg parentBg parentFont parentUrl =
         match widget with
         | EscapeWidget(seq, multi) ->
@@ -512,9 +528,19 @@ module Tree =
             TitleWidget(text, orientation, shadow, shadow_style, finalFg, finalBg, finalFont)
         | _ -> failwith $"Invalid child inside <title>: {widget.GetType().Name}"
 
+
+    let private applyNotificationStyle widget from title focus urgency sound scope = 
+        match widget with
+        | TextWidget(text, fg, bg, font, url)
+        | FragWidget(text, fg, bg, font, url) ->
+            let finalText = styleText (TextWidget(text, fg, bg, font, url)) scope
+            NotificationWidget(finalText, from, urgency, title, focus, sound)
+
+        | _ -> failwith $"Invalid child inside <notification>: {widget.GetType().Name}"
+
     let rec buildSemanticTree ast = ast |> List.collect buildWidget
 
-    /// Builds a Widget tree from a list of AST nodes
+//#region WIDGET BUILDER
     and buildWidget node =
         match node with
         | TextNode contents -> buildTextNodeWidgets contents
@@ -590,6 +616,7 @@ module Tree =
                 let parentBg = tryGetAttr "background" attrs
                 let parentFont = tryGetAttr "font" attrs
                 let url = tryGetAttr "url" attrs
+
                 let childrenWidgets = children |> List.collect buildWidget
 
                 childrenWidgets
@@ -921,6 +948,21 @@ module Tree =
                     |> Option.defaultWith (fun () -> failwith "Missing required attribute for char: codename")
 
                 [ CharWidget(translateCodename codename) ]
+
+            | "notification" ->
+                let from = tryGetAttr "from" attrs |> Option.defaultValue "PTML"
+                let title = tryGetAttr "title" attrs |> Option.defaultValue "Portable Terminal Markup Language"
+
+                let urgency = tryGetAttr "urgency" attrs |> Option.defaultValue "low"
+                let sound = tryGetAttr "sound" attrs |> Option.defaultValue "system"
+                let focus = tryGetAttr "focus" attrs |> Option.defaultValue "false"
+                let scope = tryGetAttr "scope-style" attrs |> Option.defaultValue "terminal"
+
+                let childrenWidgets = children |> List.collect buildWidget
+
+                childrenWidgets
+                |> List.map (fun widget -> applyNotificationStyle widget from title focus urgency sound scope)
+            
             | _ -> failwith $"Unsupported semantic tag: {tag}"
 
     let buildSemanticTreeFromDom (document: PTML.DOM.Builder.PTMLDocument) =

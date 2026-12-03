@@ -57,10 +57,11 @@ Agora, os abstratos são:
 <escape>
 <cursor>
 <list>
----> Em desenvolvimento
 <notification>
+---> Em desenvolvimento
 <code>
 <toast>
+<nav>
 <carousel>  
 <slide>
 <function>
@@ -1441,7 +1442,6 @@ Step 3. Open file on browser.
 > Expected behaviour: before + marcador + after + conteúdo
 
 ---
-### IGNORE POR ENQUANTO!
 ## Elemento `<notification>`
 
 `<notification></notification>`
@@ -1458,12 +1458,12 @@ Exemplo:
 ### **Atributos**:
 
 ***from***:
-Define de quem veio a notificação.
+Define de quem veio a notificação. Valor padrão `PTML`.
 
 ***urgency***:
 Define a urgência da notificação. Valores possíveis:
 ```
-low
+low                     (valor padrão)
 medium
 high
 ```
@@ -1472,12 +1472,12 @@ high
 Descreve um título para a notificação.
 
 ***focus***:
-Define se deve ou não focar no terminal que gerou a notificação. Use `true/false`
+Define se deve ou não focar no terminal que gerou a notificação. Use `true/false`. Valor padrão definido como `false`.
 
 ***sound***:
 Define qual som vai ser produzido assim que gerada a notificação. Valores possíveis:
 ```
-system
+system                      (valor padrão)
 silent
 error
 warn
@@ -1485,6 +1485,14 @@ warning
 info
 question
 custom
+```
+
+***style-scope***:
+**BUGADO**
+Define o escopo de estilização. Existe apenas para adicionar estilizações traduzidas para Markdown, já que essa tag também funciona no terminal integrado do VS Code. Valores possíveis:
+```
+terminal            (valor padrão)
+markdown            
 ```
 
 > Tenha em mente que talvez alguns desses atributos não funcionem ou funcionem de forma de maneiras inesperadas devido ao ambiente em que o PTML estiver sendo executado. Como exemplo mesmo, no Visual Studio Code, a notificação de urgência descrita como `low` não aparece, enquanto que as outras geram notificações normalmente. 
