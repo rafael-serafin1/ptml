@@ -9,25 +9,24 @@
     <AssemblyName>ptml</AssemblyName>
   </PropertyGroup>
 
-  <ItemGroup><Compile Include="utils/Utils.fs" /><Compile Include="utils/Messager.fs" /><Compile Include="components/elements/abstracts/Notification.fs" />
+  <ItemGroup><Compile Include="utils/Utils.fs" /><Compile Include="utils/Messager.fs" /><Compile Include="components/elements/abstracts/Notification.fs" /><Compile Include="components/elements/abstracts/Collections.fs" />
     <None Include=".env.example" />
-    <Compile Include="components/elements/abstracts/Collections.fs" />
     <Compile Include="components/elements/abstracts/List.fs" />
-    <Compile Include="components/elements/abstracts/Code.fs" /> 
-    <Compile Include="components/elements/abstracts/Cursor.fs" />
+    <Compile Include="components/elements/abstracts/Code.fs" />
+    <Compile Include="components/elements/abstracts/Cursor.fs" /> 
     <Compile Include="components/elements/concretes/Spinner.fs" />
     <Compile Include="components/elements/concretes/Progress.fs" />
-    
     <Compile Include="components/elements/concretes/Escape.fs" />
+    
     <Compile Include="components/elements/concretes/Frame.fs" />
     <Compile Include="components/elements/concretes/DirTree.fs" />
     <Compile Include="components/elements/concretes/Char.fs" />
     <Compile Include="components/elements/concretes/Tiny.fs" />
     <Compile Include="attrs/FontCode.fs" />
-    <Compile Include="attrs/MVAttrs.fs" /> 
-    <Compile Include="attrs/Global.fs" />
-    <Compile Include="components\elements\concretes\Title.fs" /> 
-    <Compile Include="cmd/CSI.fs" />
+    <Compile Include="attrs/MVAttrs.fs" />
+    <Compile Include="attrs/Global.fs" /> 
+    <Compile Include="components\elements\concretes\Title.fs" />
+    <Compile Include="cmd/CSI.fs" /> 
     <Compile Include="cmd/OSC.fs" />
     <Compile Include="attrs/PiAttrs.fs" />
     <Compile Include="attrs/Overflow.fs" />
@@ -35,7 +34,8 @@
     <Compile Include="Token.fs" />
     <Compile Include="Lexer.fs" />
     <Compile Include="Parser.fs" />
-    <Compile Include="helper/Parsers.fs" /> 
+    <Compile Include="helper/Parsers.fs" />
+    <Compile Include="helper/StyleSheet.fs" /> 
     <Compile Include="components/psi/Snippet.fs" />
     <Compile Include="components/psi/Content.fs" />
     <Compile Include="components/psi/Id.fs" />

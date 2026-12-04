@@ -18,7 +18,6 @@ export function activate(context: vscode.ExtensionContext) {
     const disposable = vscode.commands.registerCommand(
         'ptml.run',
         async () => {
-
             const editor = vscode.window.activeTextEditor;
 
             if (!editor) {
@@ -29,9 +28,7 @@ export function activate(context: vscode.ExtensionContext) {
 
             const file = editor.document.fileName;
 
-            const terminal = vscode.window.createTerminal(
-                "ptml run code"
-            );
+            const terminal = vscode.window.createTerminal();
 
             terminal.show();
             terminal.sendText(
@@ -44,13 +41,15 @@ export function activate(context: vscode.ExtensionContext) {
         'ptml.window',
         async () => {
             const editor = vscode.window.activeTextEditor;
-            if (!editor) return;
+            
+            if (!editor) 
+                return;
 
             await editor.document.save();
+
             const file = editor.document.fileName;
-            const terminal = vscode.window.createTerminal(
-                "ptml window code"
-            )
+            const terminal = vscode.window.createTerminal();
+
             terminal.show();
             terminal.sendText(
                 `ptml run "${file}" --window`
@@ -62,13 +61,14 @@ export function activate(context: vscode.ExtensionContext) {
         'ptml.watch',
         async () => {
             const editor = vscode.window.activeTextEditor;
-            if (!editor) return;
+            
+            if (!editor)
+                return;
 
             await editor.document.save();
             const file = editor.document.fileName;
-            const terminal = vscode.window.createTerminal(
-                "ptml watch code"
-            )
+            const terminal = vscode.window.createTerminal();
+
             terminal.show();
             terminal.sendText(
                 `ptml watch "${file}"`

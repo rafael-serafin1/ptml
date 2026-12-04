@@ -28,7 +28,6 @@ b:
 
 all: b
 	dotnet publish PTML/PTML.Src/PTML.Src.fsproj -c $(PUBLISH_CONFIG) $(RELEASE_TARGET) $(PUBLISH_FLAGS) $(BUILD_PATH)
-	
 
 build_ptml:
 	python build.py

@@ -12,6 +12,12 @@ Valores possível para atributo ***console-instance***:
 ```
 default             (valor padrão)
 clear               (limpa o terminal antes de mostrar o conteúdo)
+wait                
+    (independente do tipo de execução, o console vai esperar por uma keybind a ser apertada:
+        Enter     -> finaliza com sucesso, sem apagar o conteúdo
+        Backspace -> finaliza, apagando o conteúdo
+        Tab       -> re-renderiza o conteúdo 
+    )
 ```
 
 >> Elementos com título `IGNORE POR ENQUANTO` significa que sua lógica ainda estão sendo desenvolvida corretamente.
@@ -57,10 +63,10 @@ Agora, os abstratos são:
 <escape>
 <cursor>
 <list>
----> Em desenvolvimento
 <notification>
 <code>
 <toast>
+<nav>
 <carousel>  
 <slide>
 <function>
@@ -1441,11 +1447,13 @@ Step 3. Open file on browser.
 > Expected behaviour: before + marcador + after + conteúdo
 
 ---
-### IGNORE POR ENQUANTO!
 ## Elemento `<notification>`
 
 `<notification></notification>`
 Elemento usado para gerar notificações no terminal.
+
+> Tenha em mente que talvez alguns desses atributos não funcionem ou funcionem de forma de maneiras inesperadas devido ao ambiente em que o PTML estiver sendo executado. Como exemplo mesmo, no Visual Studio Code, a notificação de urgência descrita como `low` não aparece, enquanto que as outras geram notificações normalmente. 
+> Também deves saber que o sistema de notificações usado nesse elemento é o OSC 99, o qual não é implementado por todos os terminais.
 
 Exemplo:
 - Input
@@ -1458,37 +1466,42 @@ Exemplo:
 ### **Atributos**:
 
 ***from***:
-Define de quem veio a notificação.
+Define de quem veio a notificação. Valor padrão `PTML`.
 
 ***urgency***:
 Define a urgência da notificação. Valores possíveis:
 ```
-low
+low                     (valor padrão)
 medium
 high
 ```
 
 ***title***:
-Descreve um título para a notificação.
+Descreve um título para a notificação. Valor padrão `Portable Terminal Markup Language`.
 
 ***focus***:
-Define se deve ou não focar no terminal que gerou a notificação. Use `true/false`
+Define se deve ou não focar no terminal que gerou a notificação. Use `true/false`. Valor padrão definido como `false`.
 
 ***sound***:
 Define qual som vai ser produzido assim que gerada a notificação. Valores possíveis:
 ```
-system
+system                      (valor padrão)
 silent
 error
 warn
 warning
 info
 question
-custom
 ```
+Valores de som não reconhecidos são tratados como `system`.
 
-> Tenha em mente que talvez alguns desses atributos não funcionem ou funcionem de forma de maneiras inesperadas devido ao ambiente em que o PTML estiver sendo executado. Como exemplo mesmo, no Visual Studio Code, a notificação de urgência descrita como `low` não aparece, enquanto que as outras geram notificações normalmente. 
-> Também deves saber que o sistema de notificações usado nesse elemento é o OSC 99, o qual não é implementado por todos os terminais.
+***scope-style***:
+**BUGADO**
+Define o escopo de estilização. Existe apenas para adicionar estilizações traduzidas para Markdown, já que essa tag também funciona no terminal integrado do VS Code. Valores possíveis:
+```
+terminal            (valor padrão)
+markdown            
+```
 
 ---
 ### IGNORE POR ENQUANTO!

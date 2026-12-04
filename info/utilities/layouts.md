@@ -236,10 +236,18 @@ Campos com suas funções e valores
 
 > Tem como combinar valores, como por exemplo: `a=-focus,-report` 
 
-### NOTIFICAÇÃO
+### OSC 777
 - Código: 777 
+
+#### Parâmetro 'notify'
 - Sintaxe esperada:
     `ESC ]777;notify; <título>; <mensagem> BEL\\`
+
+#### Parâmetro 'scroll'
+
+#### Parâmetro 'frame'
+
+#### Parâmetro 'gesture'
 
 ### CORES
 - Códigos:

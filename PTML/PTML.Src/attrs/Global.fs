@@ -29,6 +29,7 @@ module Global =
                 "char"
                 "tiny"
                 "title"
+                "notification"
             ]
 
     let colorValues =
@@ -109,6 +110,12 @@ module Global =
                 "arrow"
                 "ascii"
             ]
+
+    let urgency = Set.ofList [
+        "low"
+        "medium"
+        "high"
+    ]
 
     let tinyPosValue = Set.ofList [ "sub"; "super" ]
     //#endregion
@@ -291,6 +298,20 @@ module Global =
                         "background", Set.empty
                         "font", Set.empty
                     ]
+
+                "notification",
+                Map.ofList 
+                    [
+                        "from", Set.empty
+                        "urgency", urgency
+                        "title", Set.empty
+                        "focus", boolean
+                        "sound", Set.empty
+                        "scope-style", Set.ofList [
+                            "terminal"
+                            "markdown"
+                        ]
+                    ]
             ]
     //#endregion
 
@@ -348,9 +369,9 @@ module Global =
     type Orientation =
         | Vertical
         | Horizontal
-    //#endregion
+//#endregion
 
-    //#region GLOBAL_ATTRS
+//#region GLOBAL_ATTRS
     let globalAttributes = Set.ofList [ "id"; "snippet"; "content" ]
 
     type ContentAttrValue =

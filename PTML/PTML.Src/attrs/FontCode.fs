@@ -18,8 +18,30 @@ module FontCode =
         |  "orange"   -> "#ff8800"
         | (s: string) -> s
 
+    let matchColorAliasTerminal =
+        function 
+        | Some "black"     -> "#000000"
+        | Some "red"       -> "#AA0000"
+        | Some "green"     -> "#00AA00"
+        | Some "gold"      -> "#AA5500"
+        | Some "blue"      -> "#0000AA"
+        | Some "purple"    -> "#AA00AA"
+        | Some "cyan"      -> "#00AAAA"
+        | Some "white"     -> "#AAAAAA"
+        | Some "fire"      -> "#FF5555"
+        | Some "limegreen" -> "#55FF55"
+        | Some "yellow"    -> "#FFFF55"
+        | Some "lightblue" -> "#5555FF"
+        | Some "lilac"     -> "#FF55FF"
+        | Some "crystal"   -> "#55FFFF"
+        | Some "gray"      -> "#555555"
+        | Some "lightgray" -> "#FFFFFF"
+        | Some el -> el
+        | None             -> "#FFFFFF"     
+    
     (* CHAR ANSI ESCAPE MESS *)
-    let foregroundCode = function
+    let foregroundCode = 
+        function
         | Some "black"      -> Some "30"
         | Some "red"        -> Some "31"
         | Some "green"      -> Some "32"
@@ -79,7 +101,7 @@ module FontCode =
         | Some "double-underline" -> Some "21"
         | _                       -> None
 
-    (* CURSOR STYLE MESS *)
+//#region CURSOR STYLING MESS
     let cursorShapeParam (shape: Cursor.Shape) (blinking: bool) =
         match shape, blinking with
         | Cursor.Block, true -> "1"

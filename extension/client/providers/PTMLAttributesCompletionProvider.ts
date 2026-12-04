@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { align, basicColors, boolean, borders, charcodiname, colors, completed, consoleInstance, contentHandlers, cursorColor, encoding, escapesSequence, fonts, frameworks, NaNValuesInNumericAttrs, nums, ofstyles, ori, overflow, positionValues, progressType, shadows, shadowStyles, shape, spinners } from "./PTMLAttributesValueCompletionProvider";
+import { align, basicColors, boolean, borders, charcodiname, colors, completed, consoleInstance, contentHandlers, cursorColor, encoding, escapesSequence, fonts, frameworks, NaNValuesInNumericAttrs, notifScopeStyle, notifSounds, nums, ofstyles, ori, overflow, positionValues, progressType, shadows, shadowStyles, shape, spinners } from "./PTMLAttributesValueCompletionProvider";
 
 interface AttributeDefinition {
     name: string;
@@ -468,6 +468,31 @@ const widgetAttributes: Record<string, AttributeDefinition[]> = {
         {
             name: "font",
             values: fonts
+        },
+        globalAttributes,   
+        globalAttributes2,
+        globalAttributes3
+    ],
+    notification: [
+        {
+            name: "from",
+            values: []
+        },
+        {
+            name: "title",
+            values: []
+        },
+        {
+            name: "focus",
+            values: boolean
+        },
+        {
+            name: "sound",
+            values: notifSounds
+        },
+        {
+            name: "scope-style",
+            values: notifScopeStyle
         },
         globalAttributes,   
         globalAttributes2,

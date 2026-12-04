@@ -16,3 +16,4 @@
 16. [X] Implementar o sistema de sombreado para títulos
 17. [X] A quantidade de valores implementados entre foreground e background é diferente, resolver colocando os itens que faltam em 'background', como 'fire', 'limegreen', etc 
 18. [X] Implementar atribuição multivalorada para o atributo 'sequence' de <escape>
+19. [ ] Consertar o atributo 'scope-style' que está causando erro de codificação UTF e não aplica corretamente a estilização na notificação do VSCode
