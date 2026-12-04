@@ -233,6 +233,22 @@ export const positionValues = [
     "sub"
 ]
 
+export const notifSounds = [
+    "system",
+    "silent",
+    "error",
+    "warn",
+    "warning",
+    "info",
+    "question",
+    "custom"
+]
+
+export const notifScopeStyle =[
+    "terminal",
+    "markdown"
+]
+
 export class PTMLAttributeValueCompletionProvider
     implements vscode.CompletionItemProvider {
 
@@ -299,7 +315,13 @@ export class PTMLAttributeValueCompletionProvider
 
         shadow: shadows,
         "shadow-style": shadowStyles,
-        position: positionValues
+        position: positionValues,
+
+        focus: boolean,
+        "scope-style": notifScopeStyle,
+        sound: notifSounds,
+        from: [""],
+        title: [""]
     };
 
     provideCompletionItems(document: vscode.TextDocument, position: vscode.Position): vscode.CompletionItem[] {

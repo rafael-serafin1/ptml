@@ -27,6 +27,7 @@ export const navigation = [
       { title: "<frame>", path: "/docs/tags/frame" },
       { title: "<tree>", path: "/docs/tags/tree" },
       { title: "<terminal>", path: "/docs/tags/terminal" },
+      { title: "<notification>", path: "/docs/tags/notification" },
     ],
   },
 ];
@@ -959,6 +960,65 @@ export const pages = {
         title: "Comportamento da saída",
         text:
           "A árvore mostra conectores Unicode e o nome da raiz na primeira linha. Arquivos e diretórios ocultos ou de sistema são ignorados. Quando o diretório possui mais itens que `root-limit`, uma linha indica quantos itens foram omitidos.",
+        examples: [],
+      },
+    ],
+  },
+  "/docs/tags/notification": {
+    title: "<notification>",
+    eyebrow: "Elemento de terminal",
+    description:
+      "Envia uma notificação do sistema a partir do terminal usando OSC 99.",
+    sections: [
+      {
+        title: "Uso básico",
+        text:
+          "O conteúdo textual da tag é enviado como corpo da notificação. O título padrão é `Portable Terminal Markup Language`; `from` identifica a aplicação de origem e tem valor padrão `PTML`.",
+        examples: [
+          {
+            title: "Notificação simples",
+            code: `<notification>
+  A compilação foi concluída.
+</notification>`,
+          },
+          {
+            title: "Título e origem personalizados",
+            code: `<notification from="Monitor PTML" title="Status">
+  O serviço está online.
+</notification>`,
+          },
+        ],
+      },
+      {
+        title: "Urgência, foco e som",
+        text:
+          "`urgency` aceita `low` (padrão), `medium` ou `high`. `focus` aceita `true` ou `false` e, por padrão, é `false`. Os valores de `sound` reconhecidos são `system` (padrão), `silent`, `error`, `warn`, `warning`, `info` e `question`; valores não reconhecidos são tratados como `system`.",
+        examples: [
+          {
+            title: "Urgência alta sem som",
+            code: `<notification urgency="high" sound="silent" focus="false">
+  Uma tarefa precisa de atenção.
+</notification>`,
+          },
+        ],
+      },
+      {
+        title: "Estilo do corpo",
+        text:
+          "`scope-style` escolhe como os estilos de texto do corpo são serializados: `terminal` (padrão) usa códigos ANSI e `markdown` gera marcação HTML inline. O cliente de notificação precisa suportar o formato escolhido para exibir esses estilos.",
+        examples: [
+          {
+            title: "Corpo com formatação Markdown",
+            code: `<notification scope-style="markdown">
+  <text foreground="limegreen" font="bold">Implantação concluída</text>
+</notification>`,
+          },
+        ],
+      },
+      {
+        title: "Compatibilidade",
+        text:
+          "As notificações são enviadas pelo protocolo OSC 99. O terminal e o ambiente de execução precisam oferecer suporte a esse protocolo; urgência, foco, som e renderização de estilos também podem variar conforme o cliente.",
         examples: [],
       },
     ],

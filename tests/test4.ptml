@@ -1,6 +1,6 @@
 <?ptml encoding="UTF-8" terminal-resize="static"?>
 <terminal x-align="start">
-    <notification sound="silent" urgency="medium" focus="false">
-        <text>Freeza! Por que você matou o Kuririn?</text>
+    <notification from="PTML" sound="silent" urgency="mediu">
+        <text>Freeza! Por que você matou o Kuririn? Eu estou nervoso.. Eu estou nervoso! FREEZAAAAAAAAAINN!</text>
     </notification>
 </terminal>
