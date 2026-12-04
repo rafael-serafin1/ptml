@@ -1,7 +1,7 @@
 #!/bin/bash
 BUILD_PATH = ./build
 
-PUBLISH_FLAGS = --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o
+PUBLISH_FLAGS = --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true --no-restore -o
 PUBLISH_CONFIG = Release -r
 
 ifeq ($(OS), Windows_NT)
