@@ -249,6 +249,11 @@ export const notifScopeStyle =[
     "markdown"
 ]
 
+export const executeMethod = [
+    "seq",
+    "async"
+]
+
 export class PTMLAttributeValueCompletionProvider
     implements vscode.CompletionItemProvider {
 
@@ -321,7 +326,10 @@ export class PTMLAttributeValueCompletionProvider
         "scope-style": notifScopeStyle,
         sound: notifSounds,
         from: [""],
-        title: [""]
+        title: [""],
+
+        defer: boolean,
+        "execute-method": executeMethod,
     };
 
     provideCompletionItems(document: vscode.TextDocument, position: vscode.Position): vscode.CompletionItem[] {

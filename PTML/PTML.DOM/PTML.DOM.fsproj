@@ -6,8 +6,8 @@
     <AssemblyName>dom</AssemblyName>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Compile Include="Builder.fs" />
+  <ItemGroup><Compile Include="Builder.fs" />
+    <Compile Include="Match.fs" />
     <Compile Include="Manipulator.fs" />
     <Compile Include="API.fs" />
   </ItemGroup>

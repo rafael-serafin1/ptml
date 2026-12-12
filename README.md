@@ -31,7 +31,7 @@
       <img src="https://img.shields.io/github/issues/rafael-serafin1/ptml.svg?style=for-the-badge" alt="Issues">
     </a>
     <a href="extension/LICENSE">
-      <img src="https://img.shields.io/badge/licença-MIT-blue.svg?style=for-the-badge" alt="Licença MIT">
+      <img src="https://img.shields.io/badge/licença-MIT-blue.svg?style=for-the-badge" alt="License MIT">
     </a>
   </p>
 </div>
@@ -52,7 +52,6 @@
   - [Licença](#licença)
   - [Contato](#contato)
   - [Agradecimentos](#agradecimentos)
-
 </details>
 
 ---
