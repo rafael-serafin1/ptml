@@ -1,4 +1,4 @@
-<?ptml encoding="UTF-8" terminal-resize="reflow" console-instance="default"?>
+<?ptml encoding="UTF-8" terminal-resize="reflow" console-instance="clear"?>
 <terminal x-align="start">
     <column gap="1">
         <block title="PTML - System Dashboard">
@@ -18,7 +18,7 @@
                     <text id="project-status">Loading...</text>
                 </row>
     
-                <hr orientation="horizontal" />
+                <hr orientation="horizontal" width="100%" />
     
                 <text font="bold">Task Progress</text>
     

@@ -35,5 +35,3 @@ end
 if resultElement ~= nil then
     resultElement.value = "Dashboard initialized successfully."
 end
-
-print("PTML Dashboard initialized!")
