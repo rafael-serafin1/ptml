@@ -27,8 +27,8 @@ module Runner =
         parser(tokens, [])
 
         let ast: AstNode list       = buildAst tokens
-        let dom: PTMLDocument       = buildDom ast
-        let semantic: Widget list   = buildSemanticTreeFromDom dom
+        let dom: PTMLDocument       = buildDomFromPath ast (Some path)
+        let semantic: Widget list   = buildSemanticTreeFromDomFromPath dom (Some path)
 
         let layout = layoutTree semantic
         let filteredLayout, depthLayers = Depth.extractDepthLayers layout

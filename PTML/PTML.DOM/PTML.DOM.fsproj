@@ -8,6 +8,12 @@
 
   <ItemGroup>
     <Compile Include="Builder.fs" />
+    <Compile Include="Manipulator.fs" />
+    <Compile Include="API.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
   </ItemGroup>
 
 </Project>

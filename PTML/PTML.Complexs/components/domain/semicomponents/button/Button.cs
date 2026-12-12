@@ -3,7 +3,7 @@ using complexs.components;
 using complexs.components.events;
 using complexs.components.structure;
 
-namespace complexs.components.domain;
+namespace complexs.components.domain.semicomponents;
 
 public class Button : TerminalComponent
 {

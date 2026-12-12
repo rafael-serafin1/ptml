@@ -277,7 +277,13 @@ module Global =
                         "before", Set.empty
                         "after", Set.empty
                     ]
-                "code", Map.ofList [ "src", Set.empty; "execute-method", Set.ofList [ "async"; "defer" ] ]
+                "code",
+                Map.ofList
+                    [
+                        "src", Set.empty
+                        "execute-method", Set.ofList [ "seq"; "async" ]
+                        "defer", boolean
+                    ]
                 "char", Map.ofList [ "codename", PTML.Char.validCodenames ]
                 "tiny",
                 Map.ofList

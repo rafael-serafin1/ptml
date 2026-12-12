@@ -65,6 +65,7 @@ Agora, os abstratos são:
 <list>
 <notification>
 <code>
+---> Em desenvolvimento
 <toast>
 <nav>
 <carousel>  
@@ -252,6 +253,94 @@ Os atributos que suportam mais de um valor ao mesmo tempo são:
 ```
 font                        (atributo que define a estilização de fonte do texto, implementado)   
 sequence                    (<escape>, atributo multivalorado implementado)
+```
+
+---
+## Navegação de Elementos Interativos
+
+### Navegação de Conjuntos
+
+É possível navegar por conjuntos de itens interagíveis através das `arrow-right` e `arrow-left`. O que representa um conjunto é um bloco semântico (sempre `<block>`) nomeado que permite interagir com elementos interativos como `<signal>` e `<input>`, sem houver conflito com outros elementos interativos.
+
+Exemplo:
+- Input
+```ptml
+<row gap="1">
+    <block title="Gênero">
+        <list>
+            <signal type="radio" alt="Masculino"/>
+            <signal type="radio" alt="Feminino" />
+            <signal type="radio" alt="Outro"    />
+        </list>
+    </block>
+
+    <block title="Todo">
+        <column>
+            <signal type="switch" alt="Bake a cake"     />
+            <signal type="switch" alt="Study for exam"  />
+            <signal type="switch" alt="Go to shopping"  />
+        </column>
+    </block>
+</row>
+```
+
+- Output
+```cmd
+┌──Gênero*──┐ ┌──Todo──────────┐
+│● Masculino│ │□ Bake a cake   │ 
+│○ Feminino │ │□ Study for exam│
+│○ Outro    │ │□ Go to shopping│
+└───────────┘ └────────────────┘
+```
+
+> Navegação começa mirando no primeiro bloco nomeado conhecido, ou seja, no `Gênero`.
+> Para que o usuário entenda qual bloco nomeado está apontando, um '*' deve ser gerado ao lado do título, por questões de `UX`.
+> Assim que apontando, o navegador de conjuntos disponibiliza a navegação na lista de `<signal type="radio" />` via `arrow-up` e `arrow-down`.
+> Quando o usuário apertar `arrow-right`, o esperado é que o estado atualize e quem passa a ser apontado seja o `Todo`, disponibilizando para que a navegação entre a lista de `<signal type="switch">` (mais conhecido como `checkbox`).
+> Ao pressionar `arrow-up` ou `arrow-down`, é possível alternar entre os elementos interativos do conjunto. Nesse caso, o elemento-alvo passaria a ser o `<signal alt="Feminino" />`. Pressionando `enter`, você altera o estado do elemento, o que nesse caso seria escolher a nova opção, além de também servir como gatilho para uma função que esteja declarada no atributo `handler`. Caso não haja nenhuma função apontada, então ele só altera o estado interno de `Checked`.
+
+*aperta `arrow-right`*
+
+- Output
+```cmd
+┌──Gênero───┐ ┌──Todo*─────────┐
+│● Masculino│ │□ Bake a cake   │ 
+│○ Feminino │ │□ Study for exam│
+│○ Outro    │ │□ Go to shopping│
+└───────────┘ └────────────────┘
+```
+
+> **A navegação só funciona com blocos semânticos nomeados e, na ausência deles, ocorrerá conflito de handling**
+
+---
+## IGNORE POR ENQUANTO!!
+### Navegação em Subconjuntos
+
+Exemplo:
+- Input
+```ptml
+<row gap="1">
+    <block title="">
+        <cell>
+            <list>
+                <signal type="radio" alt="Masculino"/>
+                <signal type="radio" alt="Feminino" />
+                <signal type="radio" alt="Outro"    />
+            </list>
+        </cell>
+        <cell>
+        
+        </cell>
+    </block>
+
+    <block title="Todo">
+        <column>
+            <signal type="switch" alt="Bake a cake"     />
+            <signal type="switch" alt="Study for exam"  />
+            <signal type="switch" alt="Go to shopping"  />
+        </column>
+    </block>
+</row>
 ```
 
 ---
@@ -1504,7 +1593,6 @@ markdown
 ```
 
 ---
-### IGNORE POR ENQUANTO!
 ## Elemento `<code>`
 
 `<code></code>`
@@ -1530,14 +1618,14 @@ Exemplo:
 ```
 
 - Outputs
-    ```cmd
-    Hello, World!
-    ```
+```cmd
+Hello, World!
+```
 
-    Em um outro terminal:
-    ```cmd
-    Script executado com sucesso!
-    ```
+Em um outro terminal:
+```cmd
+Script executado com sucesso!
+```
 
 ### **Atributos**:
 
@@ -1581,8 +1669,8 @@ Define a maneira como o sinal vai ser enviado. Valores possíveis:
 ```
 button              (valor padrão)
 switch              (interruptor liga/desliga)
+radio               (permite apenas um dos sinais de um conjunto radio ser marcado)
 detector            (quando o mouse passar por cima)
-scanner             (espera a entrada do usuário assim que o PTML for totalmente renderizado)
 ```
 
 ***alt***:
@@ -2039,14 +2127,12 @@ Define a tecla responsável pela renderização. Valores possíveis:
 ```
 arrow-up                            (padrão foward-keybind)
 arrow-down                          (padrão backward-keybind)
-arrow-right
-arrow-left
 left-shift
 right-shift
 alt
 alt-gr
-left-crtl
-right-crtl
+left-ctrl
+right-ctrl
 tab
 ```
 

@@ -208,14 +208,20 @@ module Tree =
                 Content = fragFromChildren children
             }
 
-        let rec loop tokens acc =
+        let rec loop tokens acc preserveWhitespace =
             match tokens with
             | [] -> List.rev acc, []
             | EndTag _ :: _ -> List.rev acc, tokens
-            | Comment _ :: rest -> loop rest acc
-            | ProcInst _ :: rest -> loop rest acc
+            | Comment _ :: rest -> loop rest acc preserveWhitespace
+            | ProcInst _ :: rest -> loop rest acc preserveWhitespace
             | Text text :: rest ->
-                match normalizeText text with
+                let content =
+                    if preserveWhitespace then
+                        if text = "" then None else Some text
+                    else
+                        normalizeText text
+
+                match content with
                 | Some content ->
                     let preserveLeadingSpace =
                         match acc with
@@ -239,36 +245,36 @@ module Tree =
                         else
                             content
 
-                    loop rest (TextNode [ RawText content ] :: acc)
-                | None -> loop rest acc
+                    loop rest (TextNode [ RawText content ] :: acc) preserveWhitespace
+                | None -> loop rest acc preserveWhitespace
             | StartTag(tag, selfClosing, attrs) :: rest ->
                 let globalAttrs, localAttrs = splitGlobalAttrs attrs
 
                 if tag = "frag" then
                     if selfClosing then
                         let fragmentNode = buildFragmentNode localAttrs []
-                        loop rest (TextNode [ Fragment fragmentNode ] :: acc)
+                        loop rest (TextNode [ Fragment fragmentNode ] :: acc) preserveWhitespace
                     else
-                        let children, remaining = loop rest []
+                        let children, remaining = loop rest [] preserveWhitespace
 
                         match remaining with
                         | EndTag endTag :: restAfter when endTag = tag ->
                             let fragmentNode = buildFragmentNode localAttrs children
-                            loop restAfter (TextNode [ Fragment fragmentNode ] :: acc)
+                            loop restAfter (TextNode [ Fragment fragmentNode ] :: acc) preserveWhitespace
                         | EndTag endTag :: _ -> failwith $"Mismatched end tag: expected </{tag}>, found </{endTag}>"
                         | _ -> failwith $"Unclosed tag: {tag}"
                 else if selfClosing then
-                    loop rest (Element(tag, globalAttrs, localAttrs, []) :: acc)
+                    loop rest (Element(tag, globalAttrs, localAttrs, []) :: acc) preserveWhitespace
                 else
-                    let children, remaining = loop rest []
+                    let children, remaining = loop rest [] (tag = "code")
 
                     match remaining with
                     | EndTag endTag :: restAfter when endTag = tag ->
-                        loop restAfter (Element(tag, globalAttrs, localAttrs, children) :: acc)
+                        loop restAfter (Element(tag, globalAttrs, localAttrs, children) :: acc) preserveWhitespace
                     | EndTag endTag :: _ -> failwith $"Mismatched end tag: expected </{tag}>, found </{endTag}>"
                     | _ -> failwith $"Unclosed tag: {tag}"
 
-        loop tokens []
+        loop tokens [] false
 
     let buildAst (tokens) =
         let ast, remaining = parseNodes (tokens)
@@ -283,7 +289,7 @@ module Tree =
         | _ -> failwith "Unable to parse tokens to AST"
 
     //#region DOM_BUILDING
-    let buildDom (ast: AstNode list) : PTML.DOM.Builder.PTMLDocument =
+    let buildDomFromPath (ast: AstNode list) (documentPath: string option) : PTML.DOM.Builder.PTMLDocument =
         let inputAttributes attributes =
             attributes
             |> List.rev
@@ -332,7 +338,13 @@ module Tree =
                     PTML.DOM.Builder.InputElement(tag, attributes, children |> List.collect toInputNodes)
                 ]
 
-        ast |> List.collect toInputNodes |> PTML.DOM.Builder.construct
+        ast
+        |> List.collect toInputNodes
+        |> PTML.DOM.Builder.construct
+        |> fun document -> PTML.DOM.API.execute document documentPath false
+
+    let buildDom (ast: AstNode list) : PTML.DOM.Builder.PTMLDocument =
+        buildDomFromPath ast None
 
     let private astFromDom (document: PTML.DOM.Builder.PTMLDocument) =
         let getNode (id: PTML.DOM.Builder.NodeId) : PTML.DOM.Builder.PTMLNode =
@@ -933,14 +945,11 @@ module Tree =
                 let visible = tryGetAttr "visible" attrs |> Option.defaultValue "true"
                 [ CursorWidget(shape, Some blink, Some color, Some visible) ]
             | "code" ->
-                let src: string option = tryGetAttr "src" attrs
+                tryGetAttr "execute-method" attrs
+                |> Option.defaultValue "seq"
+                |> getExecutionMethod
+                |> ignore
 
-                let executeMethod =
-                    tryGetAttr "execute-method" attrs
-                    |> Option.defaultValue "async"
-                    |> getExecutionMethod
-
-                let content = children
                 []
             | "char" ->
                 let codename =
@@ -965,8 +974,16 @@ module Tree =
             
             | _ -> failwith $"Unsupported semantic tag: {tag}"
 
+    let buildSemanticTreeFromDomFromPath
+        (document: PTML.DOM.Builder.PTMLDocument)
+        (documentPath: string option)
+        =
+        PTML.DOM.API.execute document documentPath true
+        |> astFromDom
+        |> buildSemanticTree
+
     let buildSemanticTreeFromDom (document: PTML.DOM.Builder.PTMLDocument) =
-        document |> astFromDom |> buildSemanticTree
+        buildSemanticTreeFromDomFromPath document None
 
     let semanticTreeOfTokens tokens =
         let ast = buildAst tokens
