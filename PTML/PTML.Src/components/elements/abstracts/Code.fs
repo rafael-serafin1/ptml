@@ -1,12 +1,8 @@
 namespace PTML
+open PTML.DOM
 
 module Code =
-    type ExecMethod =
-    | AsyncMethod
-    | DeferMethod
+    type ExecMethod = API.ExecutionMethod
 
     let getExecutionMethod(code: string): ExecMethod =
-        if code = "async" then
-            ExecMethod.AsyncMethod
-        else
-            ExecMethod.DeferMethod
+        API.parseExecutionMethod code

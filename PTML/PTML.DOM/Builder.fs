@@ -4,13 +4,19 @@ module Builder =
     type NodeId = int
 
     type InputNode =
-    | InputElement  of tag_name: string * attributes: Map<string, string> * children: InputNode list
-    | InputText     of text    : string
+    | InputElement  
+        of tag_name  : string
+        *  attributes: Map<string, string>
+        *  children  : InputNode list
+    | InputText     
+        of text: string
 
     type NodeKind =
     | DocumentNode
-    | ElementNode   of tag_name: string
-    | TextNode      of text    : string
+    | ElementNode   
+        of tag_name: string
+    | TextNode      
+        of text    : string
 
     type PTMLNode = {
         Id        : NodeId
@@ -24,6 +30,7 @@ module Builder =
         Nodes: Map<NodeId, PTMLNode>
     }
 
+//#region CONSTRUCTOR
     let construct (nodes: InputNode list) : PTMLDocument =
         let mutable nextId = 1
         let mutable builtNodes = Map.empty
@@ -54,4 +61,8 @@ module Builder =
                 addNode (TextNode text) Map.empty []
 
         let root = addNode DocumentNode Map.empty nodes
-        { Root = root; Nodes = builtNodes }
+
+        { 
+            Root = root
+            Nodes = builtNodes 
+        }

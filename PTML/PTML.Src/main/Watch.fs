@@ -77,8 +77,8 @@ module Watch =
                 parser(tokens, [])
 
                 let ast: AstNode list = buildAst(tokens)
-                let dom = buildDom ast
-                let semantic: Widget list = buildSemanticTreeFromDom dom
+                let dom = buildDomFromPath ast (Some fullPath)
+                let semantic: Widget list = buildSemanticTreeFromDomFromPath dom (Some fullPath)
                 let layout = layoutTree semantic
                 
                 let filteredLayout, depthLayers = Depth.extractDepthLayers layout

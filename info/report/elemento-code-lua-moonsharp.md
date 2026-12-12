@@ -1,6 +1,6 @@
 # Uma ideia para o `<code>`: Lua, MoonSharp e PTML dinâmico
 
-Este relatório é uma proposta para ajudar a escolher um caminho. Não transforma nada em especificação oficial do PTML; a sintaxe e o comportamento final ainda precisam ser decididos.
+Este relatório registra a implementação atual do `<code>` e seus limites. A sintaxe continua sendo uma área de evolução; o comportamento abaixo descreve o que o código faz hoje.
 
 ## Minha recomendação, sem rodeios
 
@@ -14,16 +14,17 @@ Eu escolheria Lua aqui não porque JavaScript seja ruim, mas porque o PTML não 
 
 ## O que o repositório já diz — e o que ainda não faz
 
-O [brainstorm](../utilities/intel/brainstorm.md) marca o `<code>` como **“IGNORE POR ENQUANTO”**. Ele registra a ideia de aceitar conteúdo dentro da tag ou um caminho em `src`, e os valores `async` e `defer` para `execute-method`. Isso é uma intenção em discussão, não uma funcionalidade pronta.
+O [brainstorm](../utilities/intel/brainstorm.md) registra a ideia de aceitar conteúdo dentro da tag ou um caminho em `src`. A implementação atual usa `seq` e `async` em `execute-method`, além do atributo booleano `defer`.
 
-O código atual confirma essa diferença:
+O código atual implementa o fluxo básico:
 
-- [Global.fs](../../src/attrs/Global.fs) aceita `src` e restringe `execute-method` a `async` ou `defer`.
-- [Code.fs](../../src/components/elements/abstracts/Code.fs) tem apenas um tipo para representar esses dois modos.
-- Em [Tree.fs](../../src/Tree.fs), o ramo de `code` lê os atributos e os filhos, mas retorna uma lista vazia de widgets.
-- [ContentExecution.fs](../../src/components/psi/ContentExecution.fs) processa o atributo `content`; não executa scripts do `<code>`.
+- [Global.fs](../../PTML/PTML.Src/attrs/Global.fs) valida `src`, `execute-method="seq|async"` e `defer="true|false"`.
+- [Code.fs](../../PTML/PTML.Src/components/elements/abstracts/Code.fs) traduz o modo de execução.
+- [API.fs](../../PTML/PTML.DOM/API.fs) executa Lua via MoonSharp e expõe `PTML.FindById` e `PTML.getElementById`.
+- [Manipulator.fs](../../PTML/PTML.DOM/Manipulator.fs) altera o texto de elementos encontrados pelo `id`.
+- Em [Tree.fs](../../PTML/PTML.Src/Tree.fs), scripts com `defer="false"` executam durante a construção do DOM; scripts com `defer="true"` executam antes da construção da árvore semântica.
 
-Então, hoje a tag é reconhecida em parte, mas **não há um motor de scripts conectado ao PTML**. Também não encontrei MoonSharp nem outra biblioteca de scripting nas dependências atuais.
+`async` é aceito, mas permanece síncrono nesta implementação. O `src` deve apontar para um arquivo `.lua` e é resolvido em relação ao arquivo `.ptml`.
 
 Um detalhe importante: o `<bind>` descrito no brainstorm trata de relações entre entidades. Não é, por si só, uma especificação de ligação entre valores de script e conteúdo renderizado. As instruções do projeto também classificam output binding e execução integrada de código como planejados.
 

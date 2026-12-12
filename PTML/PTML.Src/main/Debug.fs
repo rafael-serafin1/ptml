@@ -27,10 +27,10 @@ module Debug =
         let ast: AstNode list = buildAst(tokens)
         printfn "AST: %A" ast
 
-        let dom = buildDom ast
+        let dom = buildDomFromPath ast (Some path)
         printfn "DOM: %A" dom
 
-        let semantic: Widget list = buildSemanticTreeFromDom dom
+        let semantic: Widget list = buildSemanticTreeFromDomFromPath dom (Some path)
         printfn "Semantic Tree: %A" semantic
 
         let layout = layoutTree semantic

@@ -64,8 +64,8 @@ Agora, os abstratos são:
 <cursor>
 <list>
 <notification>
----> Em desenvolvimento
 <code>
+---> Em desenvolvimento
 <toast>
 <nav>
 <carousel>  
@@ -256,7 +256,9 @@ sequence                    (<escape>, atributo multivalorado implementado)
 ```
 
 ---
-## Navegação de Conjuntos
+## Navegação de Elementos Interativos
+
+### Navegação de Conjuntos
 
 É possível navegar por conjuntos de itens interagíveis através das `arrow-right` e `arrow-left`. O que representa um conjunto é um bloco semântico (sempre `<block>`) nomeado que permite interagir com elementos interativos como `<signal>` e `<input>`, sem houver conflito com outros elementos interativos.
 
@@ -295,6 +297,7 @@ Exemplo:
 > Para que o usuário entenda qual bloco nomeado está apontando, um '*' deve ser gerado ao lado do título, por questões de `UX`.
 > Assim que apontando, o navegador de conjuntos disponibiliza a navegação na lista de `<signal type="radio" />` via `arrow-up` e `arrow-down`.
 > Quando o usuário apertar `arrow-right`, o esperado é que o estado atualize e quem passa a ser apontado seja o `Todo`, disponibilizando para que a navegação entre a lista de `<signal type="switch">` (mais conhecido como `checkbox`).
+> Ao pressionar `arrow-up` ou `arrow-down`, é possível alternar entre os elementos interativos do conjunto. Nesse caso, o elemento-alvo passaria a ser o `<signal alt="Feminino" />`. Pressionando `enter`, você altera o estado do elemento, o que nesse caso seria escolher a nova opção, além de também servir como gatilho para uma função que esteja declarada no atributo `handler`. Caso não haja nenhuma função apontada, então ele só altera o estado interno de `Checked`.
 
 *aperta `arrow-right`*
 
@@ -308,6 +311,37 @@ Exemplo:
 ```
 
 > **A navegação só funciona com blocos semânticos nomeados e, na ausência deles, ocorrerá conflito de handling**
+
+---
+## IGNORE POR ENQUANTO!!
+### Navegação em Subconjuntos
+
+Exemplo:
+- Input
+```ptml
+<row gap="1">
+    <block title="">
+        <cell>
+            <list>
+                <signal type="radio" alt="Masculino"/>
+                <signal type="radio" alt="Feminino" />
+                <signal type="radio" alt="Outro"    />
+            </list>
+        </cell>
+        <cell>
+        
+        </cell>
+    </block>
+
+    <block title="Todo">
+        <column>
+            <signal type="switch" alt="Bake a cake"     />
+            <signal type="switch" alt="Study for exam"  />
+            <signal type="switch" alt="Go to shopping"  />
+        </column>
+    </block>
+</row>
+```
 
 ---
 ### Elemento `<text>`
@@ -1559,7 +1593,6 @@ markdown
 ```
 
 ---
-### IGNORE POR ENQUANTO!
 ## Elemento `<code>`
 
 `<code></code>`
@@ -1585,14 +1618,14 @@ Exemplo:
 ```
 
 - Outputs
-    ```cmd
-    Hello, World!
-    ```
+```cmd
+Hello, World!
+```
 
-    Em um outro terminal:
-    ```cmd
-    Script executado com sucesso!
-    ```
+Em um outro terminal:
+```cmd
+Script executado com sucesso!
+```
 
 ### **Atributos**:
 
