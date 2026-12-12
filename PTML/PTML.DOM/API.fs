@@ -21,21 +21,42 @@ module API =
     type PTMLApi(document: PTMLDocument) =
         let mutable currentDocument = document
 
-        let getValue(id: string) =
+    //#region GET/SET BY ID
+        let getValueById(id: string) =
             Manipulator.getTextById currentDocument id
 
-        let setValue(id: string)(value: string) =
+        let setValueById(id: string)(value: string) =
             currentDocument <- Manipulator.setTextById currentDocument id value
+    //#endregion
+    
+    //#region GET/SET BY NAME
+        let getValueByName(name: string) =
+            Manipulator.getTextByName currentDocument name
 
+        let setValueByName(name: string)(value: string) =
+            currentDocument <- Manipulator.setTextByName currentDocument name value
+    //#endregion
+
+    //#region FINDERS
         member _.FindById(id: string): ElementReference =
             let found = Manipulator.findById currentDocument id
 
             match found with
-            | Some _ -> ElementReference((fun () -> getValue id), (fun value -> setValue id value))
+            | Some _ -> ElementReference((fun () -> getValueById id), (fun value -> setValueById id value))
             | None -> null
 
+        member _.FindByName(name: string): ElementReference =
+            let found = Manipulator.findByName currentDocument name
+
+            match found with
+            | Some _ -> ElementReference((fun () -> getValueByName name), (fun value -> setValueByName name value ))
+            | None -> null
+    //#endregion
         member this.GetElementById(id: string): ElementReference =
             this.FindById(id)
+
+        member this.GetElementByName(name: string): ElementReference = 
+            this.FindByName(name)
 
         member internal _.Document = currentDocument
 
