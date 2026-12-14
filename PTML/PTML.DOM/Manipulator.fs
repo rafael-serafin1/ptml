@@ -25,6 +25,10 @@ module Manipulator =
 
         search document.Root
 
+    let findByNodeId (document: PTMLDocument) (id: NodeId) =
+        document.Nodes
+        |> Map.tryFind id
+
 //#region TEXT_GETTERS
     let getText (document: PTMLDocument) (node: PTMLNode) =
         let rec getNodeText node =
@@ -41,6 +45,15 @@ module Manipulator =
 
         getNodeText node
 
+    let getId (document: PTMLDocument)(node: PTMLNode) =
+        match node.Kind with
+        | TextNode    _ -> null
+        | DocumentNode  -> null
+        | ElementNode _ -> 
+            node.Attributes
+            |> Map.tryFind "id"
+            |> Option.defaultValue ""
+
     let getTextById (document: PTMLDocument) (id: string) =
         findById document id
         |> Option.map (getText document)
@@ -49,6 +62,17 @@ module Manipulator =
     let getTextByName (document: PTMLDocument)(name: string) =
         findByName document name
         |> Option.map (getText document)
+        |> Option.defaultValue ""
+
+    let getTextByNodeId (document: PTMLDocument)(nodeId: NodeId) =
+        findByNodeId document nodeId
+        |> Option.map (getText document)
+        |> Option.defaultValue ""
+
+    let tryFindIdByNodeId (document: PTMLDocument)(nodeId: NodeId) =
+        nodeId
+        |> findByNodeId document
+        |> Option.map (getId document)
         |> Option.defaultValue ""
 
 //#region TEXT_SETTERS
@@ -82,6 +106,34 @@ module Manipulator =
 
     let setTextByName (document: PTMLDocument) (name: string) (value: string) =
         match findByName document name with
+        | None -> document
+        | Some node ->
+            let nextId =
+                document.Nodes
+                |> Map.toSeq
+                |> Seq.map fst
+                |> Seq.max
+                |> (+) 1
+
+            let textNode = {
+                Id = nextId
+                Kind = TextNode value
+                Attributes = Map.empty
+                Children = []
+            }
+
+            let updatedNode = { node with Children = [ nextId ] }
+
+            {
+                document with
+                    Nodes =
+                        document.Nodes
+                        |> Map.add nextId textNode
+                        |> Map.add node.Id updatedNode
+            }
+
+    let setTextByNodeId (document: PTMLDocument) (nodeId: NodeId) (value: string) =
+        match findByNodeId document nodeId with
         | None -> document
         | Some node ->
             let nextId =

@@ -1,8 +1,10 @@
 namespace PTML.DOM
-
 open System
 open System.IO
+open System.Linq
+
 open MoonSharp.Interpreter
+
 open PTML.DOM.Builder
 
 module API =
@@ -13,57 +15,134 @@ module API =
 //#region PARSER
     let parseExecutionMethod (value: string) =
         match value with
-        | "seq" -> SeqMethod
-        | "async" -> AsyncMethod
-        | _ -> failwith $"Invalid execute-method value: {value}"
+        | "seq"     -> SeqMethod
+        | "async"   -> AsyncMethod
+        | _         -> failwith $"Invalid execute-method value: {value}"
 
 //#region PTMLAPI CLASS
     type PTMLApi(document: PTMLDocument) =
-        let mutable currentDocument = document
+        let mutable currentDocument: PTMLDocument = document
 
-    //#region GET/SET BY ID
+    //#region GET/SET
+        //#region BY ID
         let getValueById(id: string) =
             Manipulator.getTextById currentDocument id
 
         let setValueById(id: string)(value: string) =
             currentDocument <- Manipulator.setTextById currentDocument id value
-    //#endregion
-    
-    //#region GET/SET BY NAME
+        //#endregion
+
+        //#region BY NAME
         let getValueByName(name: string) =
             Manipulator.getTextByName currentDocument name
 
         let setValueByName(name: string)(value: string) =
             currentDocument <- Manipulator.setTextByName currentDocument name value
-    //#endregion
+        //#endregion
+
+        //#region BY NODE ID
+        let getValueByNodeId(nodeId: NodeId) =
+            Manipulator.getTextByNodeId currentDocument nodeId
+
+        let setValueByNodeId(nodeId: NodeId)(value:string) =
+            currentDocument <- Manipulator.setTextByNodeId currentDocument nodeId value
+
+        //#endregion
+        let getKind(kind: NodeKind) =
+            match kind with
+            | DocumentNode              -> "documentNode"
+            | ElementNode (e: string)   -> e
+            | TextNode _                -> "textNode"
+
+        let ensureElementArray(array: ElementReference array): ElementReference array =
+            if array.Count() = 0 then null 
+                else array
+
+        let tryFindIdByNodeId(nodeId: NodeId): string =
+            Manipulator.tryFindIdByNodeId currentDocument nodeId
 
     //#region FINDERS
         member _.FindById(id: string): ElementReference =
             let found = Manipulator.findById currentDocument id
 
             match found with
-            | Some _ -> ElementReference((fun () -> getValueById id), (fun value -> setValueById id value))
             | None -> null
+            | Some node -> ElementReference(node.Id, node.Kind, getKind,(fun () -> getValueById id), (fun value -> setValueById id value), (fun id -> tryFindIdByNodeId id))
 
         member _.FindByName(name: string): ElementReference =
             let found = Manipulator.findByName currentDocument name
 
             match found with
-            | Some _ -> ElementReference((fun () -> getValueByName name), (fun value -> setValueByName name value ))
             | None -> null
-    //#endregion
-        member this.GetElementById(id: string): ElementReference =
-            this.FindById(id)
+            | Some node -> ElementReference(node.Id, node.Kind, getKind,(fun () -> getValueByName name), (fun value -> setValueByName name value ), (fun id -> tryFindIdByNodeId id))
 
-        member this.GetElementByName(name: string): ElementReference = 
-            this.FindByName(name)
+        member _.FindByNodeId(id: NodeId): ElementReference =
+            let found = Manipulator.findByNodeId currentDocument id
+
+            match found with
+            | None -> null
+            | Some node -> ElementReference(node.Id, node.Kind, getKind, (fun () -> getValueByNodeId node.Id), (fun value -> setValueByNodeId node.Id value), (fun id -> tryFindIdByNodeId id))
+
+        member _.FindAttributeFromElement(attr_name: string, element: ElementReference): string = 
+            let found = Manipulator.findByNodeId currentDocument element.NodeId
+
+            match found with
+            | None -> null
+            | Some node ->
+                try
+                    node.Attributes
+                    |> Map.find attr_name
+                with ex ->
+                    "none"
+
+
+    //#endregion
+        member this.QueryElementById(id: string): ElementReference =
+            this.FindById id
+
+        member this.QueryElementByName(name: string): ElementReference = 
+            this.FindByName name
+
+        member this.GetParent(child: ElementReference): ElementReference =
+            this.FindByNodeId (child.NodeId - 1)
+
+        member this.GetChildren(parent: ElementReference): ElementReference array =
+            let found = Manipulator.findByNodeId currentDocument parent.NodeId
+
+            match found with
+            | None -> null
+            | Some node -> 
+                node.Children
+                |> List.map (fun id -> 
+                    id 
+                    |> this.FindByNodeId 
+                ) 
+                |> List.toArray
+                |> ensureElementArray
 
         member internal _.Document = currentDocument
 
-    and [<AllowNullLiteral>] ElementReference(getValue: unit -> string, setValue: string -> unit) =
-        member _.value
+    and [<AllowNullLiteral>] ElementReference(node_id: NodeId, kind: NodeKind, getKind: NodeKind -> string, getValue: unit -> string, setValue: string -> unit, getId: NodeId -> string) =
+        let mutable _kind = getKind kind
+
+        member _.NodeId 
+            with get () = node_id
+
+        member _.Value
             with get () = getValue ()
             and set (value: string) = setValue value
+
+        member _.Kind
+            with get () = _kind
+            and private set (k: string) = _kind <- k
+
+        member _.Id
+            with get () = node_id |> getId
+
+//#region CONVERSOR
+    // <status type="todo">Converte um PTMLNode em ElementReference</status>
+    let private conversor(node: PTMLNode): ElementReference option = 
+        None
 
 //#region NODES
     let private codeNodes(document: PTMLDocument) =
@@ -108,7 +187,7 @@ module API =
         let baseDirectory =
             match documentPath with
             | Some path ->
-                Path.GetDirectoryName(Path.GetFullPath(path))
+                Path.GetDirectoryName(Path.GetFullPath path)
             | None -> Environment.CurrentDirectory
 
         let fullPath =
@@ -117,20 +196,20 @@ module API =
             else
                 Path.Combine(baseDirectory, src) |> Path.GetFullPath
 
-        if not (String.Equals(Path.GetExtension(fullPath), ".lua", StringComparison.OrdinalIgnoreCase)) then
+        if not (String.Equals(Path.GetExtension fullPath, ".lua", StringComparison.OrdinalIgnoreCase)) then
             failwith $"The code source must use the .lua extension: {fullPath}"
 
-        File.ReadAllText(fullPath)
+        File.ReadAllText fullPath
 
     let private source(document: PTMLDocument)(documentPath: string option)(node: PTMLNode) =
         match Map.tryFind "src" node.Attributes with
-        | Some src -> resolveSource documentPath src
-        | None -> inlineSource document node
+        | Some (src: string) -> resolveSource documentPath src
+        | None               -> inlineSource  document node
 
 //#region REGISTERS
     let private registerTypes() =
-        UserData.RegisterType<PTMLApi>() |> ignore
-        UserData.RegisterType<ElementReference>() |> ignore
+        UserData.RegisterType<PTMLApi>()            |> ignore
+        UserData.RegisterType<ElementReference>()   |> ignore
 
 //#region EXECUTOR
     let execute (document: PTMLDocument) (documentPath: string option) (defer: bool) =
