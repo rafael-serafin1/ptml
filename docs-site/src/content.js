@@ -2,32 +2,34 @@ export const navigation = [
   {
     label: "Primeiros passos",
     items: [
-      { title: "Introdução", path: "/docs/introducao" },
-      { title: "Sintaxe", path: "/docs/sintaxe" },
-      { title: "Estilos", path: "/docs/estilos" },
+      { title: "Introdução",  path: "/docs/introducao" },
+      { title: "Sintaxe",     path: "/docs/sintaxe" },
+      { title: "Estilos",     path: "/docs/estilos" },
+      { title: "Lua",         path: "/docs/lua" }, 
     ],
   },
   {
     label: "Elementos",
     items: [
-      { title: "<text>", path: "/docs/tags/text" },
-      { title: "<frag>", path: "/docs/tags/frag" },
-      { title: "<row>", path: "/docs/tags/row" },
-      { title: "<column>", path: "/docs/tags/column" },
-      { title: "<box>", path: "/docs/tags/box" },
-      { title: "<block>", path: "/docs/tags/block" },
-      { title: "<hr>", path: "/docs/tags/hr" },
-      { title: "<escape>", path: "/docs/tags/escape" },
-      { title: "<cursor>", path: "/docs/tags/cursor" },
-      { title: "<char>", path: "/docs/tags/char" },
-      { title: "<spinner>", path: "/docs/tags/spinner" },
-      { title: "<list>", path: "/docs/tags/list" },
-      { title: "<tiny>", path: "/docs/tags/tiny" },
-      { title: "<title>", path: "/docs/tags/title" },
-      { title: "<frame>", path: "/docs/tags/frame" },
-      { title: "<tree>", path: "/docs/tags/tree" },
-      { title: "<terminal>", path: "/docs/tags/terminal" },
-      { title: "<notification>", path: "/docs/tags/notification" },
+      { title: "<text>",          path: "/docs/tags/text"         },
+      { title: "<frag>",          path: "/docs/tags/frag"         },
+      { title: "<row>",           path: "/docs/tags/row"          },
+      { title: "<column>",        path: "/docs/tags/column"       },
+      { title: "<box>",           path: "/docs/tags/box"          },
+      { title: "<block>",         path: "/docs/tags/block"        },
+      { title: "<hr>",            path: "/docs/tags/hr"           },
+      { title: "<escape>",        path: "/docs/tags/escape"       },
+      { title: "<cursor>",        path: "/docs/tags/cursor"       },
+      { title: "<char>",          path: "/docs/tags/char"         },
+      { title: "<spinner>",       path: "/docs/tags/spinner"      },
+      { title: "<list>",          path: "/docs/tags/list"         },
+      { title: "<tiny>",          path: "/docs/tags/tiny"         },
+      { title: "<title>",         path: "/docs/tags/title"        },
+      { title: "<frame>",         path: "/docs/tags/frame"        },
+      { title: "<tree>",          path: "/docs/tags/tree"         },
+      { title: "<terminal>",      path: "/docs/tags/terminal"     },
+      { title: "<notification>",  path: "/docs/tags/notification" },
+      { title: "<code>",          path: "/docs/tags/code"         },
     ],
   },
 ];
@@ -215,6 +217,125 @@ export const pages = {
           },
         ],
       },
+    ],
+  },
+  "/docs/lua": {
+    title: "Lua",
+    eyebrow: "Primeiros passos",
+    description:
+      "Execute scripts Lua dentro de um documento PTML e manipule o DOM por meio do objeto global `PTML`.",
+    sections: [
+      {
+        title: "Objeto global PTML",
+        text:
+          "Cada elemento `<code>` cria um script MoonSharp com o objeto global `PTML`. O script roda em um ambiente de sandbox e pode consultar ou alterar o documento atual.",
+        examples: [
+          {
+            title: "Alterar o valor de um elemento",
+            code: `<text id="status">Pendente</text>
+<code>
+  local status = PTML.QueryElementById("status")
+  status.Value = "Concluído"
+</code>`,
+          },
+        ],
+      },
+      {
+        title: "Consultas",
+        text:
+          "`QueryElementById(id)` procura um elemento pelo atributo `id`. `QueryElementByName(name)` procura o primeiro elemento pela tag, em ordem de profundidade. `FindAttributeFromElement(attribute, element)` retorna o valor atual do atributo ou `none` quando não encontra.",
+        examples: [
+          {
+            title: "Consultar elementos",
+            code: `local status = PTML.QueryElementById("status")
+local firstText = PTML.QueryElementByName("text")
+
+local color = PTML.FindAttributeFromElement(
+  "foreground",
+  status
+)`,
+          },
+          {
+            title: "Interno",
+            code: `local text = PTML.QueryElementByName("text")
+
+text.Value        -- get/set ; Obtém ou atribui um valor textual ao elemento
+text.Id           -- get     ; Obtém o valor do atributo 'id' de um elemento 
+text.NodeId       -- get     ; Obtém o identificador único do nó no documento
+text.Attributes   -- get     ; Obtém os atributos com valor explícito do elemento atual
+text.Kind         -- get     ; Retorna o nome da tag do elemento`
+          }
+        ],
+      },
+            {
+        title: "ElementReference",
+        text:
+          "As consultas retornam `ElementReference`. `.NodeId` retorna o identificador interno; `.Kind` retorna o tipo reconhecido, como `text`; `.Id` retorna o atributo `id`; `.Attributes` retorna os atributos atuais; `.Value` obtém ou altera o texto agregado do elemento.",
+        examples: [
+          {
+            title: "Ler e alterar valores",
+            code: `local status = PTML.QueryElementById("status")
+
+local current = status.Value
+status.Value = "Atualizado"`,
+          },
+        ],
+      },
+      {
+        title: "Estrutura e atributos",
+        text:
+          "`GetChildren(element)` retorna os filhos diretos como um array de referências. `GetParent(element)` tenta localizar o elemento pai. `SetAttributeValue(attribute, value, element)` altera um atributo existente ou adiciona o atributo informado.",
+        examples: [
+          {
+            title: "Alterar um atributo",
+            code: `local status = PTML.QueryElementById("status")
+
+PTML.SetAttributeValue(
+  "foreground",
+  "limegreen",
+  status
+)`,
+          },
+        ],
+      },
+      {
+        title: "Adicionar filhos",
+        text:
+          "`AppendChild(parent, child)` adiciona uma referência existente como filho do novo pai. A implementação remove referências antigas do mesmo filho antes de anexá-lo, portanto o nó é movido em vez de ficar associado a dois pais.",
+        examples: [
+          {
+            title: "Mover um elemento existente",
+            code: `local row = PTML.QueryElementById("linha")
+local item = PTML.QueryElementById("item")
+
+PTML.AppendChild(row, item)`,
+          },
+        ],
+      },
+      {
+        title: "Referências Artificiais",
+        text:
+          "Com a função `CreateElementReference(kind, attributes)`, é possível criar um ElementReference órfão, ou seja, que não possui nenhum elemento parente, já registrado como novo nó no documento.",
+        examples: [
+          {
+            title: "Criar um elemento <text>",
+            code: `local text = PTML.CreateElementReference("text", { foreground = "red" })
+local boxRow = PTML.QueryElementById("status-box-row")
+
+text.Value = "CRITICAL ERROR"
+PTML.AppendChild(boxRow, text)`
+          }
+        ]
+      },
+      // {
+      //   title: "Limitações atuais",
+      //   text:
+      //     "`CreateElementReference(kind, attributes)` está declarado na API, mas atualmente retorna uma referência sem registrar o novo nó no documento. Portanto, alterar `.Value` ou anexar essa referência não produz o resultado esperado até que essa criação seja corrigida. `GetParent` também deriva o pai pelo ID anterior do nó; esse comportamento não é confiável para documentos com IDs não contíguos.",
+      //   examples: [],
+      //   links: [
+      //     { title: "Conhecer o elemento <code>", path: "/docs/tags/code" },
+      //   ],
+      // },
     ],
   },
   "/docs/tags/text": {
@@ -1074,6 +1195,69 @@ export const pages = {
   </column>
 </terminal>`,
           },
+        ],
+      },
+    ],
+  },
+  "/docs/tags/code": {
+    title: "<code>",
+    eyebrow: "Elemento executável",
+    description:
+      "Executa scripts Lua para consultar e alterar o DOM do documento PTML.",
+    sections: [
+      {
+        title: "Execução de Lua",
+        text:
+          "O elemento `<code>` não renderiza conteúdo visual. Seu conteúdo é interpretado como Lua pelo MoonSharp e o objeto global `PTML` oferece acesso à API do DOM.",
+        examples: [
+          {
+            title: "Script inline",
+            code: `<text id="status">Pendente</text>
+<code>
+  local status = PTML.QueryElementById("status")
+  status.Value = "Concluído"
+</code>`,
+          },
+        ],
+      },
+      {
+        title: "Código externo",
+        text:
+          "Use `src` para carregar um arquivo `.lua`. O caminho relativo é resolvido a partir do diretório do arquivo PTML. Quando `src` está presente, o conteúdo inline do elemento não é usado.",
+        examples: [
+          {
+            title: "Referenciar um arquivo Lua",
+            code: `<code src="./scripts/status.lua" />`,
+          },
+        ],
+      },
+      {
+        title: "Atributos",
+        text:
+          "`src` informa o arquivo Lua; `defer` aceita `true` ou `false` e, por padrão, vale `false`; `execute-method` aceita `seq` ou `async`. Atualmente o executor valida `execute-method`, mas sempre executa os scripts de forma sequencial.",
+        examples: [
+          {
+            title: "Execução diferida",
+            code: `<code defer="true">
+  local status = PTML.QueryElementById("status")
+  status.Value = "Atualizado"
+</code>`,
+          },
+        ],
+      },
+      {
+        title: "Quando o script roda",
+        text:
+          "Scripts sem `defer` são executados durante a construção inicial do DOM. Scripts com `defer=\"true\"` são executados em uma segunda passagem, antes da conversão do DOM para a árvore semântica. Isso permite que um script diferido altere o documento usado pela renderização.",
+        examples: [],
+      },
+      {
+        title: "API do DOM",
+        text:
+          "A API disponível em `PTML` consulta elementos, lê e altera atributos e valores, obtém filhos e pais e acrescenta referências existentes a outros pais.",
+        examples: [],
+        links: [
+          { title: "Consultar a API Lua", path: "/docs/lua" },
         ],
       },
     ],
