@@ -1,7 +1,7 @@
 namespace PTML.DOM
 
 open PTML.DOM.Builder
-
+open PTML.DOM.Fabricator
 module Manipulator =
 //#region FINDERS
     let findById (document: PTMLDocument) (id: string) =
@@ -28,8 +28,8 @@ module Manipulator =
     let findByNodeId (document: PTMLDocument) (id: NodeId) =
         document.Nodes
         |> Map.tryFind id
-
-//#region TEXT_GETTERS
+        
+    //#region TEXT_GETTERS
     let getText (document: PTMLDocument) (node: PTMLNode) =
         let rec getNodeText node =
             match node.Kind with
@@ -54,6 +54,22 @@ module Manipulator =
             |> Map.tryFind "id"
             |> Option.defaultValue ""
 
+    let getAttributes(node: PTMLNode) =
+        if node.Attributes.Count = 0 then
+            None
+        else
+            Some node.Attributes
+
+    let getAttributesByNodeId(document: PTMLDocument)(nodeId: NodeId) =
+            let found = findByNodeId document nodeId
+
+            match found with
+            | None -> None
+            | Some node -> 
+                match getAttributes node with
+                | None -> None
+                | Some attrs -> Some attrs
+
     let getTextById (document: PTMLDocument) (id: string) =
         findById document id
         |> Option.map (getText document)
@@ -69,6 +85,18 @@ module Manipulator =
         |> Option.map (getText document)
         |> Option.defaultValue ""
 
+
+    let getAttributesById (document: PTMLDocument)(id: string) =
+        let found = 
+            findById document id
+            |> Option.map getAttributes
+
+        match found with
+        | None -> None
+        | Some map -> map
+        
+
+//#region MISCELANEOUS
     let tryFindIdByNodeId (document: PTMLDocument)(nodeId: NodeId) =
         nodeId
         |> findByNodeId document
@@ -80,12 +108,7 @@ module Manipulator =
         match findById document id with
         | None -> document
         | Some node ->
-            let nextId =
-                document.Nodes
-                |> Map.toSeq
-                |> Seq.map fst
-                |> Seq.max
-                |> (+) 1
+            let nextId = assumeNextId document
 
             let textNode = {
                 Id = nextId
@@ -159,3 +182,40 @@ module Manipulator =
                         |> Map.add nextId textNode
                         |> Map.add node.Id updatedNode
             }
+
+    let setAttributeByNodeId (document: PTMLDocument)(nodeId: NodeId)(attr: string)(value: string) =
+        match findByNodeId document nodeId with
+        | None -> document
+        | Some node ->
+            let appendAttribute = node.Attributes.Add(attr, value)
+            let updateNode = { node with Attributes = appendAttribute }
+
+            {
+                document with 
+                    Nodes = 
+                        document.Nodes
+                        |> Map.add node.Id updateNode
+            }
+
+    //#region LIST RELATED
+
+    let appendToParent(document: PTMLDocument)(parent: NodeId)(child: NodeId) =
+        match findByNodeId document parent with
+        | None -> document
+        | Some pNode ->
+        
+        match findByNodeId document child with
+        | None -> document
+        | Some cNode ->
+        
+        let attChildren = pNode.Children @ [cNode.Id]
+
+        let updateNode = { pNode with Children = attChildren }
+
+        {
+            document with
+                Nodes =
+                    document.Nodes
+                    |> Map.add pNode.Id updateNode
+        }
+        
