@@ -7,6 +7,7 @@ public class SemanticNavigation
     private readonly int _top;
     private int _index;
     private readonly List<NavigationHandler> _handlers;
+    private NavigationHandler? _target;
 
     public SemanticNavigation(int left, int top, List<NavigationHandler> handlers)
     {
@@ -23,6 +24,7 @@ public class SemanticNavigation
         _top  = top;
         _index = 0;
         _handlers = handlers;
+        _target = _handlers[0];
     }
 
     private void Resolve()
@@ -60,10 +62,12 @@ public class SemanticNavigation
 
                 case ConsoleKey.LeftArrow:
                     _index = _index == 0 ? _handlers.Count - 1 : _index - 1;
+                    _target = _handlers[_index];
                     break;
 
                 case ConsoleKey.RightArrow:
                     _index = (_index + 1) % _handlers.Count;
+                    _target = _handlers[_index];
                     break;
             }
         }
