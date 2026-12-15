@@ -1,0 +1,17 @@
+<?ptml encoding="UTF-8" terminal-resize="static"?>
+<terminal x-align="start">
+    <box border="ascii">
+        <row id="teste-row" gap="1">
+            <text id="teste">TESTE</text>
+        </row>
+    </box>
+
+    <code defer="true">
+        local row = PTML.QueryElementById("teste-row")
+       
+        local el = PTML.CreateElementReference("text", nil)
+        el.Value = "123"
+
+        PTML.AppendChild(row, el)
+    </code>
+</terminal>

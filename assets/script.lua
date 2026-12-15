@@ -9,12 +9,12 @@ local totalTasks = 10
 local percentage = (completedTasks / totalTasks) * 100
 
 -- Retrieve DOM elements
-local nameElement = PTML.FindById("project-name")
-local versionElement = PTML.FindById("project-version")
-local statusElement = PTML.FindById("project-status")
-local countElement = PTML.FindById("task-count")
-local percentageElement = PTML.FindById("task-percentage")
-local resultElement = PTML.FindById("execution-result")
+local nameElement       = PTML.QueryElementById("project-name")
+local versionElement    = PTML.QueryElementById("project-version")
+local statusElement     = PTML.QueryElementById("project-status")
+local countElement      = PTML.QueryElementById("task-count")
+local percentageElement = PTML.QueryElementById("task-percentage")
+local resultElement     = PTML.QueryElementById("execution-result")
 
 -- Update DOM
 if nameElement ~= nil then

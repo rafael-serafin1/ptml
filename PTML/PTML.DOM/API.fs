@@ -67,10 +67,11 @@ module API =
             currentDocument <- Manipulator.appendToParent currentDocument parent.NodeId child.NodeId
 
         let createElementReference (kind: NodeKind)(attributes: Map<string, string>): ElementReference =
-            let node = Fabricator.fabricateNode (kind)(attributes)
-            let nextId = Fabricator.assumeNextId currentDocument
+            let node: PTMLNode      = Fabricator.fabricateNode kind attributes
+            let nextId: int         = Fabricator.assumeNextId currentDocument
+            let newNode: PTMLNode   = Fabricator.identify node nextId
 
-            let newNode = { node with Id = nextId }
+            currentDocument <- Manipulator.appendToDocument currentDocument newNode.Id newNode
 
             ElementReference(newNode.Id, newNode.Kind, Some newNode.Attributes, getKind, (fun () -> getValueByNodeId newNode.Id), (fun value -> setValueByNodeId newNode.Id value), (fun id -> tryFindIdByNodeId newNode.Id))
 
@@ -140,8 +141,12 @@ module API =
 
         member _.CreateElementReference(tag_name: string)(attributes: Dictionary<string, string>) =
             let node = matchName tag_name
+
             let mapAttrs =
-                attributes
+                if attributes = null || attributes.Count = 0 then
+                    Map.empty
+                else
+                    attributes
                     |> Seq.map (fun kv -> kv.Key, kv.Value)
                     |> Map.ofSeq
 
