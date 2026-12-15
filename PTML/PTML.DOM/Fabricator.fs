@@ -16,3 +16,7 @@ module Fabricator =
             Attributes  = attributes
             Children    = []
         }
+
+    let identify (node: PTMLNode)(node_id: NodeId) =
+        let newNode = { node with Id = node_id}
+        newNode

@@ -13,7 +13,7 @@ Funções disponíveis:
 | `FindAttributeFromElement(attribute string, element Element)`                     | Consulta um atributo de um elemento e retorna seu valor atual.                                        | Done |
 | `SetAttributeValue(attribute string, value string, element Element)`              | Define o valor de um atributo.                                                                        | Done |
 | `AppendChild(parent Element, child Element)`                                      | Adiciona um novo elemento-filho ao parente.                                                           | Done |
-| `CreateElementReference(kind string, attributes Dictionary<string, string>)`      | Cria uma referência de um elemento PTML e retorna o objeto ou nil se a criação não foi bem sucedida.  | Weird Behaviour |
+| `CreateElementReference(kind string, attributes Dictionary<string, string>)`      | Cria uma referência de um elemento PTML órfão (sem parente) e retorna o objeto ou nil se a criação não foi bem sucedida.  | Done |
 
 Propriedades do ElementReference:
 | Atributo | Propriedade | Função |

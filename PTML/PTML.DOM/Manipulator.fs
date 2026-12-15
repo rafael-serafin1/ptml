@@ -197,7 +197,7 @@ module Manipulator =
                         |> Map.add node.Id updateNode
             }
 
-    //#region LIST RELATED
+//#region LIST RELATED
 
     let appendToParent(document: PTMLDocument)(parent: NodeId)(child: NodeId) =
         match findByNodeId document parent with
@@ -208,14 +208,32 @@ module Manipulator =
         | None -> document
         | Some cNode ->
         
-        let attChildren = pNode.Children @ [cNode.Id]
+        let removeChild (node: PTMLNode) =
+            let children =
+                node.Children
+                |> List.filter (fun id -> id <> cNode.Id)
 
-        let updateNode = { pNode with Children = attChildren }
+            { node with Children = children }
+
+        let updateNode =
+            let children =
+                pNode.Children
+                |> List.filter (fun id -> id <> cNode.Id)
+
+            { pNode with Children = children @ [ cNode.Id ] }
 
         {
             document with
                 Nodes =
                     document.Nodes
+                    |> Map.map (fun _ node -> removeChild node)
                     |> Map.add pNode.Id updateNode
         }
         
+
+    let appendToDocument (document: PTMLDocument)(node_id: NodeId)(node: PTMLNode) =
+        let newNodes = document.Nodes.Add(node_id, node)
+
+        let newDocs: PTMLDocument =  { document with Nodes = newNodes}
+
+        newDocs

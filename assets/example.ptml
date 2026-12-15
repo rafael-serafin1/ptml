@@ -34,5 +34,5 @@
         </block>
     </column>
     
-    <code src="script.lua" defer="false" execute-method="seq"></code>
+    <code src="script.lua" defer="true" execute-method="seq"></code>
 </terminal>
