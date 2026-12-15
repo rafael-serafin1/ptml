@@ -312,6 +312,11 @@ Exemplo:
 
 > **A navegação só funciona com blocos semânticos nomeados e, na ausência deles, ocorrerá conflito de handling**
 
+Uma navegação de conjuntos está implementada em `PTML/PTML.Complexs/playground`, use `dotnet run` para experimentar. Aqui vai uma foto de como ficou:<br />
+![Navigation](../../../assets/navigation.png)
+
+O conjunto que estiver em mira é aquele cuja opção atual está com background darkgreen, já as outras estão com foreground darkgreen.
+
 ---
 ## IGNORE POR ENQUANTO!!
 ### Navegação em Subconjuntos

@@ -43,7 +43,7 @@ public abstract class SemanticTerminalComponents
         return old;
     }
 
-    public virtual void Draw()
+    public virtual void Draw(bool target = false)
     {
         
     }
