@@ -288,7 +288,7 @@ module Tree =
         | EndTag tag :: _ -> failwith $"Unexpected closing tag: {tag}"
         | _ -> failwith "Unable to parse tokens to AST"
 
-    //#region DOM_BUILDING
+//#region BUILD DOM FROM PATH
     let buildDomFromPath (ast: AstNode list) (documentPath: string option) : PTML.DOM.Builder.PTMLDocument =
         let inputAttributes attributes =
             attributes
@@ -341,11 +341,13 @@ module Tree =
         ast
         |> List.collect toInputNodes
         |> PTML.DOM.Builder.construct
-        |> fun document -> PTML.DOM.API.execute document documentPath false
+        |> fun document -> PTML.DOM.Executor.execute document documentPath false
 
+//#region BUILD DOM
     let buildDom (ast: AstNode list) : PTML.DOM.Builder.PTMLDocument =
         buildDomFromPath ast None
 
+//#region AST FROM DOM
     let private astFromDom (document: PTML.DOM.Builder.PTMLDocument) =
         let getNode (id: PTML.DOM.Builder.NodeId) : PTML.DOM.Builder.PTMLNode =
             Map.tryFind id document.Nodes
@@ -974,11 +976,12 @@ module Tree =
             
             | _ -> failwith $"Unsupported semantic tag: {tag}"
 
+//#region BUILD FROM DOM
     let buildSemanticTreeFromDomFromPath
         (document: PTML.DOM.Builder.PTMLDocument)
         (documentPath: string option)
         =
-        PTML.DOM.API.execute document documentPath true
+        PTML.DOM.Executor.execute document documentPath true
         |> astFromDom
         |> buildSemanticTree
 

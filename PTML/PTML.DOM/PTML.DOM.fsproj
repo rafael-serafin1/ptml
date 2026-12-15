@@ -7,9 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup><Compile Include="Builder.fs" /><Compile Include="Match.fs" />
+    <Compile Include="Fabricator.fs"/>
     <Compile Include="Manipulator.fs" />
-    
     <Compile Include="API.fs" />
+    
+    <Compile Include="Executor.fs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -8,7 +8,9 @@
             </row>
         </block>
         <box>
-            <text id="TESTE">NADA</text>
+            <row id="row-1" gap="2">
+                <text id="TESTE">NADA</text>
+            </row>
         </box>
     </row>
 

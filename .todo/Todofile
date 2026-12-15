@@ -19,3 +19,4 @@
 19. [ ] Consertar o atributo 'scope-style' que está causando erro de codificação UTF e não aplica corretamente a estilização na notificação do VSCode
 20. [ ] Implementar a navegação de conjuntos e o elemento '<signal>' de forma superficial (sem o antributo 'handler')
 21. [X] Fazer a implementação logo do MoonSharp Lua como script executável do elemento '<code>'
+22. [X] Implementar as funções descritas como para serem feitas em 'code-api.md'
