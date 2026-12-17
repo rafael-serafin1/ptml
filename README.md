@@ -315,7 +315,11 @@ No estado atual:
 - `src` deve apontar para um arquivo `.lua`.
 - O caminho de `src` é resolvido em relação ao arquivo `.ptml`.
 - O script pode usar `PTML.FindById()` ou `PTML.getElementById()`.
-- A API atual permite alterar o texto de elementos encontrados pelo `id`.
+- A API atual permite diversas interações diferentes com o DOM, alguns exemplos:
+ + Buscar elementos por `id` e `nome` da tag.
+ + Obter o parente de um elemento.
+ + Obter os elementos-filhos de um elemento.
+ + Atribuir um atributo para um elemento.
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
