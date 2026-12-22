@@ -45,8 +45,8 @@ Sendo assim, atualmente os concretos são:
 <tiny>
 <title>
 ---> Em desenvolvimento
-<input>
 <signal>
+<input>
 <entity>
 <bind>
 <graphs>
@@ -1361,6 +1361,80 @@ Exemplo .2:
 
 > Esse exemplo gera um aviso no terminal, sobre os atributos não pertencerem ao box, mas isso não impede a geração do UI, apenas impede a estilização através do `<snippet>`.
 
+### Herança
+
+Um snippet pode herdar outro snippet através do atributo `extends`.
+
+- Exemplo correto:
+```ptml
+<snippet id="container">
+    border="ascii"
+</snippet>
+
+<snippet id="container-2" extends="container">
+    border-color="fire"
+</snippet>
+
+<box snippet="container-2">
+    ...
+</box>
+```
+
+- Exemplo errado:
+```ptml
+<snippet id="container">
+    border="ascii"
+</snippet>
+
+<snippet id="container-2" extends="container">
+    border="classic"
+</snippet>
+
+<box snippet="container-2">
+    ...
+</box>
+```
+
+> Esse é um comportamento de polimorfismo que vai ser ignorado. Sendo assim, a borda final será ascii de qualquer jeito.
+
+### Polimorfismo
+
+Através do atributo `override`, é possível sobrescrever valores de atributos de snippet, desde que estejam declarados explicitamente.
+
+- Exemplo correto:
+```ptml
+<snippet id="container">
+    border="ascii"
+</snippet>
+
+<snippet id="container-2" extends="container" override="true">
+    border="classic"
+</snippet>
+
+<box snippet="container-2">
+    ...
+</box>
+```
+
+> A borda final do `<box>` será do tipo `classic`.
+
+- Exemplo incompleto:
+```ptml
+<snippet id="container">
+    border="ascii"
+</snippet>
+
+<snippet id="container-2" extends="container" override="true">
+    border-color="fire"
+</snippet>
+
+<box snippet="container-2">
+    ...
+</box>
+```
+
+> Nesse caso, o `override` não está fazendo nada. Foi declarado em vão e não faz a sobrescritura de nenhum dos atributos declarados dentro do `snippet id="cotnaienr-2"`.
+
 ### **Atributos**:
 
 ***id***:
@@ -1381,9 +1455,64 @@ Exemplo:
 </snippet>
 ```
 
+***override***:
+Permite a sobrescritura de atributos do `snippet` herdado.
+
+- Exemplo de comportamento indefinido:
+```ptml
+<snippet id="container" override="true">
+    border="ascii"
+</snippet> 
+
+<box snippet="container">
+    ...
+</box>
+```
+
+> Nesse caso, o `override` não terá nenhum efeito no `snippet`, o atributo então vai ser ignorado.
+
 ***snippet***:
 Atributo que todos os elementos possuem e que faz a adição dos atributos resumidos no elemento `<snippet>`.
 > OBS.1: Se o `<snippet>` tiver atributos que o elemento não possui, exemplo `padding` para `<text>`, a execução não será interrompida, mas um aviso será gerado no terminal para deixar claro que aquele atributo não existe para tal elemento.
+
+### Atributos Errados
+
+Quando um elemento implementa um snippet com atributos que não o pertencem, vai ser gerado uma mensagem de aviso no terminal, mas a execução continuará com os atributos corretos do snippet sendo implementados no elemento.
+
+- Exemplo:
+- Input
+```ptml
+<?ptml encoding="UTF-8" terminal-resize="static"?>
+<snippet id="container">
+    border="ascii"
+    shadow="left"
+</snippet>
+
+<terminal x-align="start">
+    <box snippet="container">
+        <row id="teste-row" gap="1">
+            <text id="teste">TESTE</text>
+        </row>
+    </box>
+
+    <code defer="true">
+        local row = PTML.QueryElementById("teste-row")
+       
+        local el = PTML.CreateElementReference("text", nil)
+        el.Value = "123"
+
+        PTML.AppendChild(row, el)
+    </code>
+</terminal>
+```
+
+- Output
+```cmd
+[warning] O atributo 'shadow' não existe para o elemento box.
++---------+
+|TESTE 123|
++---------+
+```
 
 ---
 ### IGNORE POR ENQUANTO!
