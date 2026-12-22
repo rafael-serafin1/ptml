@@ -117,6 +117,14 @@ module Global =
         "high"
     ]
 
+    let hrOfs = Set.ofList [
+        "minus"
+        "equals"
+        "underline"
+        "three-dots"
+        "four-dots"
+    ]
+
     let tinyPosValue = Set.ofList [ "sub"; "super" ]
     //#endregion
 
@@ -124,7 +132,13 @@ module Global =
     let validAttributes =
         Map.ofList
             [
-                "hr", Map.ofList [ "orientation", orientation; "width", Set.empty; "height", Set.empty ]
+                "hr", Map.ofList 
+                    [ 
+                        "of", Set.empty;
+                        "orientation", orientation; 
+                        "width", Set.empty; 
+                        "height", Set.empty 
+                    ]
                 "progress",
                 Map.ofList
                     [

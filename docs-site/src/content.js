@@ -829,6 +829,17 @@ PTML.AppendChild(boxRow, text)`
         ],
       },
       {
+        title: "Estilização com 'of'",
+        text: 
+          "Sem uma estilização declarada, o `<hr />` é gerado usando o caractere '-'. Define uma estilização, como por exemplo `of=\"equals\"` para desenhar o separador com o caractere '='.",
+        examples: [
+          {
+            title: "Separador de 4 pontinhos",
+            code: `<hr of="four-dots" width="10" />`
+          }
+        ]
+      },
+      {
         title: "Atributos implementados",
         text:
           "O parser reconhece `orientation` (`horizontal` ou `vertical`), `width` e `height`. O efeito das dimensões depende da orientação e do espaço disponível no layout.",

@@ -35,10 +35,33 @@ module Drawers =
         | NoBorder      -> ("", "", "", "", "")
 
 //#region HR_DRAWER
+    let private hrPossible: Map<string, char * char> = Map.ofList [
+        ("minus", ('-', '|'))
+        ("equals", ('=', '║'))
+        ("underline", ('_', '▏')) 
+        ("three-dots", ('┄', '⢰'))
+        ("four-dots", ('┈', '⢸'))
+    ]
+
+    let matchHr(hr: string)(ori: Orientation): string =
+        try
+            let possibles = 
+                hrPossible
+                |> Map.find hr
+
+            match possibles with
+            | h, v ->
+                match ori with
+                | Horizontal    -> h.ToString()
+                | Vertical      -> v.ToString()
+        with ex -> 
+            failwith $"Unmatched 'of' attribute value for 'hr' tag: '{hr}'"
+
     let hrChars(ori: Orientation) =
         match ori with
-        | Vertical -> "│"
+        | Vertical   -> "│"
         | Horizontal -> "─"
+
     let drawHorizontal xStart xEnd y char fore =
         [ for x in xStart .. xEnd -> DrawChar(char, x, y, fore, None, None, None) ]
 

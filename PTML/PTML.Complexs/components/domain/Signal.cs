@@ -37,11 +37,11 @@ public class Signal: TerminalComponent
         switch (_type)
         {
             case ESignal.RADIO:
-                Radio rd = new Radio(_position, _width, _height, _alt);
+                Radio rd = new Radio(_position.Left, _position.Top, _alt);
                 return;
 
             case ESignal.SWITCH:
-                Switch swt = new Switch(_position, _width, _height, _alt);
+                Switch swt = new Switch(_position.Left, _position.Top, _alt);
                 return;
         }
     }
