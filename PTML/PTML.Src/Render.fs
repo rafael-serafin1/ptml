@@ -44,13 +44,15 @@ module Render =
             | Some str -> charFrames <- Progress.framefy (metrics.w, metrics.h, tp, value, max, str)
 
             [ DrawChar(charFrames, baseX, baseY, None, None, None, None) ]
-        | PositionedHrWidget(ori, _, _, metrics) ->
+        | PositionedHrWidget(ori, oftype, _, _, metrics) ->
             let baseX = offsetX + metrics.x
             let baseY = offsetY + metrics.y
 
             match ori with
-            | Horizontal -> drawHorizontal baseX (baseX + metrics.w - 1) baseY (hrChars Horizontal) None
-            | Vertical -> drawVertical baseX baseY (baseY + metrics.h - 1) (hrChars Vertical) None
+            | Horizontal -> 
+                drawHorizontal baseX (baseX + metrics.w - 1) baseY (matchHr oftype Horizontal) None
+            | Vertical -> 
+                drawVertical baseX baseY (baseY + metrics.h - 1) (matchHr oftype Vertical) None
 
         | PositionedTextWidget(text, fg, bg, font, url, metrics) ->
             [ DrawChar(text, offsetX + metrics.x, offsetY + metrics.y, fg, bg, font, url) ]

@@ -24,7 +24,11 @@ module Tree =
     // discriminated union for semantic tree
     type Widget =
         | CharWidget of codename: CharCodename
-        | HrWidget of orientation: Orientation * width: Dimension * height: Dimension
+        | HrWidget of 
+            orientation: Orientation *
+            oftype: string   * 
+            width: Dimension * 
+            height: Dimension
         | TextWidget of
             text: string *
             foreground: string option *
@@ -624,7 +628,11 @@ module Tree =
                     |> Option.map parseHr
                     |> Option.defaultValue Orientation.Horizontal
 
-                [ HrWidget(orientation, width, height) ]
+                let oftype = 
+                    tryGetAttr "of" attrs
+                    |> Option.defaultValue "minus"
+
+                [ HrWidget(orientation, oftype, width, height) ]
             | "text" ->
                 let parentFg = tryGetAttr "foreground" attrs
                 let parentBg = tryGetAttr "background" attrs

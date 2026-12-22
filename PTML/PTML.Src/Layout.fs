@@ -31,7 +31,12 @@ module Layout =
             color: string option *
             visible: string option *
             metrics: Metrics
-        | PositionedHrWidget of ori: Orientation * width: Dimension * height: Dimension * metrics: Metrics
+        | PositionedHrWidget of 
+            ori: Orientation *
+            oftype: string * 
+            width: Dimension * 
+            height: Dimension * 
+            metrics: Metrics
         | PositionedSpinnerWidget of
             text: Types *
             interval: string *
@@ -253,8 +258,8 @@ module Layout =
         match widget with
         | PositionedCharWidget(codename, metrics) -> PositionedCharWidget(codename, shiftMetrics metrics)
         | PositionedCursorWidget(sh, blk, clr, v, m) -> PositionedCursorWidget(sh, blk, clr, v, shiftMetrics m)
-        | PositionedHrWidget(ori, width, height, metrics) ->
-            PositionedHrWidget(ori, width, height, shiftMetrics metrics)
+        | PositionedHrWidget(ori, oftype, width, height, metrics) ->
+            PositionedHrWidget(ori, oftype, width, height, shiftMetrics metrics)
         | PositionedSpinnerWidget(tp, interval, duration, completed, fg, bg, metrics) ->
             PositionedSpinnerWidget(tp, interval, duration, completed, fg, bg, shiftMetrics metrics)
         | PositionedTextWidget(text, fg, bg, font, url, metrics) ->
@@ -404,7 +409,7 @@ module Layout =
         match widget with
         | PositionedCharWidget(_, m)
         | PositionedCursorWidget(_, _, _, _, m)
-        | PositionedHrWidget(_, _, _, m)
+        | PositionedHrWidget(_, _, _, _, m)
         | PositionedSpinnerWidget(_, _, _, _, _, _, m)
         | PositionedTextWidget(_, _, _, _, _, m)
         | PositionedFragWidget(_, _, _, _, _, m)
@@ -504,12 +509,13 @@ module Layout =
                     h = resolvedHeight
                 }
             )
-        | HrWidget(ori, width: Dimension, height) ->
+        | HrWidget(ori,oftype,  width: Dimension, height) ->
             let resolvedWidth = resolveDimension width parentWidth 5
             let resolvedHeight = max 1 lineHeight
 
             PositionedHrWidget(
                 ori,
+                oftype,
                 width,
                 height,
                 {

@@ -317,25 +317,23 @@ Uma navegação de conjuntos está implementada em `PTML/PTML.Complexs/playgroun
 
 O conjunto que estiver em mira é aquele cuja opção atual está com background darkgreen, já as outras estão com foreground darkgreen.
 
----
-## IGNORE POR ENQUANTO!!
 ### Navegação em Subconjuntos
+
+Quando há mais de um bloco nomeado, com mais de um elemento interativo dentro, o comportamento esperado é que ao clicar `arrow-left/right`, a seleção passe por todos os elementos interativos do primeiro bloco nomeado e, no próximo clique, o alvo seja o próximo bloco nomeado, começando no primeiro elemento interativo declarado dentro dele.
 
 Exemplo:
 - Input
 ```ptml
 <row gap="1">
     <block title="">
-        <cell>
+        <column>
+            <input placeholder="Nome:" max="65" />
             <list>
                 <signal type="radio" alt="Masculino"/>
                 <signal type="radio" alt="Feminino" />
                 <signal type="radio" alt="Outro"    />
             </list>
-        </cell>
-        <cell>
-        
-        </cell>
+        </column>
     </block>
 
     <block title="Todo">
@@ -625,6 +623,16 @@ Define a orientação da barreira. Valores possíveis:
 ```
 vertical
 horizontal
+```
+
+***of***:
+Define o caractere para fabricação da linha. Valores possíveis:
+```
+minus               (valor padrão / -, |)
+equals              (=, ║)
+underline           (_, ▏)
+three-dots          (┄, ⢰)
+four-dots           (┈, ⢸)
 ```
 
 ---
@@ -1694,7 +1702,7 @@ Elemento que recebe valores em formato de string.
 Exemplo:
 - Input
 ```ptml
-<input event="single-click" placeholder="Click here!" width="28" />
+<input placeholder="Click here!" width="28" />
 ```
 
 - Output
@@ -1704,17 +1712,11 @@ Exemplo:
 
 ### **Atributos**:
 
-***event***:
-Define o tipo de evento que o input vai ser ativado por. Valores possíveis:
-```
-clicks                          (aceita qualquer tipo de clique, podendo ser tratado durante o `handler`)
-single-click
-double-click
-hold-click
-```
-
 ***placeholder***:
 Coloca um texto explícito em formatação DIM dentro do input. Tem como valor default, um caractere escondido.
+
+***max***:
+Define o tamanho máximo possível da string do `input`.
 
 ---
 ### IGNORE POR ENQUANTO!

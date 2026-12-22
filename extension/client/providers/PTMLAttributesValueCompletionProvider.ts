@@ -254,6 +254,14 @@ export const executeMethod = [
     "async"
 ]
 
+export const ofvalues = [
+    "minus",
+    "equals",
+    "underline",
+    "three-dots",
+    "four-dots"
+]
+
 export class PTMLAttributeValueCompletionProvider
     implements vscode.CompletionItemProvider {
 
@@ -330,6 +338,7 @@ export class PTMLAttributeValueCompletionProvider
 
         defer: boolean,
         "execute-method": executeMethod,
+        of: ofvalues,
     };
 
     provideCompletionItems(document: vscode.TextDocument, position: vscode.Position): vscode.CompletionItem[] {

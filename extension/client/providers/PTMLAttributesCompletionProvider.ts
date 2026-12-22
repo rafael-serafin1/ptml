@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { align, basicColors, boolean, borders, charcodiname, colors, completed, consoleInstance, contentHandlers, cursorColor, encoding, escapesSequence, executeMethod, fonts, frameworks, NaNValuesInNumericAttrs, notifScopeStyle, notifSounds, nums, ofstyles, ori, overflow, positionValues, progressType, shadows, shadowStyles, shape, spinners } from "./PTMLAttributesValueCompletionProvider";
+import { align, basicColors, boolean, borders, charcodiname, colors, completed, consoleInstance, contentHandlers, cursorColor, encoding, escapesSequence, executeMethod, fonts, frameworks, NaNValuesInNumericAttrs, notifScopeStyle, notifSounds, nums, ofstyles, ofvalues, ori, overflow, positionValues, progressType, shadows, shadowStyles, shape, spinners } from "./PTMLAttributesValueCompletionProvider";
 
 interface AttributeDefinition {
     name: string;
@@ -284,6 +284,10 @@ const widgetAttributes: Record<string, AttributeDefinition[]> = {
         {
             name: "orientation",
             values: ori
+        },
+        {
+            name: "of",
+            values: ofvalues
         },
         {
             name: "width",

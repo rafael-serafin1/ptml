@@ -256,8 +256,8 @@ module Depth =
             (Some(PositionedTinyWidget(t, p, fg, bg, f, url, m)), [])
 
         | PositionedCharWidget(codename, metrics) -> (Some(PositionedCharWidget(codename, metrics)), [])
-        | PositionedHrWidget(ori, width, height, metrics) -> 
-            (Some(PositionedHrWidget(ori, width, height, metrics)), [])
+        | PositionedHrWidget(ori, oftype, width, height, metrics) -> 
+            (Some(PositionedHrWidget(ori, oftype, width, height, metrics)), [])
 
         | PositionedProgressWidget(tp, value, maxi, w, h, str, metrics) ->
             (Some(PositionedProgressWidget(tp, value, maxi, w, h, str, metrics)), [])
