@@ -1,11 +1,15 @@
 <?ptml encoding="UTF-8" terminal-resize="static"?>
 <snippet id="container">
     border="ascii"
-    shadow="left"
+    border-color="fire"
+</snippet>
+
+<snippet id="container-2" extends="container" override="true">
+    border="classic"
 </snippet>
 
 <terminal x-align="start">
-    <box snippet="container">
+    <box snippet="container-2">
         <row id="teste-row" gap="1">
             <text id="teste">TESTE</text>
         </row>

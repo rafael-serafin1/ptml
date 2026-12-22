@@ -410,6 +410,7 @@ module Global =
         {
             Id: string
             Extends: string option
+            Override: bool
             GlobalAttributes: GlobalAttributes
             Attributes: list<string * string>
         }
@@ -420,7 +421,7 @@ module Global =
 
     let emptyGlobalAttributes () : GlobalAttributes =
         {
-            Id = None
+            Id      = None
             Snippet = None
             Content = None
         }
@@ -430,10 +431,10 @@ module Global =
         | None -> None
         | Some(s: string) ->
             match s.ToLower() with
-            | "clipboard" -> Some Clipboard
-            | "primary" -> Some Primary
-            | "secondary" -> Some Secondary
-            | _ -> None
+            | "clipboard"   -> Some Clipboard
+            | "primary"     -> Some Primary
+            | "secondary"   -> Some Secondary
+            | _             -> None
 
     ///<summary>Divide os atributos registrados de uma tag em atributos locais e globais</summary>
     ///<return>Uma lista contento uma estrutura de atributos considerados globais e atributos locais (atributos da própria tag)</return>

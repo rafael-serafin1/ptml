@@ -255,6 +255,10 @@ const widgetAttributes: Record<string, AttributeDefinition[]> = {
             name: "extends",
             values: []
         },
+        {
+            name: "override",
+            values: boolean
+        },
         globalAttributes,   
         globalAttributes2,
         globalAttributes3

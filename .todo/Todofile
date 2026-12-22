@@ -20,3 +20,4 @@
 20. [ ] Implementar a navegação de conjuntos e o elemento '<signal>' de forma superficial (sem o antributo 'handler')
 21. [X] Fazer a implementação logo do MoonSharp Lua como script executável do elemento '<code>'
 22. [X] Implementar as funções descritas como para serem feitas em 'code-api.md'
+23. [X] Novo atributo de polimorfismo para <snippet>'s chamado 'override' 
