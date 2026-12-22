@@ -1,6 +1,8 @@
 namespace PTML
 open System
 open System.Text
+open System.Linq
+
 open PTML.Global
 open PTML.Utils
 open PTML.OSC
@@ -8,6 +10,11 @@ open PTML.Token
 open PTML.Parser
 
 module Snippet =
+    let private snippetAttributesOnly = List.ofSeq [
+        "extends"
+        "override"
+    ]
+
     let emitWarning (warning: ValidationWarning) =
         System.Console.Error.WriteLine($"[warning] {warning.Message}")
 
@@ -92,9 +99,22 @@ module Snippet =
                         |> List.tryFind (fun (name, _) -> name = "extends") 
                         |> Option.map snd
 
+                let overrides, errors =
+                    match attrs
+                        |> List.tryFind (fun (name, _) -> name = "override")
+                        |> Option.map snd with
+                            | None
+                            | Some "false" -> false, errors
+                            | Some "true"  -> true, errors
+                            | Some value -> 
+                                let error: ValidationError = 
+                                    { Message = $"Invalid value for attribute 'override': {value}" }
+                                
+                                false, error :: errors
+
                 let localAttrs = 
                     attrs 
-                    |> List.filter (fun (name, _) -> name <> "extends")
+                    |> List.filter (fun (name, _) -> snippetAttributesOnly.Contains name = false)
                 
                 let definitionAttrs = dedupeAttrsKeepLast (localAttrs @ bodyAttrs)
 
@@ -110,10 +130,11 @@ module Snippet =
                     else
                         let definition =
                             {
-                                Id = id
-                                Extends = extends
+                                Id               = id
+                                Extends          = extends
+                                Override         = overrides
                                 GlobalAttributes = globalAttrs
-                                Attributes = definitionAttrs
+                                Attributes       = definitionAttrs
                             }
 
                         loop rest (Map.add id definition registry) errors
@@ -177,10 +198,17 @@ module Snippet =
                 | Some snippetDefinition ->
                     let parentAttrs =
                         match snippetDefinition.Extends with
-                        | Some parentId -> resolveSnippetAttributes parentId (Set.add snippetId visited)
-                        | None -> []
+                        | None                    -> []
+                        | Some (parentId: string) -> 
+                            resolveSnippetAttributes parentId (Set.add snippetId visited)
 
-                    dedupeAttrsKeepLast (mergeAttributeLists parentAttrs snippetDefinition.Attributes)
+                    let merged = 
+                        if snippetDefinition.Override then
+                            mergeAttributeLists parentAttrs snippetDefinition.Attributes
+                        else
+                            mergeAttributeLists snippetDefinition.Attributes parentAttrs
+
+                    dedupeAttrsKeepLast merged
 
         let rec resolveNode node =
             match node with

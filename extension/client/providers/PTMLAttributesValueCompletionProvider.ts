@@ -339,6 +339,7 @@ export class PTMLAttributeValueCompletionProvider
         defer: boolean,
         "execute-method": executeMethod,
         of: ofvalues,
+        override: boolean
     };
 
     provideCompletionItems(document: vscode.TextDocument, position: vscode.Position): vscode.CompletionItem[] {

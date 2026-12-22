@@ -1426,6 +1426,25 @@ Através do atributo `override`, é possível sobrescrever valores de atributos 
 
 > A borda final do `<box>` será do tipo `classic`.
 
+
+- Exemplo correto .2:
+```ptml
+<snippet id="container">
+    border="ascii"
+    border-color="fire"
+</snippet>
+
+<snippet id="container-2" extends="container" override="true">
+    border="classic"
+</snippet>
+
+<box snippet="container-2">
+    ...
+</box>
+```
+
+> Aqui a `<box>` terá como borda final do tipo `classic` e colorida com a cor correspondente ao `fire`. 
+
 - Exemplo incompleto:
 ```ptml
 <snippet id="container">
@@ -1441,7 +1460,9 @@ Através do atributo `override`, é possível sobrescrever valores de atributos 
 </box>
 ```
 
-> Nesse caso, o `override` não está fazendo nada. Foi declarado em vão e não faz a sobrescritura de nenhum dos atributos declarados dentro do `snippet id="cotnaienr-2"`.
+> Nesse caso, o `override` não está fazendo nada. Foi declarado em vão e não faz a sobrescritura de nenhum dos atributos declarados dentro do `snippet id="container-2"`.
+
+**Obs**: o atributo `override` faz sobrescritura APENAS daqueles atributos definidos tanto no snippet pai, quanto no snippet filho.
 
 ### **Atributos**:
 
