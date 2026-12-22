@@ -12,7 +12,9 @@ module Snippet =
         System.Console.Error.WriteLine($"[warning] {warning.Message}")
 
     let emitWarnings warnings =
-        warnings |> List.rev |> List.iter emitWarning
+        warnings 
+        |> List.rev 
+        |> List.iter emitWarning
 
 //#region ATTRS_DEDUPE
     let private dedupeAttrsKeepLast attrs : list<string * string> =
@@ -22,7 +24,11 @@ module Snippet =
             else
                 (Set.add name seen, (name, value) :: result)
 
-        attrs |> List.rev |> List.fold folder (Set.empty, []) |> snd
+        attrs 
+        |> List.rev 
+        |> List.fold 
+            folder (Set.empty, []) 
+        |> snd
 
     let private mergeAttributeLists baseAttrs overrides : list<string * string> =
         let overrideNames = overrides |> List.map fst |> Set.ofList
@@ -72,21 +78,24 @@ module Snippet =
         tokens |> Array.choose tryParseToken |> Array.toList
 
     let collectSnippetDefinitions ast : SnippetRegistry * ValidationError list =
-        let rec loop
-            nodes
-            (registry: SnippetRegistry)
-            (errors: ValidationError list)
-            : SnippetRegistry * ValidationError list =
+        let rec loop (nodes: AstNode list) (registry: SnippetRegistry) (errors: ValidationError list): SnippetRegistry * ValidationError list =
             match nodes with
-            | [] -> registry, errors
-            | TextNode _ :: rest -> loop rest registry errors
+            | []                    -> registry, errors
+
+            | TextNode _ :: rest    -> loop rest registry errors
+
             | Element("snippet", globalAttrs, attrs, children) :: rest ->
                 let bodyAttrs = parseSnippetBodyAttrs children
 
                 let extends =
-                    attrs |> List.tryFind (fun (name, _) -> name = "extends") |> Option.map snd
+                    attrs 
+                        |> List.tryFind (fun (name, _) -> name = "extends") 
+                        |> Option.map snd
 
-                let localAttrs = attrs |> List.filter (fun (name, _) -> name <> "extends")
+                let localAttrs = 
+                    attrs 
+                    |> List.filter (fun (name, _) -> name <> "extends")
+                
                 let definitionAttrs = dedupeAttrsKeepLast (localAttrs @ bodyAttrs)
 
                 match globalAttrs.Id with
@@ -131,18 +140,20 @@ module Snippet =
                 mergedAttrs, warnings
             else
                 match validateAttribute tag name value with
-                | Valid -> (name, value) :: mergedAttrs, warnings
-                | InvalidValue message -> failwith message
-                | UnknownAttribute _ ->
+                | Valid                             -> (name, value) :: mergedAttrs, warnings
+                | InvalidValue (message: string)    -> failwith message
+                | UnknownAttribute _                ->
                     let warning: ValidationWarning =
                         {
-                            Message = $"O atributo '{name}' não existe para o elemento {tag}."
+                            Message = $"O atributo '{name}' não existe para o elemento '{tag}'."
                         }
 
                     mergedAttrs, warning :: warnings
 
         let initialState: list<string * string> * ValidationWarning list = ([], [])
+
         let merged, warnings = List.fold folder initialState snippetAttrs
+        
         (List.rev merged) @ explicitAttrs, warnings
 
     let resolveSnippets ast =
@@ -181,16 +192,18 @@ module Snippet =
                 let resolvedChildren = children |> List.choose resolveNode
 
                 match globalAttrs.Snippet with
-                | Some snippetId ->
+                | Some (snippetId: string) ->
                     let resolvedSnippetAttrs = resolveSnippetAttributes snippetId Set.empty
                     let mergedAttrs, warnings = mergeSnippetAttributes tag resolvedSnippetAttrs attrs
 
                     emitWarnings warnings
                     let mergedGlobals = { Id = globalAttrs.Id; Snippet = None; Content = globalAttrs.Content }
                     
-                    Some(Element(tag, mergedGlobals, mergedAttrs, resolvedChildren))
-                | None -> Some(Element(tag, globalAttrs, attrs, resolvedChildren))
+                    Some( Element(tag, mergedGlobals, mergedAttrs, resolvedChildren) )
+                | None -> 
+                    Some( Element(tag, globalAttrs, attrs, resolvedChildren) )
 
-        ast |> List.choose resolveNode
+        ast 
+        |> List.choose resolveNode
 
 //#endregion

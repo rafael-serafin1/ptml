@@ -246,7 +246,8 @@ Renderizam conteúdo visual no terminal:
 - `<spinner>` e `<progress>`
 - `<frame>`
 - `<tiny>` e `<title>`
-- `<notification>`
+- `<tree>`
+- `<char>`
 
 ### Elementos abstratos
 
@@ -257,6 +258,9 @@ Controlam o layout ou o fluxo:
 - `<layer>`
 - `<cell>`
 - `<terminal>`
+- `<cursor>`  
+- `<list>`
+- `<notification>`
 
 ### Estilização
 
