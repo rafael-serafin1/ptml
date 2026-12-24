@@ -347,6 +347,25 @@ export class PTMLAttributeValueCompletionProvider
         const line = document.lineAt(position.line).text;
         const beforeCursor = line.substring(0, position.character);
 
+        const snippetAttributeMatch = beforeCursor.match(/(?:^|\s)(snippet|extends)="([^"]*)$/);
+
+        if (snippetAttributeMatch) {
+            const attribute = snippetAttributeMatch[1];
+
+            return this.getSnippetIds(document)
+                .map(id => {
+                    const item = new vscode.CompletionItem(
+                        id,
+                        vscode.CompletionItemKind.Reference
+                    );
+
+                    item.insertText = id;
+                    item.detail = `snippet id (${attribute})`;
+
+                    return item;
+                });
+        }
+
         for (const [attribute, values] of Object.entries(this.attributeValues)) {
 
             const regex = new RegExp(`${attribute}="[^"]*$`);
@@ -369,5 +388,22 @@ export class PTMLAttributeValueCompletionProvider
         }
 
         return [];
+    }
+
+    private getSnippetIds(document: vscode.TextDocument): string[] {
+        const text = document.getText();
+        const snippetIds = new Set<string>();
+        const snippetRegex = /<\s*snippet\b[^>]*?\bid\s*=\s*(["'])(.*?)\1/gi;
+        let match: RegExpExecArray | null;
+
+        while ((match = snippetRegex.exec(text)) !== null) {
+            const id = match[2].trim();
+
+            if (id) {
+                snippetIds.add(id);
+            }
+        }
+
+        return Array.from(snippetIds);
     }
 }

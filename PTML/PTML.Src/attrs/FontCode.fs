@@ -27,15 +27,15 @@ module FontCode =
         | Some "blue"      -> "#0000AA"
         | Some "purple"    -> "#AA00AA"
         | Some "cyan"      -> "#00AAAA"
-        | Some "white"     -> "#AAAAAA"
+        | Some "white"     -> "#f7f7f7"
         | Some "fire"      -> "#FF5555"
         | Some "limegreen" -> "#55FF55"
         | Some "yellow"    -> "#FFFF55"
-        | Some "lightblue" -> "#5555FF"
+        | Some "lightblue" -> "#18d0dd"
         | Some "lilac"     -> "#FF55FF"
         | Some "crystal"   -> "#55FFFF"
         | Some "gray"      -> "#555555"
-        | Some "lightgray" -> "#FFFFFF"
+        | Some "lightgray" -> "#b6b6b6"
         | Some el -> el
         | None             -> "#FFFFFF"     
     

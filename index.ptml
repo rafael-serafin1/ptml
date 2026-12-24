@@ -1,0 +1,134 @@
+<?ptml encoding="UTF-8" terminal-resize="reflow" console-instance="clear"?>
+
+<!-- Painel de controle da Estação Orbital Aurora -->
+<snippet id="rotulo">
+    foreground="lightgray"
+</snippet>
+
+<snippet id="destaque" extends="rotulo">
+    font="bold"
+</snippet>
+
+<snippet id="painel">
+    border="rounded"
+    border-color="cyan"
+</snippet>
+
+<terminal x-align="start" window-title="Estação Aurora" icon-name="Aurora">
+    <cursor visible="false" />
+
+    <column gap="1">
+        <frame framework="border" frame-color="lightblue">
+            <column>
+                <text foreground="crystal" font="bold">ESTAÇÃO ORBITAL AURORA</text>
+                <tiny>painel de controle</tiny>
+            </column>
+        </frame>
+
+        <row gap="1">
+            <text snippet="destaque">Sincronizando telemetria</text>
+        </row>
+
+        <row gap="1">
+            <block title="Recursos" snippet="painel">
+                <column>
+                    <row gap="1">
+                        <text snippet="rotulo">Oxigênio   </text>
+                        <progress id="oxigenio" value="82" max="100" style="blocks" show-value="true" />
+                    </row>
+                    <row gap="1">
+                        <text snippet="rotulo">Energia    </text>
+                        <progress id="energia" value="64" max="100" style="square" show-value="true" />
+                    </row>
+                    <row gap="1">
+                        <text snippet="rotulo">Combustível</text>
+                        <progress id="combustivel" value="23" max="100" style="rhombus" show-value="true" />
+                    </row>
+                </column>
+            </block>
+
+            <block title="Ambiente" snippet="painel">
+                <column>
+                    <row>
+                        <cell>
+                            <text snippet="destaque">Temperatura</text>
+                        </cell>
+                        <cell>
+                            <text>21 <char codename="celsius" /></text>
+                        </cell>
+                    </row>
+                    <row>
+                        <cell>
+                            <text snippet="destaque">Tripulantes</text>
+                        </cell>
+                        <cell>
+                            <text>4</text>
+                        </cell>
+                    </row>
+                </column>
+            </block>
+        </row>
+
+        <block title="Tarefas do dia" snippet="painel">
+            <list ofstyle="enum" after=" ">
+                <column>
+                    <text>Inspecionar os painéis solares</text>
+                    <text>Calibrar a antena principal</text>
+                    <text>Regar a horta hidropônica</text>
+                </column>
+            </list>
+        </block>
+
+        <hr orientation="horizontal" of="three-dots" />
+
+        <column id="diario" gap="0">
+            <text snippet="destaque">Diário de bordo</text>
+            <text id="status">Analisando recursos...</text>
+        </column>
+
+        <row gap="1">
+            <text foreground="gray">Aurora <char codename="trade-mark" /> | Feito em</text>
+            <text foreground="cyan" font="underline" url="https://github.com/rafael-serafin1">PTML</text>
+        </row>
+    </column>
+
+    <code defer="true" execute-method="seq">
+        local status = PTML.QueryElementById("status")
+        local diario = PTML.QueryElementById("diario")
+
+        local minimo = 30
+        local alertas = 0
+
+        local recursos = {
+            { id = "oxigenio",    nome = "Oxigênio" },
+            { id = "energia",     nome = "Energia" },
+            { id = "combustivel", nome = "Combustível" }
+        }
+
+        for _, recurso in ipairs(recursos) do
+            local barra = PTML.QueryElementById(recurso.id)
+            local valor = tonumber(PTML.FindAttributeFromElement("value", barra))
+
+            if valor < minimo then
+                alertas = alertas + 1
+                local aviso = PTML.CreateElementReference("text", nil)
+                aviso.Value = "Nível baixo: " .. recurso.nome .. " (" .. valor .. "%)"
+                
+                PTML.SetAttributeValue("foreground", "fire", aviso)
+                PTML.AppendChild(diario, aviso)
+            end
+        end
+
+        if alertas == 0 then
+            status.Value = "Todos os sistemas normais."
+            PTML.SetAttributeValue("foreground", "limegreen", status)
+        else
+            status.Value = "Alertas ativos: " .. alertas
+            PTML.SetAttributeValue("foreground", "yellow", status)
+        end
+    </code>
+
+    <notification from="Aurora" title="Telemetria" urgency="medium" sound="info">
+        Painel da estação carregado.
+    </notification>
+</terminal>

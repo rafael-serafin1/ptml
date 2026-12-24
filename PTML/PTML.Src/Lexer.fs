@@ -73,7 +73,21 @@ module Lexer =
                         // skip '>'
                         if tagPos < input.Length && input.[tagPos] = '>' then tagPos <- tagPos + 1
                         // validate tag name
-                        lex input tagPos (StartTag (tagName, selfClosing, attrs |> List.rev) :: acc)
+                        let startTag = StartTag (tagName, selfClosing, attrs |> List.rev)
+
+                        if tagName = "code" && not selfClosing then
+                            // o conteúdo de <code> é texto bruto: '<' não abre tag aqui
+                            let closeIndex = input.IndexOf("</code", tagPos, System.StringComparison.Ordinal)
+                            
+                            let bodyEnd = if closeIndex >= 0 then closeIndex else input.Length
+                            let body = input.Substring(tagPos, bodyEnd - tagPos)
+
+                            let acc = startTag :: acc
+                            let acc = if body = "" then acc else Text body :: acc
+
+                            lex input bodyEnd acc
+                        else
+                            lex input tagPos (startTag :: acc)
                 else
                     // invalid, treat as text
                     lex input (pos + 1) (Text (string input.[pos]) :: acc)
@@ -81,7 +95,10 @@ module Lexer =
                 // text
                 let start = pos
                 let mutable endPos = pos
+
                 while endPos < input.Length && input.[endPos] <> '<' do
                     endPos <- endPos + 1
+
                 let text = input.[start..endPos - 1]
+                
                 lex input endPos (Text text :: acc)

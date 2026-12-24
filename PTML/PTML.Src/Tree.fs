@@ -492,6 +492,7 @@ module Tree =
             mergeAdjacentTextWidgets (TextWidget(text + nextText, fg, bg, font, url) :: rest)
         | widget :: rest -> widget :: mergeAdjacentTextWidgets rest
         | [] -> []
+        
     let private applyFragStyle widget parentFg parentBg parentFont parentUrl =
         match widget with
         | EscapeWidget(seq, multi) ->
