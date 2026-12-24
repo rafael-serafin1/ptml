@@ -1,11 +1,11 @@
 <?ptml encoding="UTF-8" terminal-resize="static"?>
 <snippet id="container">
     border="ascii"
-    border-color="fire"
+    border-color="limegreen"
 </snippet>
 
 <snippet id="container-2" extends="container" override="true">
-    border="classic"
+    border="double"
 </snippet>
 
 <terminal x-align="start">

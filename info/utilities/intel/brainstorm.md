@@ -426,6 +426,8 @@ Caracteres Unicode complexos como emojis por enquanto serão ignorados e apenas 
 `<frag></frag>`
 Elemento que representa um fragmento de um texto (`<text>`). Sua função é estilizar partes específicas do texto para vários mótivos como ênfase e destaque.
 
+### BUGADO PRA CARALHO!
+
 Exemplo:
 - Before
 ```ptml
@@ -1461,6 +1463,7 @@ Através do atributo `override`, é possível sobrescrever valores de atributos 
 ```
 
 > Nesse caso, o `override` não está fazendo nada. Foi declarado em vão e não faz a sobrescritura de nenhum dos atributos declarados dentro do `snippet id="container-2"`.
+> Ou seja, o resultado final é `border="ascii" border-color="fire"`.
 
 **Obs**: o atributo `override` faz sobrescritura APENAS daqueles atributos definidos tanto no snippet pai, quanto no snippet filho.
 

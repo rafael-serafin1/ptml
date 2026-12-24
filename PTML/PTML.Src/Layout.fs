@@ -548,7 +548,7 @@ module Layout =
         | FragWidget(text, fg, bg, font, url) ->
             let w, h = calculateTextMetrics text
 
-            PositionedFragWidget(
+            PositionedTextWidget(
                 text,
                 fg,
                 bg,
